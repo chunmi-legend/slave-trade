@@ -87,6 +87,7 @@
         .lt-dark { color: #FF6B80; text-shadow: 0 0 22px rgba(224, 86, 106, .75), 0 0 80px rgba(178, 58, 72, .55); }
         @keyframes ltRise { from { opacity: 0; transform: translateY(46px) rotateX(-55deg); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
         .landing-sub { margin: 1.5rem 0 0; max-width: 31em; font-size: clamp(1rem, 1.35vw, 1.14rem); line-height: 1.95; color: #D5DBEC; animation: fadeUp 1s ease .8s both; }
+        .lt-q { display: block; margin-top: .6rem; font-weight: 400; color: var(--sugar); }
         .landing-legend { display: flex; flex-wrap: wrap; gap: .45rem 1.3rem; margin-top: 1.3rem; font-size: .86rem; color: #AEB7D2; animation: fadeUp 1s ease 1.1s both; }
         .landing-legend i { display: inline-block; width: 1.6rem; height: 3px; border-radius: 3px; margin-right: .5rem; vertical-align: middle; box-shadow: 0 0 10px currentColor; }
         @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
@@ -137,8 +138,10 @@
         .flip-face { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
                      box-shadow: 0 26px 55px rgba(0, 0, 0, .5); }
         .flip-front { background: linear-gradient(180deg, #16245a, #0b1338); border: 1px solid rgba(255, 255, 255, .15); }
-        .flip-front .fimg { height: 58%; background: #0a1230; overflow: hidden; }
-        .flip-front img { width: 100%; height: 100%; object-fit: cover; }
+        .flip-front .fimg { height: 58%; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 1rem 1.15rem;
+                            background: radial-gradient(circle at 70% 20%, rgba(227, 196, 106, .28), transparent 55%), radial-gradient(circle at 20% 110%, rgba(224, 86, 106, .35), transparent 60%), repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, transparent 1px 22px), #0a1230; }
+        .fport { font-family: var(--font-display); font-size: 2.3rem; line-height: 1.1; color: #F3D77A; text-shadow: 0 0 18px rgba(243, 215, 122, .45); }
+        .fport-sub { font-size: .76rem; color: #AEB7D2; margin-top: .25rem; }
         .flip-front .fname { padding: 1rem 1.15rem .15rem; font-family: var(--font-display); font-size: 1.8rem; line-height: 1.2; }
         .flip-front .fnum { padding: 0 1.15rem; font-size: .92rem; color: #AEB7D2; }
         .flip-front .fhint { margin-top: auto; padding: .8rem 1.15rem; font-size: .8rem; color: #8C97BB; }
@@ -625,6 +628,7 @@
         .xp-two > div { border-radius: 6px; padding: 1rem 1.1rem; background: #16224A; line-height: 1.8; color: #E3E7F0; }
         .xp-two .gain { border-top: 4px solid #C8A24A; } .xp-two .gain b { color: #D9B65A; }
         .xp-two .loss { border-top: 4px solid #B23A48; } .xp-two .loss b { color: #D7707B; }
+        .xp-two .kept { border-top: 4px solid #5FB8A6; } .xp-two .kept b { color: #8FD8C8; }
         .xp-two b { display: block; font-size: .9rem; margin-bottom: .2rem; }
         .xp-path { list-style: none; padding: 0; margin: .6rem 0 0; display: flex; flex-direction: column; gap: .4rem; }
         .xp-path li { padding: .55rem .9rem; border-radius: 5px; background: #0D1735; color: #CDD3E2; line-height: 1.6; font-size: .95rem; }
@@ -645,8 +649,6 @@
         .xp-scale { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; margin-top: 1rem; }
         .xp-scale > div { border-radius: 6px; background: #16224A; padding: .9rem; border-top: 4px solid var(--c); font-size: .9rem; line-height: 1.7; color: #CDD3E2; }
         .xp-scale b { display: block; color: #fff; font-size: 1rem; }
-        .xp-meter { height: 8px; border-radius: 999px; background: #24325F; margin: .5rem 0; display: flex; overflow: hidden; }
-        .xp-meter i { display: block; height: 100%; }
 
         @media (max-width: 768px) {
             .xp-lanes, .xp-summary { grid-template-columns: 1fr; }
@@ -688,11 +690,11 @@
                     <span class="lt-line">대서양 노예무역의</span>
                     <span class="lt-line"><span class="lt-light">명</span>과 <span class="lt-dark">암</span></span>
                 </h1>
-                <p class="landing-sub">1500년부터 1870년까지, 약 1,250만 명이 쇠사슬에 묶여 이 바다를 건넜습니다. 지구의 밝은 쪽에서 번영을 누린 사람들과, 어두운 쪽에서 그 대가를 치른 사람들의 이야기를 따라가 보세요.</p>
+                <p class="landing-sub">1500년부터 1870년까지, 약 1,250만 명이 쇠사슬에 묶여 이 바다를 건넜습니다. 유럽 항구의 번영(명)과 끌려간 사람들의 고통(암)은 따로 떨어진 두 이야기가 아닙니다. <b class="lt-q">누군가의 명은, 다른 누군가의 암 위에 세워졌습니다.</b></p>
                 <div class="landing-legend" aria-label="지구 위 뱃길 읽는 법">
                     <span><i style="background:#E3C46A"></i>유럽에서 아프리카로 간 물건</span>
                     <span><i style="background:#E0566A"></i>아메리카로 끌려간 사람들</span>
-                    <span><i style="background:#EEF0F4"></i>유럽으로 간 설탕과 면화</span>
+                    <span><i style="background:#EEF0F4"></i>유럽으로 간 설탕·담배·커피</span>
                 </div>
             </section>
             <nav class="chapters" aria-label="배움의 순서">
@@ -700,7 +702,7 @@
                     <span class="ch-num">1</span><span class="ch-title">큰 그림 보기</span><span class="ch-desc">세 대륙 사이를 오간 배를 지도에서 따라가요</span>
                 </button>
                 <button class="chapter" data-step="2" onclick="openCountries()" style="--i:1; --c:#E3C46A">
-                    <span class="ch-num">2</span><span class="ch-title">나라별 명과 암</span><span class="ch-desc">다섯 나라가 얻은 번영과 그 대가를 비교해요</span>
+                    <span class="ch-num">2</span><span class="ch-title">나라별 명과 암</span><span class="ch-desc">다섯 나라의 번영이 무엇 위에 세워졌는지 봐요</span>
                 </button>
                 <button class="chapter" data-step="3" onclick="showScreen('voices-screen')" style="--i:2; --c:#E0566A">
                     <span class="ch-num">3</span><span class="ch-title">끌려간 사람들의 시선</span><span class="ch-desc">중간 항로와 멈추지 않은 저항의 역사</span>
@@ -764,7 +766,7 @@
                     <h4 id="light-title" class="text-2xl font-bold mb-3 text-slate-800"></h4>
                     <p id="light-desc" class="text-slate-700 text-sm md:text-base font-medium"></p>
                     <div id="light-media-container"></div>
-                    <p class="whose">이 번영은 누구의 것이었을까요? 부를 누린 쪽은 상인·농장주·투자자였고, 그 대가는 끌려간 사람들이 치렀습니다.</p>
+                    <p class="whose"><b>이 번영의 다른 얼굴:</b> <span id="light-link"></span></p>
                 </div>
             </div>
             <div class="content-wrapper content-right" id="content-dark">
@@ -777,7 +779,7 @@
                     <h4 id="dark-title" class="text-2xl font-bold mb-3 text-white"></h4>
                     <p id="dark-desc" class="text-slate-300 text-sm md:text-base font-light"></p>
                     <div id="dark-media-container"></div>
-                    <p class="whose">숫자 하나하나가 이름과 가족, 고향을 가진 한 사람이었다는 사실을 기억해 주세요.</p>
+                    <p class="whose"><b>이 대가 위에 세워진 것:</b> <span id="dark-link"></span></p>
                 </div>
             </div>
         </div>
@@ -791,10 +793,10 @@
                 <div><dt>주요 도착지</dt><dd id="cc-dest"></dd></div>
             </dl>
             <p class="cc-think"><strong class="text-[#D9B65A]">생각해 보기</strong> <span id="cc-think"></span></p>
-            <p class="cc-hint">막대를 오른쪽으로 끌면 명(明), 왼쪽으로 끌면 암(暗)이 보입니다. 키보드 ← → 키도 쓸 수 있어요.</p>
+            <p class="cc-hint">막대를 오른쪽으로 끌면 명(明), 왼쪽으로 끌면 암(暗)이 보입니다. 하지만 끝까지 밀어도 다른 쪽은 사라지지 않아요. 둘은 따로 떨어진 두 이야기가 아니라 하나의 구조이기 때문이에요. 키보드 ← → 키도 쓸 수 있어요.</p>
         </div>
 
-        <div id="slider-wrapper" tabindex="0" role="slider" aria-label="명과 암 비교 슬라이더" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <div id="slider-wrapper" tabindex="0" role="slider" aria-label="명과 암 비교 슬라이더" aria-valuemin="10" aria-valuemax="90" aria-valuenow="50">
             <div class="slider-line">
                 <div class="slider-button hint" id="slider-button">
                     <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -841,7 +843,7 @@
 
         <div class="absolute top-24 right-4 md:right-10 z-20 bg-slate-900/80 p-4 rounded-xl border border-slate-700 backdrop-blur-md shadow-2xl w-44 md:w-64">
             <h3 class="text-white text-sm md:text-base font-bold mb-1">누적 항해 수</h3>
-            <p class="text-[11px] text-slate-400 mb-3 border-b border-slate-600 pb-2">기록이 남은 항해 기준</p>
+            <p class="text-[11px] text-slate-400 mb-3 border-b border-slate-600 pb-2 leading-snug">기록이 남은 항해 기준. 배 한 척에 실린 사람 수는 시대와 나라마다 달라서, 항해 수가 곧 사람 수는 아니에요.</p>
             <div id="bar-chart-container" class="flex flex-col gap-3"></div>
         </div>
 
@@ -894,7 +896,7 @@
             <p class="mt-6">국가별 화면이 유럽의 시선에서 명과 암을 나눴다면, 이 페이지는 끌려간 사람들의 시선에서 노예무역을 봅니다.</p>
 
             <h2>삼각무역: 배가 한 바퀴 돌 때마다 이익이 남는 구조</h2>
-            <svg viewBox="0 0 600 360" class="w-full h-auto my-4" role="img" aria-label="유럽에서 아프리카로 공산품, 아프리카에서 아메리카로 노예가 된 사람들, 아메리카에서 유럽으로 설탕·담배·면화가 이동한 삼각무역 지도">
+            <svg viewBox="0 0 600 360" class="w-full h-auto my-4" role="img" aria-label="유럽에서 아프리카로 공산품, 아프리카에서 아메리카로 노예가 된 사람들, 아메리카에서 유럽으로 설탕·담배·커피가 이동한 삼각무역 지도">
                 <defs>
                     <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#CDD3E2"/></marker>
                     <marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C24A57"/></marker>
@@ -907,9 +909,9 @@
                 <circle cx="120" cy="190" r="10" fill="#10b981"/><text x="85" y="240" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">아메리카</text>
                 <text x="520" y="170" fill="#CDD3E2" font-size="15" text-anchor="middle">총·직물·술</text>
                 <text x="290" y="330" fill="#E6A3AA" font-size="16" font-weight="700" text-anchor="middle">중간 항로: 사로잡힌 아프리카인</text>
-                <text x="245" y="70" fill="#CDD3E2" font-size="15" text-anchor="middle">설탕·담배·면화</text>
+                <text x="245" y="70" fill="#CDD3E2" font-size="15" text-anchor="middle">설탕·담배·커피</text>
             </svg>
-            <p>유럽 상인들은 총, 직물, 술 같은 공산품을 싣고 아프리카 해안으로 가서 사람과 맞바꿨습니다. 사로잡힌 사람들은 대부분 아프리카 내부의 전쟁이나 납치로 붙잡혀 해안의 요새로 끌려온 이들이었습니다. 배는 이들을 아메리카에 팔고, 그 돈으로 설탕·담배·면화를 사서 유럽으로 돌아갔습니다.</p>
+            <p>유럽 상인들은 총, 직물, 술 같은 공산품을 싣고 아프리카 해안으로 가서 사람과 맞바꿨습니다. 사로잡힌 사람들은 대부분 아프리카 내부의 전쟁이나 납치로 붙잡혀 해안의 요새로 끌려온 이들이었습니다. 배는 이들을 아메리카에 팔고, 그 돈으로 설탕·담배·커피를 사서 유럽으로 돌아갔습니다.</p>
             <div class="src-slot" data-slot="triangle"></div>
 
             <h2>중간 항로</h2>
@@ -937,7 +939,7 @@
                 <li><b>1791</b>생도맹그에서 노예들의 봉기가 시작되었습니다.</li>
                 <li><b>1804</b>아이티가 독립했습니다.</li>
                 <li><b>1807</b>영국이 노예무역을 금지했습니다. 이듬해 미국도 노예 수입을 금지했습니다.</li>
-                <li><b>1833</b>영국이 식민지의 노예제 자체를 폐지하는 법을 만들었습니다.</li>
+                <li><b>1833</b>영국이 식민지의 노예제 자체를 폐지하는 법을 만들었습니다. 법은 1834년부터 시행되었지만, 노예였던 사람들은 1838년까지 "견습생"이라는 이름으로 일해야 했습니다.</li>
                 <li><b>1848</b>프랑스가 식민지의 노예제를 폐지했습니다.</li>
                 <li><b>1865</b>미국이 남북전쟁 뒤 헌법 수정으로 노예제를 폐지했습니다.</li>
                 <li><b>1888</b>브라질이 아메리카 대륙에서 가장 늦게 노예제를 폐지했습니다.</li>
@@ -1085,34 +1087,38 @@
                 { file: 'images/exchange/portugal.jpg', where: '교류 지도(포르투갈), "리스본 항구"', credit: '' },
                 { file: 'images/exchange/spain.jpg', where: '교류 지도(스페인), "아메리카의 은이 들어온 세비야 항구"', credit: '' },
                 { file: 'images/siu.mp4', where: '나라별 명과 암 › 포르투갈의 명(明) 영상', credit: '' },
-                { file: '국기 이미지 (flagcdn.com)', where: '홈 화면, 나라별 명과 암', credit: 'Flagpedia.net (flagcdn.com) 제공 국기 이미지' },
                 { file: '세계 지도 데이터 (world-atlas)', where: '교류 지도, 항해 타임랩스', credit: 'Natural Earth 지도 데이터를 바탕으로 한 world-atlas, https://github.com/topojson/world-atlas' }
             ]
         };
 
         /* ================= 국가 데이터 ================= */
         const countryData = {
-            pt: { name: '포르투갈', flag: 'https://flagcdn.com/w1280/pt.png',
+            pt: { name: '포르투갈', 
+                link: '브라질의 설탕과 금을 만든 것은 끌려온 아프리카 사람들의 노동이었습니다. 포르투갈의 부와 585만 명의 고통은 같은 농장에서 나왔습니다.',
                 stats: { people: '약 585만 명', period: '1510년대 ~ 1850년대', ports: '리스본, 리우데자네이루, 살바도르', dest: '브라질' },
                 think: '오늘날 브라질은 아프리카 밖에서 아프리카계 사람이 가장 많이 사는 나라 가운데 하나입니다. 노예무역은 지금의 사회에 어떤 흔적을 남겼을까요?',
                 light: { title: '최초의 대서양 무역망', description: '포르투갈은 15세기부터 아프리카 해안을 탐험하며 유럽·아프리카·아메리카를 잇는 무역망을 처음 만들었습니다. 식민지 브라질의 설탕과 18세기에 발견된 금은 포르투갈에 막대한 부를 안겨 주었습니다.', mediaType: 'video', mediaSrc: './images/siu.mp4' },
                 dark: { title: '가장 길고 거대한 착취', description: '포르투갈과 브라질 배는 약 585만 명, 대서양을 건넌 전체 인원의 절반 가까이를 실어 날랐습니다. 노예무역은 300년 넘게 이어졌고, 브라질은 1888년에야 아메리카 대륙에서 가장 늦게 노예제를 폐지했습니다.', mediaType: 'image', mediaSrc: './images/pt-dark.jpg' }},
-            uk: { name: '영국', flag: 'https://flagcdn.com/w1280/gb.png',
+            uk: { name: '영국', 
+                link: '리버풀 상인의 장부에 적힌 이익은 노예선 화물칸에 실린 사람들의 값이었습니다. 번영과 고통은 같은 장부의 앞뒤였습니다.',
                 stats: { people: '약 326만 명', period: '1560년대 ~ 1807년', ports: '리버풀, 브리스톨, 런던', dest: '자메이카, 바베이도스, 북아메리카' },
                 think: '18세기에 노예무역을 가장 활발히 했던 영국은 1807년 노예무역을 금지한 뒤 다른 나라의 노예선을 단속했습니다. 이런 변화는 왜 일어났을까요?',
                 light: { title: '산업혁명의 밑거름이 된 자본', description: '리버풀과 브리스톨 같은 항구 도시는 노예무역과 카리브해 설탕 농장에서 번 돈으로 급성장했습니다. 이렇게 모인 자본이 산업혁명을 뒷받침했다는 주장이 있으며, 그 영향이 얼마나 컸는지는 지금도 역사학자들 사이에서 논쟁 중입니다.', mediaType: 'image', mediaSrc: './images/uk-light.jpg' },
                 dark: { title: '18세기 최대의 노예 운송국', description: '영국 배는 약 326만 명의 아프리카인을 대서양 너머로 실어 날랐습니다. 1781년 종(Zong)호의 선원들은 식수가 부족해지자 보험금을 받으려고 130명이 넘는 아프리카인을 산 채로 바다에 던졌습니다. 이 사건은 노예무역 폐지 운동에 불을 붙였습니다.', mediaType: 'video', mediaSrc: './images/uk-dark.mp4' }},
-            fr: { name: '프랑스', flag: 'https://flagcdn.com/w1280/fr.png',
+            fr: { name: '프랑스', 
+                link: '보르도와 낭트의 저택을 지은 돈은 생도맹그 농장에서 목숨을 잃은 사람들이 만든 설탕과 커피에서 나왔습니다.',
                 stats: { people: '약 138만 명', period: '1640년대 ~ 1830년대', ports: '낭트, 보르도, 라로셸, 르아브르', dest: '생도맹그, 마르티니크, 과들루프' },
                 think: '1791년 생도맹그의 노예들은 스스로 봉기해 1804년 아이티를 세웠습니다. 이 소식은 다른 식민지의 노예와 농장주들에게 각각 어떻게 들렸을까요?',
                 light: { title: '항구 도시의 황금기', description: '낭트와 보르도는 노예무역과 식민지의 설탕·커피 무역으로 크게 번성했습니다. 18세기 생도맹그(지금의 아이티)는 세계에서 가장 많은 설탕과 커피를 생산한 식민지였고, 그 부는 프랑스 상인 계층이 성장하는 바탕이 되었습니다.', mediaType: 'image', mediaSrc: './images/france-light.jpg' },
                 dark: { title: '생도맹그의 참극', description: '생도맹그의 사탕수수 농장에서는 가혹한 노동과 체벌로 노예들이 빠르게 목숨을 잃었고, 농장주들은 그 빈자리를 새로 끌려온 아프리카인으로 채웠습니다. 1685년 만들어진 흑인법(Code Noir)은 노예를 법적으로 "재산"으로 규정했습니다.', mediaType: 'image', mediaSrc: './images/france-dark.jpg' }},
-            es: { name: '스페인', flag: 'https://flagcdn.com/w1280/es.png',
+            es: { name: '스페인', 
+                link: '쿠바 설탕 농장의 부는 금지된 뒤에도 몰래 끌려온 사람들의 노동에서 나왔습니다.',
                 stats: { people: '약 106만 명', period: '1510년대 ~ 1860년대', ports: '세비야, 카디스, 아바나', dest: '쿠바, 푸에르토리코, 스페인령 아메리카' },
                 think: '스페인은 1820년 노예무역을 끝내겠다고 약속했지만 쿠바로 가는 불법 노예선은 1860년대까지 이어졌습니다. 법으로 금지된 뒤에도 노예무역이 계속된 까닭은 무엇일까요?',
-                light: { title: '신대륙의 은과 설탕', description: '스페인은 아메리카의 포토시 은광 등에서 막대한 은을 들여와 유럽 경제를 뒤흔들었습니다. 19세기에는 식민지 쿠바가 세계 최대의 설탕 생산지 가운데 하나로 떠올랐습니다.', mediaType: 'image', mediaSrc: './images/es-light.jpg' },
+                light: { title: '쿠바의 설탕 붐', description: '스페인 제국의 부는 처음에 아메리카의 은에서 나왔지만, 포토시 같은 은광에서 일한 사람은 주로 강제 노역(미타)에 동원된 원주민이었습니다. 스페인 배가 직접 아프리카인을 대규모로 실어 나른 것은 1800년대, 식민지 쿠바가 세계 최대의 설탕 생산지 가운데 하나로 떠오르면서였습니다.', mediaType: 'image', mediaSrc: './images/es-light.jpg' },
                 dark: { title: '아시엔토와 쿠바의 설탕 농장', description: '스페인 왕실은 "아시엔토"라는 노예 공급 독점권을 다른 나라 상인에게 팔아 식민지에 아프리카인을 들여왔습니다. 19세기 쿠바의 설탕 농장은 노예 노동에 의존했고, 불법 노예무역은 1860년대까지 계속되었습니다.', mediaType: 'video', mediaSrc: './images/es-dark.mp4' }},
-            nl: { name: '네덜란드', flag: 'https://flagcdn.com/w1280/nl.png',
+            nl: { name: '네덜란드', 
+                link: '서인도 회사의 이익은 엘미나성 지하 감옥을 지나 배에 오른 사람들에게서 나왔습니다.',
                 stats: { people: '약 55만 명', period: '1590년대 ~ 1800년대 초', ports: '플리싱언, 미델뷔르흐, 암스테르담', dest: '수리남, 퀴라소, 브라질 북동부' },
                 think: '엘미나성은 지금 유네스코 세계유산입니다. 이런 아픈 역사의 장소를 지우지 않고 보존하는 이유는 무엇일까요?',
                 light: { title: '황금시대의 상업 제국', description: '17세기 네덜란드는 세계 무역의 중심이었습니다. 네덜란드 서인도 회사(WIC)는 아프리카 해안의 요새와 카리브해 식민지를 연결하며 설탕과 노예무역으로 이익을 거두었습니다.', mediaType: 'image', mediaSrc: './images/nl-light.png' },
@@ -1184,7 +1190,7 @@
                 wrap.style.setProperty('--i', i);
                 wrap.innerHTML = `<div class="flip" role="button" tabindex="0" aria-label="${c.name}의 명과 암 자세히 보기">
                     <span class="flip-face flip-front">
-                        <span class="fimg"><img src="${c.flag}" alt="" onerror="this.remove()"></span>
+                        <span class="fimg"><span class="fport">${c.stats.ports.split(',')[0]}</span><span class="fport-sub">주요 출발 항구</span></span>
                         <span class="fname">${c.name}</span>
                         <span class="fnum">${c.stats.people} 강제 수송</span>
                         <span class="fhint">${c.stats.period}<span class="touch-only">, 눌러서 뒤집어 보세요</span></span>
@@ -1226,13 +1232,14 @@
 
         function openDetail(key) {
             const d = countryData[key];
-            flagOverlay.style.backgroundImage = `url('${d.flag}')`;
             document.getElementById('light-title').innerText = d.light.title;
             document.getElementById('light-desc').innerText = d.light.description;
             document.getElementById('dark-title').innerText = d.dark.title;
             document.getElementById('dark-desc').innerText = d.dark.description;
             document.getElementById('light-media-container').innerHTML = generateMediaHTML(d.light.mediaType, d.light.mediaSrc);
             document.getElementById('dark-media-container').innerHTML = generateMediaHTML(d.dark.mediaType, d.dark.mediaSrc);
+            document.getElementById('light-link').innerText = `${d.dark.title}. ${d.link}`;
+            document.getElementById('dark-link').innerText = `${d.light.title}. ${d.link}`;
             document.getElementById('cc-name').innerText = d.name;
             document.getElementById('cc-people').innerText = d.stats.people;
             document.getElementById('cc-period').innerText = d.stats.period;
@@ -1261,7 +1268,8 @@
         }
 
         function setSliderPct(p) {
-            const percentage = Math.max(0, Math.min(100, p));
+            // 명과 암은 떼어 볼 수 없으므로 끝까지 밀어도 다른 쪽이 가장자리에 남게 한다
+            const percentage = Math.max(10, Math.min(90, p));
             sliderPct = percentage;
             sliderWrapper.style.left = `${percentage}%`;
             sliderWrapper.setAttribute('aria-valuenow', Math.round(percentage));
@@ -1355,7 +1363,7 @@
         let toastTimer = null;
 
         const colors = { pt: '#10b981', uk: '#3b82f6', fr: '#06b6d4', es: '#C8A24A', nl: '#f97316' };
-        const countryNames = { pt: '포르투갈', uk: '영국', fr: '프랑스', es: '스페인', nl: '네덜란드' };
+        const countryNames = { pt: '포르투갈·브라질', uk: '영국', fr: '프랑스', es: '스페인', nl: '네덜란드' };
 
         const routeWeights = { pt:{am:[],eu:[]}, uk:{am:[],eu:[]}, fr:{am:[],eu:[]}, es:{am:[],eu:[]}, nl:{am:[],eu:[]} };
         for (let flag in realRoutesData) {
@@ -1664,7 +1672,7 @@
               ex: '포르투갈·브라질 배가 약 585만 명, 전체의 절반 가까이를 실어 날랐습니다. 영국은 18세기에 가장 활발했지만 전체 규모로는 두 번째입니다.' },
             { q: '삼각무역에서 유럽 상인들이 아프리카로 싣고 간 물건은 무엇이었을까요?',
               opts: ['설탕과 담배', '총·직물·술 같은 공산품', '은과 금', '커피와 면화'], a: 1,
-              ex: '유럽의 공산품을 아프리카에서 사람과 맞바꾸고, 아메리카에서 설탕·담배·면화를 사서 유럽으로 돌아갔습니다.' },
+              ex: '유럽의 공산품을 아프리카에서 사람과 맞바꾸고, 아메리카에서 설탕·담배·커피를 사서 유럽으로 돌아갔습니다.' },
             { q: '아프리카에서 아메리카로 건너가는 가장 참혹한 항해 구간을 무엇이라고 부를까요?',
               opts: ['비단길', '중간 항로', '북서 항로', '희망봉 항로'], a: 1,
               ex: '삼각무역의 가운데 구간이라 "중간 항로"라고 부릅니다. 이 항해에서 약 180만 명이 목숨을 잃었습니다.' },
@@ -1739,7 +1747,7 @@
         const EX_ARROWS = [
             { id: 'a1', from: 'europe', to: 'africa', color: '#60a5fa', num: 1, label: '옷감·총·술', cargo: '옷감·총·술', bend: 1 },
             { id: 'a2', from: 'africa', to: 'america', color: '#C24A57', num: 2, label: '끌려간 사람들', cargo: '끌려가는 사람들', bend: -1 },
-            { id: 'a3', from: 'america', to: 'europe', color: '#C8A24A', num: 3, label: '설탕·담배·면화', cargo: '설탕·담배·면화', bend: -1 }
+            { id: 'a3', from: 'america', to: 'europe', color: '#C8A24A', num: 3, label: '설탕·담배·커피', cargo: '설탕·담배·커피', bend: -1 }
         ];
         const EX_HUB = { europe: [-12, 47], africa: [1, 3], america: [-63, 15] };
         const EX_PILL = { europe: [28, 55], africa: [21, 6], america: [-60, -9] };
@@ -1749,9 +1757,9 @@
         const EUROPE_IDS = { '826': 'uk', '250': 'fr', '528': 'nl', '620': 'pt', '724': 'es' };
 
         const EX = {
-            europe: { tag: '대륙', name: '유럽', summary: '물건을 보내고 설탕·담배·면화를 받아 부자가 된 곳',
-                sent: '옷감, 총, 술', recv: '설탕, 담배, 면화',
-                story: ['영국, 프랑스, 포르투갈, 스페인, 네덜란드가 노예무역에 뛰어들었어요.', '유럽의 배는 공장에서 만든 물건을 싣고 아프리카로 떠났어요.', '돌아올 때 가져온 설탕·담배·면화를 팔아 큰돈을 벌었어요.'],
+            europe: { tag: '대륙', name: '유럽', summary: '물건을 보내고 설탕·담배·커피를 받아 부자가 된 곳',
+                sent: '옷감, 총, 술', recv: '설탕, 담배, 커피',
+                story: ['영국, 프랑스, 포르투갈, 스페인, 네덜란드가 노예무역에 뛰어들었어요.', '유럽의 배는 공장에서 만든 물건을 싣고 아프리카로 떠났어요.', '돌아올 때 가져온 설탕·담배·커피를 팔아 큰돈을 벌었어요.'],
                 good: '상인, 배 주인, 공장 주인, 은행', bad: '유럽이 번 돈은 아프리카 사람들의 고통으로 만들어졌어요.',
                 img: [['./images/exchange/europe.jpg', '노예무역으로 번성한 유럽의 항구'], ['./images/exchange/uk.jpg', '18세기 영국 리버풀 항구'], ['./images/exchange/france.jpg', '프랑스 낭트의 부자 상인들이 지은 저택']] },
             africa: { tag: '대륙', name: '아프리카', summary: '가장 소중한 사람들을 빼앗긴 곳',
@@ -1760,13 +1768,13 @@
                 good: '사람을 팔고 물건을 얻은 일부 지배자와 상인', bad: '끌려간 사람들, 그리고 가족과 젊은이를 잃은 마을',
                 img: [['./images/exchange/africa.jpg', '노예선에 사람을 빽빽하게 실은 모습을 그린 그림 (1788년경)']] },
             america: { tag: '대륙', name: '아메리카', summary: '끌려온 사람들이 돈도 받지 못하고 일한 대농장',
-                sent: '설탕, 담배, 면화', recv: '끌려온 아프리카 사람들',
-                story: ['카리브해, 브라질, 북아메리카에는 사탕수수·담배·면화를 키우는 커다란 농장이 많았어요.', '농장 주인들은 끌려온 사람들을 사서 돈도 주지 않고 힘든 일을 시켰어요.', '끌려온 사람들은 고향의 음악과 춤, 음식을 지켜 냈어요. 이것이 삼바와 재즈 같은 문화의 뿌리가 되었어요.'],
-                good: '사탕수수·담배·면화 농장 주인', bad: '끌려와 평생 일한 사람들과 노예로 태어난 그 자녀들',
-                img: [['./images/exchange/caribbean.jpg', '사탕수수 농장에서 일하는 사람들을 그린 그림 (1823년)'], ['./images/exchange/brazil.jpg', '19세기 초 브라질의 노예들을 그린 그림'], ['./images/exchange/north-america.jpg', '미국 남부의 면화 농장']] },
+                sent: '설탕, 담배, 커피', recv: '끌려온 아프리카 사람들',
+                story: ['카리브해, 브라질, 북아메리카에는 사탕수수·담배·커피·쌀을 키우는 커다란 농장이 많았어요. (미국 남부의 거대한 면화 농장은 1800년대에 들어서야 늘어났어요.)', '농장 주인들은 끌려온 사람들을 사서 돈도 주지 않고 힘든 일을 시켰어요.', '끌려온 사람들은 고향의 음악과 춤, 음식을 지켜 냈어요. 이것이 삼바와 재즈 같은 문화의 뿌리가 되었어요.'],
+                good: '사탕수수·담배·커피 농장 주인', bad: '끌려와 평생 일한 사람들과 노예로 태어난 그 자녀들',
+                img: [['./images/exchange/caribbean.jpg', '사탕수수 농장에서 일하는 사람들을 그린 그림 (1823년)'], ['./images/exchange/brazil.jpg', '19세기 초 브라질의 노예들을 그린 그림'], ['./images/exchange/north-america.jpg', '1800년대 미국 남부의 면화 농장. 삼각무역 시대보다 뒤의 모습이에요.']] },
             uk: { parent: 'europe', tag: '유럽', name: '영국', summary: '18세기에 노예무역을 가장 활발하게 한 나라',
-                sent: '옷감, 총, 쇠붙이', recv: '설탕, 담배, 면화',
-                story: ['리버풀 항구에서 수많은 노예선이 아프리카로 떠났어요.', '돌아올 때 싣고 온 설탕과 면화를 팔아 큰돈을 벌었어요.', '이 돈이 공장과 은행으로 흘러가 산업혁명에 힘을 보탰다는 주장도 있어요.'],
+                sent: '옷감, 총, 쇠붙이', recv: '설탕, 담배, 커피',
+                story: ['리버풀 항구에서 수많은 노예선이 아프리카로 떠났어요.', '돌아올 때 싣고 온 설탕과 담배를 팔아 큰돈을 벌었어요.', '이 돈이 공장과 은행으로 흘러가 산업혁명에 힘을 보탰다는 주장도 있어요.'],
                 good: '리버풀의 상인, 은행, 공장 주인', bad: '영국 배에 실려 간 약 326만 명의 아프리카 사람들',
                 img: [['./images/exchange/uk.jpg', '18세기 리버풀 항구. 노예무역으로 크게 성장한 도시예요.'], ['./images/uk-light.jpg', '영국의 번영을 보여 주는 자료']] },
             fr: { parent: 'europe', tag: '유럽', name: '프랑스', summary: '설탕과 커피로 부자가 된 항구 도시들',
@@ -1784,10 +1792,10 @@
                 story: ['포르투갈은 1400년대부터 아프리카 해안을 오갔어요.', '식민지 브라질로 가장 많은 아프리카 사람들을 끌고 갔어요.', '브라질의 설탕과 금으로 큰 부를 얻었어요.'],
                 good: '포르투갈 왕실과 상인, 브라질의 농장 주인', bad: '브라질로 끌려간 수백만 명의 아프리카 사람들',
                 img: [['./images/exchange/portugal.jpg', '리스본 항구']] },
-            es: { parent: 'europe', tag: '유럽', name: '스페인', summary: '아메리카의 은으로 부자가 된 나라',
-                sent: '유럽 물건', recv: '은<br>설탕',
-                story: ['스페인은 아메리카의 광산에서 엄청난 양의 은을 캐 왔어요.', '노예는 주로 다른 나라 상인들에게 허가증을 주고 데려오게 했어요.', '1800년대에는 식민지 쿠바의 설탕 농장에 많은 사람이 끌려왔어요.'],
-                good: '스페인 왕실과 광산 주인', bad: '광산에서 일한 원주민과 끌려온 아프리카 사람들',
+            es: { parent: 'europe', tag: '유럽', name: '스페인', summary: '쿠바의 설탕 때문에 가장 늦게까지 노예무역을 이어 간 나라',
+                sent: '유럽 물건', recv: '설탕 (쿠바에서)',
+                story: ['스페인은 아메리카 은광에서 엄청난 은을 캤지만, 광산에서 일한 사람은 주로 강제로 동원된 원주민이었어요.', '1700년대까지는 다른 나라 상인에게 허가증(아시엔토)을 주고 아프리카 사람들을 데려오게 했어요.', '1800년대 쿠바에 설탕 농장이 늘자 스페인 배가 직접 수많은 사람을 끌고 왔어요. 금지된 뒤에도 몰래 계속했어요.'],
+                good: '스페인 왕실과 쿠바의 설탕 농장 주인', bad: '쿠바로 끌려온 아프리카 사람들',
                 img: [['./images/exchange/spain.jpg', '아메리카의 은이 들어온 세비야 항구'], ['./images/es-light.jpg', '스페인이 얻은 신대륙의 부를 보여 주는 자료']] }
         };
         // 유럽 나라 표시 위치 [경도, 위도, 글자 방향]
@@ -1800,10 +1808,10 @@
               text: '아프리카 해안에 도착한 상인들은 싣고 온 물건을 내주고, 전쟁이나 납치로 붙잡힌 사람들을 사들였어요. <b>사람을 물건처럼 사고판 거예요.</b>' },
             { title: '대서양을 건너요', sel: 'america', arrow: 'a2', cargo: '끌려가는 사람들', img: 'africa',
               text: '사람들은 쇠사슬에 묶인 채 좁은 배 밑바닥에 갇혀 한두 달 넘게 바다를 건넜어요. 이 바닷길을 <b>"중간 항로"</b>라고 해요. 끌려간 약 1,250만 명 가운데 <b>180만 명 정도가 배 안에서 목숨을 잃었어요.</b>' },
-            { title: '아메리카의 농장에서 일해요', sel: 'america', at: 'america', cargo: '설탕·담배·면화', img: 'america',
-              text: '살아남은 사람들은 팔려 가 사탕수수, 담배, 면화 농장에서 <b>돈도 받지 못하고</b> 힘든 일을 했어요. 농장에서 나온 설탕, 담배, 면화가 다시 배에 실렸어요.' },
-            { title: '유럽으로 돌아와요', sel: 'europe', arrow: 'a3', cargo: '설탕·담배·면화', img: 'fr',
-              text: '배는 설탕, 담배, 면화를 싣고 유럽으로 돌아왔어요. 상인들은 이것을 팔아 <b>큰돈을 벌었고</b>, 배는 다시 아프리카로 떠났어요. 한 바퀴 도는 데 보통 1년이 넘게 걸렸어요.' },
+            { title: '아메리카의 농장에서 일해요', sel: 'america', at: 'america', cargo: '설탕·담배·커피', img: 'america',
+              text: '살아남은 사람들은 팔려 가 사탕수수, 담배, 커피 농장에서 <b>돈도 받지 못하고</b> 힘든 일을 했어요. 농장에서 나온 설탕, 담배, 커피가 다시 배에 실렸어요.' },
+            { title: '유럽으로 돌아와요', sel: 'europe', arrow: 'a3', cargo: '설탕·담배·커피', img: 'fr',
+              text: '배는 설탕, 담배, 커피를 싣고 유럽으로 돌아왔어요. 상인들은 이것을 팔아 <b>큰돈을 벌었고</b>, 배는 다시 아프리카로 떠났어요. 한 바퀴 도는 데 보통 1년이 넘게 걸렸어요. 하지만 이 세모는 교과서식 그림이에요. 많은 노예선은 설탕 대신 <b>어음(나중에 돈을 받는 증서)</b>만 싣고 돌아왔고, 브라질 배는 <b>유럽을 거치지 않고</b> 아프리카와 곧장 오갔어요.' },
             { title: '정리해 볼까요?', sel: null, loop: true, summary: true }
         ];
 
@@ -2041,7 +2049,7 @@
 
         function exFlagButtons(active) {
             return '<div class="ex-flags">' + ['uk', 'fr', 'nl', 'pt', 'es'].map(k =>
-                `<button data-act="region" data-r="${k}" class="${k === active ? 'on' : ''}"><img src="${countryData[k].flag.replace('w1280', 'w40')}" alt="">${EX[k].name}</button>`).join('') + '</div>';
+                `<button data-act="region" data-r="${k}" class="${k === active ? 'on' : ''}">${EX[k].name}</button>`).join('') + '</div>';
         }
 
         function renderExPanel() {
@@ -2054,12 +2062,12 @@
                 if (s.summary) {
                     html = `${steps}<h2 class="ex-title">${s.title}</h2>
                         <p class="ex-text">같은 배가 오갔지만, 결과는 대륙마다 전혀 달랐어요.</p>
-                        <div class="ex-sum-row gain"><span><b>유럽</b>물건을 팔고 설탕·담배·면화를 되팔아 부자가 되었어요.</span></div>
+                        <div class="ex-sum-row gain"><span><b>유럽</b>물건을 팔고 설탕·담배·커피를 되팔아 부자가 되었어요.</span></div>
                         <div class="ex-sum-row loss"><span><b>아프리카</b>수많은 젊은이를 빼앗기고, 사람을 잡으려는 전쟁이 늘었어요.</span></div>
                         <div class="ex-sum-row loss"><span><b>아메리카</b>농장 주인은 부자가 되었지만, 끌려온 사람들은 평생 노예로 살았어요.</span></div>
                         <h3 class="ex-h3">물건만 오간 게 아니에요</h3>
                         <p class="ex-text">끌려간 사람들은 고향의 음악, 춤, 음식을 지켜 냈어요. 이것이 브라질의 <b>삼바</b>, 미국의 <b>재즈</b> 같은 문화의 뿌리가 되었어요. 반대로 아메리카의 <b>옥수수와 카사바</b>는 아프리카로 전해져 중요한 식량이 되었어요.</p>
-                        <div class="ex-think"><b>생각해 보기</b><br>이 교류를 "공평한 교류"라고 할 수 있을까요? 왜 그렇게 생각하나요?</div>
+                        <div class="ex-think"><b>생각해 보기</b><br>사람을 물건처럼 사고판 일까지 "교류"라고 불러도 될까요? 옥수수가 건너간 일과 사람이 끌려간 일은 무엇이 다른지 생각해 보세요.</div>
                         <div class="flex flex-wrap gap-2 mt-5">
                             <button class="ex-btn primary" data-act="experience">네 사람의 이야기 따라가기</button>
                             <button class="ex-btn" data-act="quiz">퀴즈 풀기</button>
@@ -2105,7 +2113,7 @@
                     <ul class="ex-arrow-list">
                         <li><span class="ex-num" style="background:#60a5fa">1</span><span>유럽에서 아프리카로 간 <b>물건</b> (옷감·총·술)</span></li>
                         <li><span class="ex-num" style="background:#C24A57">2</span><span>아프리카에서 아메리카로 <b>끌려간 사람들</b></span></li>
-                        <li><span class="ex-num" style="background:#C8A24A">3</span><span>아메리카에서 유럽으로 간 <b>설탕·담배·면화</b></span></li>
+                        <li><span class="ex-num" style="background:#C8A24A">3</span><span>아메리카에서 유럽으로 간 <b>설탕·담배·커피</b></span></li>
                     </ul>
                     <details class="ex-words"><summary>어려운 낱말 풀이</summary><dl>
                         <dt>삼각무역</dt><dd>유럽·아프리카·아메리카 세 대륙을 세모 모양으로 오가며 한 무역</dd>
@@ -2216,7 +2224,7 @@
               fact: '버지니아 등 북아메리카 농장에서 키운 담배는 유럽으로 팔려 가 큰돈이 되었어요.' },
             { id: 'cotton', name: '면화', lane: 'l3',
               hint: '농장에서 키워 공장으로 보냈어요. 큰 방직 공장이 있던 곳은 어디일까요?',
-              fact: '미국 남부 농장의 면화는 영국 맨체스터의 공장으로 가서 옷감이 되었어요. 그 옷감이 다시 1번 뱃길로 아프리카에 실려 갔어요. <b>뱃길이 한 바퀴 이어진 거예요!</b>' },
+              fact: '1700년대 후반부터 카리브해와 브라질의 면화가 영국 맨체스터의 공장으로 갔어요. 하지만 <b>미국 남부의 면화가 쏟아진 것은 1800년대</b>, 조면기가 발명되고(1793년) 영국과 미국이 노예무역을 금지한(1807·1808년) 뒤였어요. 또 삼각무역 시대에 아프리카로 간 옷감은 대부분 <b>인도산 면직물</b>이었어요.' },
             { id: 'coffee', name: '커피', lane: 'l3',
               hint: '카리브해 생도맹그의 농장에서 길렀어요. 카페가 유행한 곳은 어디였을까요?',
               fact: '1700년대 후반 생도맹그(지금의 아이티)는 세계 커피의 절반 가까이를 만들었어요. 유럽의 카페 문화는 이 커피 덕분에 퍼졌어요.' },
@@ -2237,7 +2245,7 @@
         ];
         const XP_TODAY = [
             ['', '과자 속 설탕', '설탕을 누구나 먹게 된 것은 대서양의 사탕수수 농장 때문이었어요. 지금도 일부 농장의 노동 환경이 문제가 되고 있어요.'],
-            ['', '면 티셔츠', '면직물은 1번 뱃길, 면화는 3번 뱃길에 실렸어요. 오늘날에도 면화를 따는 아동 노동이 문제가 되기도 해요.'],
+            ['', '면 티셔츠', '1700년대 아프리카로 간 면직물은 대부분 인도산이었고, 미국 남부의 면화 농장은 1800년대에 커졌어요. 오늘날에도 면화를 따는 아동 노동이 문제가 되기도 해요.'],
             ['', '아메리카노', '유럽의 카페 문화는 카리브해 농장의 커피로 퍼졌어요. 공정무역 커피는 농부에게 정당한 값을 주려는 노력이에요.'],
             ['', '힙합과 K-pop의 리듬', '힙합과 R&B는 아프리카계 미국인의 음악에서 나왔고, 그 뿌리에는 끌려간 사람들이 지켜 낸 리듬이 있어요. K-pop도 이 음악의 영향을 크게 받았어요.']
         ];
@@ -2254,7 +2262,7 @@
                           { label: '항구에서 다른 일을 찾아본다', result: '밧줄 공장, 배 만드는 곳, 총포 가게, 설탕 공장… 어디를 가도 노예무역과 이어진 일뿐이었어요. <b>도시 전체가 이 무역으로 먹고살았던 거예요.</b> 결국 토머스는 배에 올랐어요.' }
                       ], note: '1700년대 후반, 영국 노예선의 절반 이상이 리버풀에서 출발했어요.' },
                     { place: '노예선 "희망호"의 화물칸', title: '배에 짐을 싣다',
-                      text: '화물칸에 맨체스터의 면직물, 버밍엄의 총, 놋쇠 고리, 브랜디 통이 가득 실렸어요. 그런데 목수들이 화물칸 아래에 앉기도 힘들 만큼 낮은 선반을 여러 층으로 짜고 있었어요.',
+                      text: '화물칸에 인도에서 들여온 면직물, 버밍엄의 총, 놋쇠 고리, 브랜디 통이 가득 실렸어요. 그런데 목수들이 화물칸 아래에 앉기도 힘들 만큼 낮은 선반을 여러 층으로 짜고 있었어요.',
                       q: '토머스는 무엇을 할까요?',
                       choices: [
                           { label: '선원에게 선반이 뭐냐고 묻는다', result: '늙은 선원이 웃으며 말했어요. "돌아갈 땐 여기가 꽉 찰 거다." 토머스는 그 말의 뜻을 몇 달 뒤에야 알게 되었어요.' },
@@ -2332,7 +2340,7 @@
                       ], link: '아다가 간 농장의 이야기는 "코피"에서 이어져요.' }
                 ],
                 ending: { text: '모든 것을 빼앗긴 일이었어요. 하지만 아다는 고향의 말과 노래와 기억을 지닌 채 바다를 건넜고, 그것은 아메리카 문화의 한 조각이 되었어요.',
-                    gain: '함께 버틴 배 동무, 그리고 끝까지 지켜 낸 이름과 노래', loss: '가족과 고향과 자유, 그리고 자기 삶을 스스로 고를 권리',
+                    taken: '가족과 고향과 자유, 그리고 자기 삶을 스스로 고를 권리', kept: '빼앗기지 않으려고 끝까지 지켜 낸 이름과 노래. 이것은 노예무역이 준 것이 아니라, 아다가 폭력에 맞서 지켜 낸 것이에요.',
                     q: '아다의 이야기에서 "고를 수 없는" 순간을 만났을 때 어떤 느낌이 들었나요? 토머스가 고를 수 있었던 것과 비교해 보세요.' } },
 
             kofi: { name: '코피', initial: '코', age: '16살', home: '자메이카 사탕수수 농장', color: '#34d399', role: '농장에서 노예로 태어난 소년', next: 'eliza',
@@ -2371,11 +2379,11 @@
                       choices: [
                           { label: '곧 자유가 올 거라고 믿는다', result: '바다 건너의 움직임은 정말로 코피의 삶을 바꾸었어요. 하지만 자유는 생각보다 훨씬 늦게 왔어요.' },
                           { label: '"우리와는 상관없는 일"이라고 생각한다', result: '그러나 바다 건너의 움직임은 결국 코피의 삶을 바꾸었어요. 아주 늦게였지만요.' }
-                      ], after: '영국은 1807년 노예무역을, 1834년 노예제를 폐지했어요. 그래도 "견습생"이라는 이름으로 일은 계속되었고, 코피가 정말 자유를 얻은 것은 1838년, 예순다섯 살이 되어서였어요.' }
+                      ], after: '영국은 1807년 노예무역을 금지했고, 1833년에 노예제 폐지법을 만들어 1834년부터 시행했어요. 그래도 "견습생"이라는 이름으로 일은 계속되었고, 코피가 정말 자유를 얻은 것은 1838년, 예순다섯 살이 되어서였어요.' }
                 ],
                 ending: { text: '평생 이어진 고된 노동이었어요. 그러나 그 농장은 아칸, 이그보, 콩고 사람들이 만나 새로운 말과 음식, 음악을 만든 곳이기도 했어요.',
-                    gain: '여러 고향에서 온 사람들과 함께 만든 말과 이야기, 음악', loss: '평생의 자유와 노동의 대가, 그리고 어머니의 고향',
-                    q: '끌려온 사람들이 만든 문화는 "빼앗긴 교류"일까요, "지켜 낸 교류"일까요? 둘 다라면 왜 그렇게 생각하나요?' } },
+                    taken: '평생의 자유와 노동의 대가, 그리고 어머니의 고향', kept: '여러 고향에서 끌려온 사람들이 서로 기대어 새로 만든 말과 이야기, 음악. 노예제가 준 것이 아니라, 그 속에서 버텨 낸 사람들이 만든 것이에요.',
+                    q: '끌려온 사람들이 만든 문화를 노예무역의 "성과"라고 부르면 어떤 문제가 생길까요? 누가 그 문화를 만들었는지 생각해 보세요.' } },
 
             eliza: { name: '엘리자', initial: '엘', age: '14살', home: '영국 런던', color: '#c084fc', role: '설탕을 먹던 런던의 소녀', next: 'thomas',
                 scenes: [
@@ -2414,7 +2422,7 @@
                       choices: [
                           { label: '계속 설탕을 끊는다', result: '불매 운동은 몇 번이나 잦아들었다가 다시 일어나며 이어졌어요.' },
                           { label: '다시 설탕을 먹는다', result: '운동이 시들해지면서 많은 사람이 다시 설탕을 먹었어요. 꾸준히 목소리를 내는 일은 쉽지 않았어요.' }
-                      ], after: '영국이 마침내 노예무역을 금지한 것은 1807년, 엘리자가 서른 살이 되었을 때였어요. 노예제가 폐지되기까지는 그 뒤로 27년이 더 걸렸어요.' }
+                      ], after: '영국이 마침내 노예무역을 금지한 것은 1807년, 엘리자가 서른 살이 되었을 때였어요. 노예제 폐지법이 시행된 것은 그로부터 27년 뒤인 1834년이었어요.' }
                 ],
                 ending: { text: '처음에는 식탁 위의 달콤함일 뿐이었어요. 그러나 그 뒤에 있는 사람을 알게 되자, 교류는 엘리자가 바꿀 수 있는 것이 되었어요.',
                     gain: '값싸고 달콤한 설탕, 그리고 장사가 잘되는 가게', loss: '엘리자가 잃은 것은 거의 없었어요. 그 대가는 바다 건너 사람들이 치렀어요.',
@@ -2429,7 +2437,6 @@
             { who: 'ada', title: '보니에서 자메이카로, 아다', text: '농장 주인은 일손을 늘리려고 노예선에서 사람을 샀어요. 그중 한 명이 이름을 빼앗긴 열두 살 아다였어요.' },
             { who: 'thomas', title: '리버풀, 토머스의 배', text: '아다를 실어 온 배는 리버풀에서 옷감과 총을 싣고 떠난 배였어요. 그 배는 돌아올 때 설탕을 싣고 와 다시 엘리자의 가게로 보냈어요.' }
         ];
-        const XP_SCALE = { thomas: [55, 45], ada: [3, 97], kofi: [10, 90], eliza: [92, 8] };
 
         const XP_STORE_KEY = 'slave-trade-experience';
         let xpStore = { done: {}, notes: {}, sort: false };
@@ -2622,7 +2629,7 @@
                 <div class="xp-summary">
                     <div class="xp-box xp-insight"><span class="n">1</span><span><b>공평한 맞바꿈이 아니었어요.</b> 1번 뱃길의 옷감·총·놋쇠 고리는 2번 뱃길의 <b>사람</b>과 바뀌었어요. 물건과 사람을 맞바꾼 교류였어요.</span></div>
                     <div class="xp-box xp-insight"><span class="n">2</span><span><b>문화는 사람과 함께 건너갔어요.</b> 벼농사 기술, 북 장단, 아난시 이야기는 모두 2번 뱃길에 있어요. 아프리카의 문화는 <b>끌려간 사람들의 기억</b>을 통해 아메리카에 뿌리내렸어요.</span></div>
-                    <div class="xp-box xp-insight"><span class="n">3</span><span><b>한 바퀴로 이어진 고리였어요.</b> 3번 뱃길의 면화가 유럽에서 옷감이 되어 다시 1번 뱃길로 갔어요. 이익은 계속 불어났고, 그만큼 더 많은 사람이 끌려갔어요.</span></div>
+                    <div class="xp-box xp-insight"><span class="n">3</span><span><b>돈이 돌아 다시 배를 띄웠어요.</b> 3번 뱃길의 설탕과 담배를 팔아 번 돈으로 상인들은 다시 옷감과 총을 사서 배를 띄웠어요. 이익이 불어날수록 더 많은 사람이 끌려갔어요.</span></div>
                     <div class="xp-box xp-insight"><span class="n">4</span><span><b>세모 모양만은 아니었어요.</b> 인도양의 조개가 유럽을 거쳐 아프리카로 가고, 브라질의 담배는 곧장 아프리카로 갔어요. 교류는 <b>온 세계</b>를 잇고 있었어요.</span></div>
                 </div>
 
@@ -2733,8 +2740,9 @@
                 <h1 class="xp-scene-title">${p.name}에게 대서양 교류란?</h1>
                 <p class="xp-text">${e.text}</p>
                 <div class="xp-two">
-                    <div class="gain"><b>교류로 얻은 것</b>${e.gain}</div>
-                    <div class="loss"><b>교류로 잃은 것</b>${e.loss}</div>
+                    ${e.kept ? `<div class="loss"><b>빼앗긴 것</b>${e.taken}</div>
+                    <div class="kept"><b>그래도 지켜 낸 것</b>${e.kept}</div>` : `<div class="gain"><b>얻은 것</b>${e.gain}</div>
+                    <div class="loss"><b>잃은 것</b>${e.loss}</div>`}
                 </div>
                 ${path ? `<h2 class="xp-h2" style="margin-top:2rem;font-size:1.1rem">내가 고른 길</h2><ul class="xp-path">${path}</ul>` : ''}
                 <div class="xp-think"><b>생각해 보기</b><br>${e.q}
@@ -2759,10 +2767,9 @@
                     <li style="--c:${p.color}"><span><b>${c.title}</b>${c.text}${xpStore.done[c.who] ? '' : `<br><small>아직 ${p.name}의 이야기를 듣지 않았어요.</small>`}</span></li>`;
             }).join('');
             const scale = XP_ORDER.map(k => {
-                const p = XP_PEOPLE[k], [g, l] = XP_SCALE[k];
-                return `<div style="--c:${p.color}"><b>${p.name}</b>
-                    <div class="xp-meter" aria-hidden="true"><i style="width:${g}%;background:#C8A24A"></i><i style="width:${l}%;background:#B23A48"></i></div>
-                    <span style="color:#D9B65A">얻음</span> ${p.ending.gain}<br><span style="color:#D7707B">잃음</span> ${p.ending.loss}</div>`;
+                const p = XP_PEOPLE[k], e = p.ending;
+                return `<div style="--c:${p.color}"><b>${p.name}</b> <small style="color:#AEB7D2">${p.role}</small><br>
+                    ${e.kept ? `<span style="color:#D7707B">빼앗긴 것</span> ${e.taken}<br><span style="color:#8FD8C8">지켜 낸 것</span> ${e.kept}` : `<span style="color:#D9B65A">얻은 것</span> ${e.gain}<br><span style="color:#D7707B">잃은 것</span> ${e.loss}`}</div>`;
             }).join('');
             const notes = XP_ORDER.map(k => [k, XP_PEOPLE[k].name + '의 이야기']).concat([['chain', '체험 2 마무리'], ['sort', '더 해 보기 결산표']]);
             return `<div class="xp-wrap">
@@ -2773,8 +2780,8 @@
                 <ol class="xp-chain">${items}</ol>
                 <p class="xp-lead" style="margin-top:1.5rem">네 사람은 한 번도 한자리에 모인 적이 없어요. 하지만 <b>대서양을 오간 배 한 척</b>으로 모두 이어져 있었어요. 교류는 세계를 하나로 이었지만, 그 연결은 평등하지 않았어요.</p>
 
-                <h2 class="xp-h2">교류의 저울: 누가 얻고 누가 잃었나</h2>
-                <p class="xp-lead" style="font-size:.95rem">노란색은 얻은 것, 빨간색은 잃은 것의 크기를 대략 나타내요.</p>
+                <h2 class="xp-h2">같은 배, 다른 자리</h2>
+                <p class="xp-lead" style="font-size:.95rem">토머스와 엘리자에게는 "얻은 것"이 있었어요. 아다와 코피에게 노예무역은 무언가를 주지 않았어요. 그들이 가진 것은 빼앗기지 않으려고 스스로 지켜 낸 것이에요.</p>
                 <div class="xp-scale">${scale}</div>
 
                 <div class="xp-think"><b>마지막 질문</b><br>여러분이 생각하는 "공정한 교류"는 무엇인가요? 노예무역과 무엇이 달라야 할까요? 오늘날 우리가 할 수 있는 일도 함께 적어 보세요.
