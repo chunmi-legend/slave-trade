@@ -646,6 +646,7 @@
         }
         .xp-pick { transition: opacity .5s ease, transform .5s ease; }
         .xp-pick.xp-wait { opacity: 0; transform: translateY(12px); pointer-events: none; height: 0; overflow: hidden; }
+        .xp-menti-code { font-size: 1.15rem; letter-spacing: .06em; color: #F3D77A; }
         .xp-choices { display: flex; flex-direction: column; gap: .6rem; margin-top: .7rem; }
         .xp-choice { text-align: left; padding: 1rem 1.15rem; border-radius: 6px; border: 1px solid #4A5A8F; background: rgba(22, 34, 74, .88); color: #EEF0F4; font: inherit; font-size: 1rem;
                      transition: background .2s, border-color .2s; }
@@ -2752,6 +2753,47 @@
             { who: 'thomas', title: '리버풀, 토머스의 배', text: '아다를 실어 온 배는 리버풀에서 옷감과 총을 싣고 떠난 배였어요. 그 배는 돌아올 때 설탕을 싣고 와 다시 엘리자의 가게로 보냈어요.' }
         ];
 
+        /* ===== 반 친구들과 생각 나누기 (멘티미터) =====
+           멘티미터 발표 화면의 공유(Share) 메뉴에서 '참여 링크'(https://www.menti.com/로 시작)를 복사해 MENTI_URL 에,
+           참여 코드(숫자 8자리)를 MENTI_CODE 에 넣으면 '마지막 질문' 아래에 보내기 버튼이 나타나요.
+           수업마다 새 발표를 만들었다면 이 두 줄만 바꾸면 돼요. 둘 다 비워 두면 아무것도 나타나지 않아요. */
+        const MENTI_URL = '';
+        const MENTI_CODE = '';
+
+        function xpMentiHTML() {
+            const url = /^https:\/\/(www\.)?menti\.com\//.test(MENTI_URL) ? MENTI_URL : (MENTI_CODE ? 'https://www.menti.com/' : '');
+            if (!url) return DRAFT ? '<div class="refs-draft" style="margin-top:1rem">✍️ 작성 모드: <code>MENTI_URL</code>(참여 링크)과 <code>MENTI_CODE</code>(참여 코드)를 넣으면 여기에 "멘티미터로 보내기" 버튼이 나타나요.</div>' : '';
+            const code = MENTI_CODE.replace(/\D/g, '').replace(/(\d{4})(?=\d)/g, '$1 ');
+            return `<div class="xp-menti">
+                <h2 class="xp-h2" style="margin-top:1.6rem">반 친구들과 생각 나누기</h2>
+                <p class="xp-lead" style="font-size:.95rem">버튼을 누르면 위에 적은 생각이 복사되고 멘티미터가 열려요. 멘티미터 칸에 <b>붙여 넣고 제출</b>하면 교실 화면에 모두의 생각이 나타나요.${code ? `<br>참여 코드: <b class="xp-menti-code">${exEsc(code)}</b>` : ''}</p>
+                <div class="flex flex-wrap gap-2 items-center">
+                    <button class="ex-btn primary" data-act="menti-send">멘티미터로 보내기</button>
+                    <span class="xp-saved" id="xp-menti-msg" aria-live="polite"></span>
+                </div>
+            </div>`;
+        }
+        function xpMentiSend() {
+            const msg = document.getElementById('xp-menti-msg');
+            const ta = document.querySelector('textarea[data-note="chain"]');
+            const text = ((ta && ta.value) || xpStore.notes.chain || '').trim();
+            if (!text) { msg.textContent = '먼저 위 칸에 생각을 적어 보세요.'; if (ta) ta.focus(); return; }
+            const url = /^https:\/\/(www\.)?menti\.com\//.test(MENTI_URL) ? MENTI_URL : 'https://www.menti.com/';
+            // 새 창은 클릭 직후에 열어야 막히지 않음
+            const w = window.open(url, '_blank');
+            if (w) w.opener = null;
+            const ok = () => { msg.textContent = w ? '복사했어요. 멘티미터 칸에 붙여 넣고 제출하세요.' : '복사했어요. 팝업이 막혔다면 menti.com에 들어가 코드를 입력하세요.'; };
+            const fallback = () => {
+                const t = document.createElement('textarea');
+                t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+                document.body.appendChild(t); t.select();
+                try { document.execCommand('copy'); ok(); } catch (e) { msg.textContent = '복사하지 못했어요. 직접 선택해서 복사해 주세요.'; }
+                t.remove();
+            };
+            if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fallback);
+            else fallback();
+        }
+
         const XP_STORE_KEY = 'slave-trade-experience';
         let xpStore = { done: {}, notes: {}, sort: false };
         try { const s = JSON.parse(localStorage.getItem(XP_STORE_KEY)); if (s && typeof s === 'object') xpStore = { done: s.done || {}, notes: s.notes || {}, sort: !!s.sort }; } catch (e) {}
@@ -3144,6 +3186,7 @@
                     <textarea class="xp-textarea" data-note="chain" placeholder="내 생각을 적어 보세요.">${exEsc(xpStore.notes.chain || '')}</textarea>
                     <p class="xp-saved">적은 내용은 이 기기에 저장돼요.</p>
                 </div>
+                ${xpMentiHTML()}
 
                 <h2 class="xp-h2">내 생각 노트</h2>
                 <p class="xp-lead" style="font-size:.95rem">체험하면서 적은 생각을 한꺼번에 모아 복사할 수 있어요. 활동지나 과제 제출에 붙여 넣어 보세요.</p>
@@ -3221,6 +3264,7 @@
                 else if (act === 'scene-next') xpNextScene();
                 else if (act === 'toast-x') xpHideToast();
                 else if (act === 'copy-notes') xpCopyNotes();
+                else if (act === 'menti-send') xpMentiSend();
                 else if (act === 'quiz') openQuiz();
                 else if (act === 'reset-all') {
                     if (!confirm('체험 기록과 적은 생각을 모두 지울까요?')) return;
