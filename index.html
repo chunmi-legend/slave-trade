@@ -710,6 +710,12 @@
         .intro-ctrl button:hover, .intro-ctrl button:focus-visible { background: rgba(255,255,255,.18); outline: none; }
         .intro-link[hidden] { display: none; }
         .intro-ai { position: absolute; left: 1rem; top: 1.2rem; margin: 0; padding: .3rem .7rem; border-radius: 6px; background: rgba(0,0,0,.55); font-size: .78rem; color: #D5DBEC; }
+        /* 세로 화면(휴대폰): 영상이 잘리지 않게 전체를 보여 주고, 표시는 버튼 아래로 */
+        @media (max-aspect-ratio: 1/1) {
+            .intro video { object-fit: contain; }
+            .intro-ai { top: 4.2rem; }
+            .intro-cap { bottom: auto; top: calc(50% + 31vw); }
+        }
     </style>
 </head>
 <body>
@@ -1205,7 +1211,7 @@
                 { file: 'images/exchange/netherlands.jpg', where: '교류 지도(네덜란드), "황금시대 암스테르담 항구"', credit: '' },
                 { file: 'images/exchange/portugal.jpg', where: '교류 지도(포르투갈), "리스본 항구"', credit: '' },
                 { file: 'images/exchange/spain.jpg', where: '교류 지도(스페인), "아메리카의 은이 들어온 세비야 항구"', credit: '' },
-                { file: 'images/intro/intro.mp4', where: '첫 화면 인트로 영상', credit: '' },   // 예) 'AI 영상 생성 도구(도구 이름)로 2026년 12월에 만든 재현 영상'
+                { file: 'images/intro/intro.mp4', where: '첫 화면 인트로 영상', credit: 'Google Gemini(Veo)로 2026년 11월에 만든 AI 재현 영상. 실제 기록 화면이 아닙니다.' },
                 { file: 'images/siu.mp4', where: '나라별 명과 암 › 포르투갈의 명(明) 영상', credit: '' },
                 { file: '세계 지도 데이터 (world-atlas)', where: '교류 지도, 항해 타임랩스', credit: 'Natural Earth 지도 데이터를 바탕으로 한 world-atlas, https://github.com/topojson/world-atlas' }
             ]
@@ -3491,9 +3497,9 @@
         const INTRO = {
             src: './images/intro/intro.mp4',
             captions: [
-                { from: 0.3, to: 5.2, text: '1780년대, 영국 리버풀 항구.<br>배에 옷감과 총, 놋쇠 고리가 실립니다.' },
-                { from: 5.6, to: 10.6, text: '서아프리카 보니 강 하구.<br>그 물건들은 사람과 맞바뀌었습니다.' },
-                { from: 11.0, to: 16.0, text: '배의 장부에 이 사람들은 "화물"로 적혔습니다.' }
+                { from: 0.4, to: 5.2, text: '1780년대, 영국 리버풀 항구.<br>배에 옷감과 총, 놋쇠 고리가 실립니다.' },
+                { from: 5.9, to: 12.4, text: '서아프리카 보니 강 하구.<br>그 물건들은 사람과 맞바뀌었습니다.' },
+                { from: 13.2, to: 19.3, text: '배의 장부에 이 사람들은 "화물"로 적혔습니다.' }
             ],
             end: { text: '1789년 영국에서 인쇄된 노예선 브룩스호 도면. 이 배 한 척에 454명이 눕혀졌습니다.<br>이런 항해가 360여 년 동안 3만 6천 번 넘게 이어졌습니다.<small>그림: Description of a Slave Ship (London, 1789)</small>', hold: 6500 }
         };
