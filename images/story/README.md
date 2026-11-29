@@ -183,10 +183,10 @@ Then, leaning forward: "I'm told you sailed on the Hope. Will you tell me what y
 | 파일 | 언제 나오나 | 내용 |
 |---|---|---|
 | `thomas-3-water.mp4` | ③에서 "물을 더 나눠 준다"를 골랐을 때 | 물을 받은 사람이 토머스를 바라보고, 항해사가 소리친다. 끝나면 ④로 이어짐 |
-| `thomas-bad-3.mp4` | ③에서 "시킨 일만 하고 고개를 돌린다"를 골랐을 때 | **배드 엔딩: 고개를 돌린 사람들.** 끝나면 "처음부터 다시" |
-| `thomas-bad-5.mp4` | ⑤에서 "입을 다문다"를 골랐을 때 | **배드 엔딩: 침묵.** 끝나면 "처음부터 다시" |
+| `thomas-3-obey.mp4` (예전 이름 `thomas-bad-3.mp4`) | ③에서 "시킨 일만 하고 고개를 돌린다"를 골랐을 때 | 항해사가 "잘했다, 시키는 대로만 하면…"이라고 칭찬한다. 끝나면 전환 카드 뒤 ④로 이어짐 |
+| `thomas-bad-5.mp4` | ⑤에서 "입을 다문다"를 골랐을 때 | **배드 엔딩 No. 01: 침묵.** 끝나면 "처음부터 다시" |
 
-배드 엔딩은 "살아남지 못한 선택"이 아니라 **노예무역에 가담하거나 침묵한 선택**입니다. 배드 엔딩 글에는 "대부분의 선원도 그랬다"는 역사적 사실을 함께 적어, 한 사람의 잘못이 아니라 수많은 사람의 침묵으로 노예무역이 굴러갔음을 보여 줍니다.
+배드 엔딩은 토머스가 **결과를 바꿀 수 있었는데도 침묵한 선택**(⑤ 증언을 거부함) 하나뿐입니다. ③의 "시킨 일만 한다"는 그 시대 선원 대부분이 그랬던 선택이라 배드 엔딩으로 두지 않고, 그 선택이 노예무역을 굴러가게 했다는 결과만 보여 준 뒤 이야기를 이어 갑니다. (학생 피드백: 시킨 대로 했는데 배드 엔딩이 나오는 것이 이해되지 않는다) 배드 엔딩 글에는 "대부분의 선원도 그랬다"는 역사적 사실을 함께 적어, 한 사람의 잘못이 아니라 수많은 사람의 침묵으로 노예무역이 굴러갔음을 보여 줍니다.
 
 ### `thomas-3-water.mp4` (③과 같은 항해사 첫 화면 사진을 쓰면 좋아요)
 ```
@@ -199,7 +199,7 @@ the camera with dignity. After a moment the first mate's voice shouts from off-s
 ```
 자막: 그만해! 일이나 하라고!
 
-### `thomas-bad-3.mp4`
+### `thomas-3-obey.mp4` (예전 이름 `thomas-bad-3.mp4`)
 ```
 First-person point of view from the rail of the same wooden ship at dusk. The ship is setting
 sail; the mangrove coast of the West African river slowly recedes. Sailors haul ropes, muffled
@@ -227,7 +227,7 @@ away into the crowd. About 6-8 seconds, no text on screen.
 - `ref/mate.jpg`: ③ 영상에서 뽑은 항해사
 - `ref/clarkson.jpg`: ⑤ 영상에서 뽑은 클라크슨
 
-**`thomas-bad-3.mp4` (항해사는 목소리만)**
+**`thomas-3-obey.mp4` (항해사는 목소리만)**
 ```
 First-person point of view from the rail of a wooden sailing ship at dusk, 1788. The ship is
 setting sail; the mangrove coast of a wide West African river slowly recedes into the haze.
