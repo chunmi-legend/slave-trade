@@ -88,6 +88,23 @@
         @keyframes ltRise { from { opacity: 0; transform: translateY(46px) rotateX(-55deg); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
         .landing-sub { margin: 1.5rem 0 0; max-width: 31em; font-size: clamp(1rem, 1.35vw, 1.14rem); line-height: 1.95; color: #D5DBEC; animation: fadeUp 1s ease .8s both; }
         .lt-q { display: block; margin-top: .6rem; font-weight: 400; color: var(--sugar); }
+        .tl-feature { display: flex; align-items: center; gap: 1rem; width: min(100%, 30rem); margin-top: 1.4rem; padding: 1rem 1.2rem; text-align: left; color: var(--sugar);
+                      border-radius: 16px; border: 1px solid rgba(227, 196, 106, .45); background: linear-gradient(135deg, rgba(31, 45, 100, .72), rgba(12, 20, 52, .78));
+                      backdrop-filter: blur(6px); box-shadow: 0 16px 40px rgba(0,0,0,.35); animation: fadeUp 1s ease 1.3s both; transition: transform .25s, border-color .25s, box-shadow .25s; }
+        .tl-feature:hover, .tl-feature:focus-visible { transform: translateY(-3px); border-color: #F3D77A; box-shadow: 0 20px 48px rgba(0,0,0,.45), 0 0 24px rgba(227,196,106,.25); outline: none; }
+        .tl-play { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; color: #1B2246;
+                   background: linear-gradient(135deg, #F3D77A, #C8A24A); box-shadow: 0 0 0 6px rgba(227,196,106,.15); }
+        .tl-body { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+        .tl-body small { font-size: .72rem; letter-spacing: .14em; color: #E3C46A; }
+        .tl-body b { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; line-height: 1.3; }
+        .tl-body > span { font-size: .85rem; line-height: 1.6; color: #C3CADB; }
+        .tl-track { display: flex; align-items: center; gap: .5rem; margin-top: .35rem; font-style: normal; font-size: .7rem; color: #8C97BB; }
+        .tl-track em { font-style: normal; }
+        .tl-bar { position: relative; flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,.12); overflow: hidden; }
+        .tl-bar span { position: absolute; inset: 0 auto 0 0; width: 35%; border-radius: 3px; background: linear-gradient(90deg, transparent, #E0566A, #F3D77A); animation: tlRun 3.2s ease-in-out infinite; }
+        @keyframes tlRun { from { left: -35%; } to { left: 100%; } }
+        html.motion-off .tl-feature { animation: none; }
+        html.motion-off .tl-bar span { animation: none; left: 0; width: 100%; opacity: .5; }
         .landing-legend { display: flex; flex-wrap: wrap; gap: .45rem 1.3rem; margin-top: 1.3rem; font-size: .86rem; color: #AEB7D2; animation: fadeUp 1s ease 1.1s both; }
         .landing-legend i { display: inline-block; width: 1.6rem; height: 3px; border-radius: 3px; margin-right: .5rem; vertical-align: middle; box-shadow: 0 0 10px currentColor; }
         @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
@@ -299,7 +316,7 @@
 
         .center-card {
             position: absolute; left: 50%; bottom: 1.5rem; transform: translateX(-50%);
-            width: min(92vw, 640px); z-index: 11; pointer-events: none;
+            width: min(92vw, 640px); z-index: 11; pointer-events: none; margin-bottom: 2.4rem;
             background: rgba(10, 18, 48, 0.9); border: 1px solid rgba(255,255,255,.25);
             border-radius: 6px; padding: 1.25rem 1.5rem;
             backdrop-filter: blur(10px);
@@ -307,8 +324,39 @@
         .cc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem 1.5rem; margin: .9rem 0; }
         .cc-grid dt { font-size: .75rem; color: #A7B0C8; }
         .cc-grid dd { margin: 0; font-weight: 700; font-size: .95rem; }
-        .cc-think { font-size: .9rem; line-height: 1.75; color: #E3E7F0; border-top: 1px solid rgba(255,255,255,.15); padding-top: .8rem; }
-        .cc-hint { font-size: .8rem; color: #A7B0C8; margin-top: .6rem; }
+        /* 아래에서 위로 올리는 항구 지도 */
+        .port-sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 20; height: min(86vh, 760px); transform: translateY(calc(100% - 3rem));
+                      transition: transform .55s cubic-bezier(.2, .8, .2, 1); display: flex; flex-direction: column; pointer-events: none; }
+        .port-sheet.open { transform: translateY(0); }
+        .port-sheet.dragging { transition: none; }
+        .ps-handle { pointer-events: auto; align-self: center; display: flex; flex-direction: column; align-items: center; gap: .35rem; height: 3rem; padding: .45rem 1.6rem 0;
+                     border: 1px solid rgba(227,196,106,.45); border-bottom: 0; border-radius: 16px 16px 0 0; background: rgba(10, 18, 48, .92); color: #F3D77A;
+                     font-size: .85rem; touch-action: none; cursor: grab; backdrop-filter: blur(8px); }
+        .ps-handle:active { cursor: grabbing; }
+        .ps-grip { width: 2.6rem; height: 4px; border-radius: 4px; background: rgba(243,215,122,.7); }
+        .ps-body { pointer-events: auto; flex: 1; overflow-y: auto; padding: 1.2rem clamp(1rem, 4vw, 3rem) 2rem; border-top: 1px solid rgba(227,196,106,.45);
+                   background: linear-gradient(180deg, rgba(10, 18, 48, .97), rgba(6, 11, 32, .98)); backdrop-filter: blur(10px); color: var(--sugar); }
+        .ps-body h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.4rem, 3vw, 2rem); color: #F3D77A; }
+        .ps-lead { margin: .3rem 0 1rem; font-size: .9rem; color: #AEB7D2; }
+        .ps-wrap { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+        #ps-map { width: 100%; height: auto; border-radius: 12px; background: #0b1538; border: 1px solid rgba(255,255,255,.12); }
+        #ps-map .land { fill: #26346A; stroke: #3A4A86; stroke-width: .5; }
+        #ps-map .grat { fill: none; stroke: rgba(255,255,255,.06); }
+        #ps-map .lead { stroke: rgba(243,215,122,.6); stroke-width: 1; }
+        #ps-map .dot { fill: #F3D77A; }
+        #ps-map .pin circle { fill: #E0566A; stroke: #FBF3E4; stroke-width: 1.5; cursor: pointer; }
+        #ps-map .pin text { fill: #fff; font-size: 12px; font-weight: 700; text-anchor: middle; pointer-events: none; }
+        #ps-map .pin.on circle { fill: #F3D77A; }
+        #ps-map .pin.on text { fill: #1B2246; }
+        #ps-map .lbl { fill: #FBF3E4; font-size: 13px; paint-order: stroke; stroke: #0b1538; stroke-width: 3px; }
+        .ps-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+        .ps-list li { display: grid; grid-template-columns: 1.9rem 1fr; gap: .7rem; padding: .7rem .8rem; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); cursor: pointer; }
+        .ps-list li.on { border-color: #E3C46A; background: rgba(227,196,106,.1); }
+        .ps-list .n { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: #E0566A; font-weight: 700; font-size: .9rem; }
+        .ps-list li.on .n { background: #F3D77A; color: #1B2246; }
+        .ps-list b { display: block; font-size: 1.02rem; }
+        .ps-list small { display: block; margin-top: .15rem; font-size: .85rem; line-height: 1.6; color: #C3CADB; }
+        @media (max-width: 760px) { .ps-wrap { grid-template-columns: 1fr; } }
 
         .detail-header {
             position: absolute; top: 0; left: 0; width: 100%;
@@ -864,6 +912,15 @@
                     <span><i style="background:#E0566A"></i>아메리카로 끌려간 사람들</span>
                     <span><i style="background:#EEF0F4"></i>유럽으로 간 설탕·담배·커피</span>
                 </div>
+                <button class="tl-feature" onclick="openMap()" aria-label="370년의 항해 타임랩스 보기">
+                    <span class="tl-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+                    <span class="tl-body">
+                        <small>타임랩스</small>
+                        <b>370년의 항해를 한눈에</b>
+                        <span>기록된 노예선 항해 3만여 번이 지도 위의 점이 되어 대서양을 건너요.</span>
+                        <i class="tl-track" aria-hidden="true"><em>1500</em><span class="tl-bar"><span></span></span><em>1870</em></i>
+                    </span>
+                </button>
             </section>
             <nav class="chapters" aria-label="배움의 순서">
                 <button class="chapter" data-step="1" onclick="openExchange()" style="--i:0; --c:#7FA8FF">
@@ -886,7 +943,6 @@
                 </button>
             </nav>
             <p class="landing-foot">
-                <button class="refs-link" onclick="openMap()">370년의 항해를 타임랩스로 보기</button>
                 <button class="refs-link" onclick="openRefs()">참고문헌과 그림 출처</button>
                 <button class="refs-link intro-link" id="intro-again" hidden onclick="playIntro()">인트로 영상 다시 보기</button>
                 <button class="refs-link motion-btn" id="motion-btn" onclick="toggleMotion()">움직임 효과 끄기</button>
@@ -964,8 +1020,21 @@
                 <div><dt>주요 출발 항구</dt><dd id="cc-ports"></dd></div>
                 <div><dt>주요 도착지</dt><dd id="cc-dest"></dd></div>
             </dl>
-            <p class="cc-think"><strong class="text-[#D9B65A]">생각해 보기</strong> <span id="cc-think"></span></p>
-            <p class="cc-hint">막대를 오른쪽으로 끌면 명(明), 왼쪽으로 끌면 암(暗)이 보입니다. 하지만 끝까지 밀어도 다른 쪽은 사라지지 않아요. 둘은 따로 떨어진 두 이야기가 아니라 하나의 구조이기 때문이에요. 키보드 ← → 키도 쓸 수 있어요.</p>
+        </div>
+
+        <div id="port-sheet" class="port-sheet" aria-label="항구 지도">
+            <button type="button" class="ps-handle" id="ps-handle" aria-expanded="false" aria-controls="ps-body">
+                <span class="ps-grip" aria-hidden="true"></span>
+                <span id="ps-handle-text">위로 밀어 항구 지도 보기</span>
+            </button>
+            <div class="ps-body" id="ps-body">
+                <h3 id="ps-title"></h3>
+                <p class="ps-lead">노예선이 출발한 이 나라의 주요 항구예요. 번호를 누르면 설명이 표시돼요.</p>
+                <div class="ps-wrap">
+                    <svg id="ps-map" viewBox="0 0 900 500" role="img" aria-label="대서양 지도 위 항구 위치"></svg>
+                    <ol id="ps-list" class="ps-list"></ol>
+                </div>
+            </div>
         </div>
 
         <div id="slider-wrapper" tabindex="0" role="slider" aria-label="명과 암 비교 슬라이더" aria-valuemin="10" aria-valuemax="90" aria-valuenow="50">
@@ -1598,16 +1667,114 @@
             document.getElementById('light-link').innerText = `${d.dark.title}. ${d.link}`;
             document.getElementById('dark-link').innerText = `${d.light.title}. ${d.link}`;
             document.getElementById('cc-name').innerText = d.name;
+            renderPortSheet(key); psSetOpen(false);
             document.getElementById('cc-people').innerText = d.stats.people;
             document.getElementById('cc-period').innerText = d.stats.period;
             document.getElementById('cc-ports').innerText = d.stats.ports;
             document.getElementById('cc-dest').innerText = d.stats.dest;
-            document.getElementById('cc-think').innerText = d.think;
             sliderButton.classList.add('hint');
             setSliderPct(50);
             currentCountry = key;
             showScreen('detail-screen', '#country-' + key);
             sliderWrapper.focus({ preventScroll: true });
+        }
+
+        /* ================= 나라별 항구 지도 (아래에서 위로) ================= */
+        const PORTS = {
+            pt: [{ n: '리우데자네이루', at: [-43.2, -22.9], note: '19세기 브라질 노예무역의 중심이에요. 대서양을 건너온 배가 가장 많이 닿은 항구 가운데 하나예요.' },
+                 { n: '살바도르(바이아)', at: [-38.5, -12.97], note: '담배와 사탕수수 술을 싣고 베냉만과 곧장 오간 항구예요.' },
+                 { n: '리스본', at: [-9.14, 38.72], note: '포르투갈 왕국의 수도이자 초기 노예무역의 중심이에요.' }],
+            uk: [{ n: '리버풀', at: [-2.99, 53.41], note: '18세기 후반 영국 노예선의 절반 이상이 이곳에서 출발했어요.' },
+                 { n: '브리스톨', at: [-2.59, 51.45], note: '18세기 전반, 리버풀보다 먼저 노예무역으로 번성한 항구예요.' },
+                 { n: '런던', at: [-0.12, 51.5], note: '왕립아프리카회사가 있던 초기 노예무역의 중심이에요.' }],
+            fr: [{ n: '낭트', at: [-1.55, 47.22], note: '프랑스 노예선이 가장 많이 출발한 항구예요.' },
+                 { n: '보르도', at: [-0.58, 44.84], note: '생도맹그의 설탕·커피 무역으로 번성했고, 노예선도 이곳에서 떠났어요.' },
+                 { n: '라로셸', at: [-1.15, 46.16], note: '대서양에 면한 오랜 무역항으로 노예선을 보냈어요.' },
+                 { n: '르아브르', at: [0.11, 49.49], note: '센강 어귀의 항구로, 18세기 후반 노예선 출항이 늘었어요.' }],
+            es: [{ n: '아바나', at: [-82.37, 23.11], note: '19세기 쿠바 노예무역의 중심 항구예요. 금지된 뒤에도 몰래 노예선이 드나들었어요.' },
+                 { n: '카디스', at: [-6.29, 36.53], note: '18세기 이후 스페인 대서양 무역의 중심 항구예요.' },
+                 { n: '세비야', at: [-5.98, 37.39], note: '16~17세기 아메리카 무역의 관문이었어요.' }],
+            nl: [{ n: '플리싱언', at: [3.57, 51.44], note: '18세기 네덜란드 노예선이 많이 출발한 제일란트의 항구예요.' },
+                 { n: '미델뷔르흐', at: [3.61, 51.5], note: '노예무역을 한 중앙제일란트회사(MCC)의 본거지예요.' },
+                 { n: '암스테르담', at: [4.9, 52.37], note: '노예무역을 이끈 서인도 회사의 중심 도시예요.' }]
+        };
+        let psKey = null;
+        function renderPortSheet(key) {
+            psKey = key;
+            const ports = PORTS[key] || [], d = countryData[key];
+            document.getElementById('ps-title').textContent = `${d.name}의 노예무역 항구`;
+            const svg = document.getElementById('ps-map'), narrow = window.innerWidth < 760;
+            const W = narrow ? 460 : 900, H = narrow ? 380 : 500;   // 휴대폰에서는 좁은 지도로 그려 글씨가 작아지지 않게
+            svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+            let out = '';
+            if (window.d3) {
+                // 항구들이 모인 지역에 맞춰 확대 (가로 최소 22°, 세로 최소 12°로 둘레의 바다와 땅이 함께 보이게)
+                const lons = ports.map(q => q.at[0]), lats = ports.map(q => q.at[1]);
+                const cx = (Math.min(...lons) + Math.max(...lons)) / 2, cy = (Math.min(...lats) + Math.max(...lats)) / 2;
+                const sx = Math.max(22, (Math.max(...lons) - Math.min(...lons)) * 1.5), sy = Math.max(12, (Math.max(...lats) - Math.min(...lats)) * 1.5);
+                const proj = d3.geoMercator().fitExtent([[30, 30], [W - 30, H - 30]], { type: 'MultiPoint', coordinates: [[cx - sx / 2, cy - sy / 2], [cx + sx / 2, cy + sy / 2]] });
+                const path = d3.geoPath(proj);
+                out += `<path class="grat" d="${path(d3.geoGraticule10())}"/>`;
+                if (window.topojson && worldGeoData) out += topojson.feature(worldGeoData, worldGeoData.objects.countries).features.map(f => { const dd = path(f); return dd ? `<path class="land" d="${dd}"/>` : ''; }).join('');
+                // 가까이 붙은 항구는 번호표를 위아래로 벌려 쌓고, 실제 위치와 선으로 이음
+                const pts = ports.map((pt, i) => { const [x, y] = proj(pt.at); return { i, x, y, lx: x, ly: y }; });
+                const gap = 28, order = pts.slice().sort((a, b) => a.y - b.y);
+                for (let k = 1; k < order.length; k++) {
+                    const a = order[k - 1], b = order[k];
+                    if (Math.abs(b.x - a.x) < 150 && b.ly - a.ly < gap) b.ly = a.ly + gap;
+                }
+                // 쌓은 묶음이 원래 위치에서 너무 아래로 밀리지 않게 가운데로 되돌림
+                const shift = order.reduce((t, q) => t + (q.ly - q.y), 0) / order.length;
+                order.forEach(q => { if (q.ly !== q.y || order.some(o => o !== q && Math.abs(o.x - q.x) < 150 && Math.abs(o.y - q.y) < gap)) q.ly -= shift; });
+                out += pts.map(q => `<line class="lead" x1="${q.x}" y1="${q.y}" x2="${q.lx}" y2="${q.ly}"/><circle class="dot" cx="${q.x}" cy="${q.y}" r="2.5"/>`).join('');
+                out += pts.map((q, i) => `<g class="pin" data-i="${i}" tabindex="0" role="button" aria-label="${i + 1}. ${ports[i].n}"><circle cx="${q.lx}" cy="${q.ly}" r="11"/><text x="${q.lx}" y="${q.ly + 4}">${i + 1}</text></g>`).join('');
+                out += pts.map((q, i) => { const left = q.lx > W - 160; return `<text class="lbl" x="${q.lx + (left ? -16 : 16)}" y="${q.ly + 4}" text-anchor="${left ? 'end' : 'start'}">${ports[i].n}</text>`; }).join('');
+            }
+            svg.innerHTML = out;
+            document.getElementById('ps-list').innerHTML = ports.map((pt, i) => `<li data-i="${i}"><span class="n">${i + 1}</span><span><b>${pt.n}</b><small>${pt.note}</small></span></li>`).join('');
+            psSelect(0);
+        }
+        function psSelect(i) {
+            document.querySelectorAll('#ps-map .pin').forEach(g => g.classList.toggle('on', +g.dataset.i === i));
+            document.querySelectorAll('#ps-list li').forEach(li => li.classList.toggle('on', +li.dataset.i === i));
+        }
+        function psSetOpen(open) {
+            const sh = document.getElementById('port-sheet');
+            sh.classList.toggle('open', open);
+            sh.style.transform = '';
+            document.getElementById('ps-handle').setAttribute('aria-expanded', open);
+            document.getElementById('ps-handle-text').textContent = open ? '아래로 내려 닫기' : '위로 밀어 항구 지도 보기';
+        }
+        function initPortSheet() {
+            const sh = document.getElementById('port-sheet'), h = document.getElementById('ps-handle');
+            let startY = null, moved = 0, base = 0;
+            h.addEventListener('pointerdown', e => {
+                startY = e.clientY; moved = 0;
+                base = sh.classList.contains('open') ? 0 : sh.offsetHeight - h.offsetHeight;
+                sh.classList.add('dragging'); h.setPointerCapture(e.pointerId);
+            });
+            h.addEventListener('pointermove', e => {
+                if (startY == null) return;
+                moved = e.clientY - startY;
+                const y = Math.max(0, Math.min(sh.offsetHeight - h.offsetHeight, base + moved));
+                sh.style.transform = `translateY(${y}px)`;
+            });
+            const end = () => {
+                if (startY == null) return;
+                startY = null; sh.classList.remove('dragging');
+                const open = sh.classList.contains('open');
+                if (Math.abs(moved) < 6) psSetOpen(!open);          // 누르기만 하면 열고 닫기
+                else if (moved < -50) psSetOpen(true);              // 위로 밀면 열기
+                else if (moved > 50) psSetOpen(false);              // 아래로 내리면 닫기
+                else psSetOpen(open);
+            };
+            h.addEventListener('pointerup', end);
+            h.addEventListener('pointercancel', end);
+            const map = document.getElementById('ps-map');
+            map.addEventListener('click', e => { const g = e.target.closest('.pin'); if (g) psSelect(+g.dataset.i); });
+            map.addEventListener('keydown', e => { const g = e.target.closest('.pin'); if (g && (e.key === 'Enter' || e.key === ' ')) { psSelect(+g.dataset.i); e.preventDefault(); } });
+            document.getElementById('ps-list').addEventListener('click', e => { const li = e.target.closest('li'); if (li) psSelect(+li.dataset.i); });
+            worldReady.then(() => { if (psKey) renderPortSheet(psKey); });
         }
 
         function goBack() {
@@ -2179,7 +2346,7 @@
             { title: '아메리카의 농장에서 일해요', sel: 'america', at: 'america', cargo: '설탕·담배·커피', img: 'america',
               text: '살아남은 사람들은 팔려 가 사탕수수, 담배, 커피 농장에서 <b>돈도 받지 못하고</b> 힘든 일을 했어요. 농장에서 나온 설탕, 담배, 커피가 다시 배에 실렸어요.' },
             { title: '유럽으로 돌아와요', sel: 'europe', arrow: 'a3', cargo: '설탕·담배·커피', img: 'fr',
-              text: '배는 설탕, 담배, 커피를 싣고 유럽으로 돌아왔어요. 상인들은 이것을 팔아 <b>큰돈을 벌었고</b>, 배는 다시 아프리카로 떠났어요. 한 바퀴 도는 데 보통 1년이 넘게 걸렸어요. 하지만 이 세모는 교과서식 그림이에요. 많은 노예선은 설탕 대신 <b>어음(나중에 돈을 받는 증서)</b>만 싣고 돌아왔고, 브라질 배는 <b>유럽을 거치지 않고</b> 아프리카와 곧장 오갔어요.' },
+              text: '배는 설탕, 담배, 커피를 싣고 유럽으로 돌아왔어요. 상인들은 이것을 팔아 <b>큰돈을 벌었고</b>, 배는 다시 아프리카로 떠났어요. 한 바퀴 도는 데 보통 1년이 넘게 걸렸어요.' },
             { title: '정리해 볼까요?', sel: null, loop: true, summary: true }
         ];
 
@@ -3936,6 +4103,7 @@
         renderSources();
         initExperience();
         initFmv();
+        initPortSheet();
         initIntro();
         if (location.hash) route();
     </script>
