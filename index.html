@@ -611,7 +611,7 @@
         .xp-today button.on .more { display: block; }
         .xp-today button.on { border-color: #D9B65A; }
 
-        /* 네 사람 */
+        /* 인물 이야기 */
         .xp-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-top: 1.8rem; }
         .xp-person { position: relative; text-align: left; padding: 1.3rem; border-radius: 6px; background: #16224A; border: 1px solid #34447A; border-top: 5px solid var(--c);
                      color: inherit; font: inherit; display: flex; flex-direction: column; gap: .5rem; transition: transform .2s, border-color .2s; }
@@ -879,7 +879,7 @@
                     <span class="ch-num">4</span><span class="ch-title">더 넓게 보기</span><span class="ch-desc">세모 바깥의 뱃길, 사상과 종교, 폐지 뒤의 불평등</span>
                 </button>
                 <button class="chapter" data-step="5" onclick="openExperience()" style="--i:4; --c:#5FD3C0">
-                    <span class="ch-num">5</span><span class="ch-title">이야기 따라가기</span><span class="ch-desc">같은 배로 이어진 네 사람의 이야기</span>
+                    <span class="ch-num">5</span><span class="ch-title">토머스의 항해</span><span class="ch-desc">견습 선원이 되어 노예선에 오르는 실사 인터랙티브 이야기</span>
                 </button>
                 <button class="chapter" data-step="6" onclick="openQuiz()" style="--i:5; --c:#C79BFF">
                     <span class="ch-num">6</span><span class="ch-title">정리하기</span><span class="ch-desc">퀴즈로 확인하고 내 생각을 정리해요</span>
@@ -1230,7 +1230,7 @@
             <p class="text-xs text-slate-500 mt-12">참고: SlaveVoyages(slavevoyages.org) 대서양 노예무역 데이터베이스 추정치. 수치는 반올림했으며 연구에 따라 다를 수 있습니다.
                 <button class="refs-link" onclick="openRefs()">참고문헌과 그림 출처 전체 보기</button></p>
             <div class="mt-8 flex flex-wrap gap-3">
-                <button onclick="openExperience('people')" class="home-btn feature">다음 단계: 네 사람의 이야기 따라가기</button>
+                <button onclick="openExperience('thomas')" class="home-btn feature">다음 단계: 토머스의 항해</button>
                 <button onclick="showScreen('voices-screen')" class="home-btn">앞 장: 끌려간 사람들의 시선</button>
                 <button onclick="openExchange()" class="home-btn">교류 지도에서 4번 뱃길 보기</button>
             </div>
@@ -1430,8 +1430,8 @@
                 { text: 'Afonso I (Mvemba a Nzinga), Letter to King João III of Portugal, 6 July 1526. In António Brásio (ed.), Monumenta Missionaria Africana, Vol. 1 (Lisbon, 1952). English trans. in Basil Davidson, The African Past (Boston: Little, Brown, 1964).', note: '역사 읽기 › 아프리카에 남은 상처 사료' },
                 { text: 'John Newton, Thoughts upon the African Slave Trade (London, 1788).', note: '역사 읽기 › 삼각무역 사료' },
                 { text: 'Alexander Falconbridge, An Account of the Slave Trade on the Coast of Africa (London, 1788).', note: '역사 읽기 › 중간 항로 사료' },
-                { text: 'Olaudah Equiano, The Interesting Narrative of the Life of Olaudah Equiano, or Gustavus Vassa, the African (London, 1789).', note: '역사 읽기 › 끌려간 사람의 목소리 사료, 체험 1' },
-                { text: 'William Fox, An Address to the People of Great Britain, on the Propriety of Abstaining from West India Sugar and Rum (London, 1791). 판마다 부제가 조금씩 다름.', note: '역사 읽기 › 폐지까지의 긴 길 사료, 체험 1(엘리자의 이야기)' },
+                { text: 'Olaudah Equiano, The Interesting Narrative of the Life of Olaudah Equiano, or Gustavus Vassa, the African (London, 1789).', note: '역사 읽기 › 끌려간 사람의 목소리 사료' },
+                { text: 'William Fox, An Address to the People of Great Britain, on the Propriety of Abstaining from West India Sugar and Rum (London, 1791). 판마다 부제가 조금씩 다름.', note: '역사 읽기 › 폐지까지의 긴 길 사료' },
                 { text: 'Acte de l\'Indépendance d\'Haïti (Gonaïves, 1 January 1804). English trans. in Laurent Dubois and John D. Garrigus (eds.), Slave Revolution in the Caribbean, 1789–1804: A Brief History with Documents (Boston: Bedford/St. Martin\'s, 2006).', note: '역사 읽기 › 멈추지 않은 저항 사료' },
             ],
             studies: [   // 연구서·논문 (역사학자의 책과 글)
@@ -1446,7 +1446,7 @@
                 { text: 'UCL Department of History, "Legacies of British Slavery", https://www.ucl.ac.uk/lbs/', note: '1833년 영국 노예제 폐지법과 노예 주인 배상금 기록 (더 넓게 보기)' },
             ],
             images: [    // 그림·사진·영상 출처 (credit 을 채우면 학생 화면에 보여요)
-                { file: 'images/exchange/africa.jpg', where: '교류 지도(아프리카), 엘리자의 이야기, "노예선 브룩스호에 사람을 빽빽하게 실은 모습을 그린 도면 (1789년 런던판)"', credit: '' },
+                { file: 'images/exchange/africa.jpg', where: '교류 지도(아프리카), 인트로 영상 마지막 장면, "노예선 브룩스호에 사람을 빽빽하게 실은 모습을 그린 도면 (1789년 런던판)"', credit: '' },
                 { file: 'images/exchange/caribbean.jpg', where: '교류 지도(아메리카), "사탕수수 농장에서 일하는 사람들을 그린 그림 (1823년)"', credit: '' },
                 { file: 'images/exchange/uk.jpg', where: '교류 지도(유럽·영국), "18세기 리버풀 항구"', credit: '' },
                 { file: 'images/exchange/france.jpg', where: '교류 지도(프랑스), "낭트의 부자 상인들이 지은 저택"', credit: '' },
@@ -2466,7 +2466,7 @@
                         <p class="ex-text">끌려간 사람들은 고향의 음악, 춤, 음식을 지켜 냈어요. 이것이 브라질의 <b>삼바</b>, 미국의 <b>재즈</b> 같은 문화의 뿌리가 되었어요. 반대로 아메리카의 <b>옥수수와 카사바</b>는 아프리카로 전해져 중요한 식량이 되었어요.</p>
                         <div class="ex-think"><b>생각해 보기</b><br>사람을 물건처럼 사고판 일까지 "교류"라고 불러도 될까요? 옥수수가 건너간 일과 사람이 끌려간 일은 무엇이 다른지 생각해 보세요.</div>
                         <div class="flex flex-wrap gap-2 mt-5">
-                            <button class="ex-btn primary" data-act="experience">네 사람의 이야기 따라가기</button>
+                            <button class="ex-btn primary" data-act="experience">토머스의 항해 따라가기</button>
                             <button class="ex-btn" data-act="quiz">퀴즈 풀기</button>
                             <button class="ex-btn" data-act="story">처음부터 다시</button>
                         </div>
@@ -2648,9 +2648,10 @@
             ['', '힙합과 K-pop의 리듬', '힙합과 R&B는 아프리카계 미국인의 음악에서 나왔고, 그 뿌리에는 끌려간 사람들이 지켜 낸 리듬이 있어요. K-pop도 이 음악의 영향을 크게 받았어요.']
         ];
 
-        // 체험 1: 같은 배, 네 사람 (실제 기록을 바탕으로 만든 가상 인물)
+        // 체험 1: 토머스의 항해 (실제 기록을 바탕으로 만든 가상 인물)
         const XP_PEOPLE = {
-            thomas: { name: '토머스', initial: '토', age: '15살', home: '영국 리버풀', color: '#60a5fa', role: '노예선을 탄 견습 선원', next: 'ada',
+            thomas: { name: '토머스', initial: '토', age: '15살', home: '영국 리버풀', color: '#60a5fa', role: '노예선을 탄 견습 선원',
+                intro: ['1788년 봄, 영국 리버풀. 열다섯 살 토머스는 가난한 밧줄 장인의 둘째 아들이다.', '그리고 곧, 아프리카로 떠나는 노예선 "희망호"의 견습 선원이 된다.', '이제부터 당신은 토머스의 눈으로 그 배에 오른다.'],
                 scenes: [
                     { place: '영국 리버풀 항구, 1788년 봄', title: '일자리를 찾아서',
                       video: './images/story/thomas-1.mp4', subs: [{ from: 1.6, to: 5.4, text: '일자리 찾나, 꼬마? \'희망호\'가 다음 물때에 아프리카로 떠난다.' }, { from: 5.9, to: 8.8, text: '돌아오면 임금도 두둑하지. 밧줄은 당길 줄 아나?' }],
@@ -2677,7 +2678,7 @@
                             video: './images/story/thomas-3-water.mp4', subs: [{ from: 6.8, to: 9.6, text: '그만해! 일이나 하라고!' }] },
                           { label: '시킨 일만 하고 고개를 돌린다', card: '토머스는 시킨 일만 했다. 대부분의 선원도 그랬다. 그렇게 "시키는 대로 한" 수많은 손이 노예무역을 굴러가게 했다.', result: '대부분의 선원이 그렇게 했어요. 그렇게 "시키는 대로 한" 수많은 사람의 손으로 노예무역은 굴러갔어요. 그 눈빛은 토머스의 기억에서 오래도록 지워지지 않았어요.',
                             video: './images/story/thomas-3-obey.mp4', subs: [{ from: 4.3, to: 8.2, text: '잘했다. 시키는 대로만 하면 이 배에서 잘 지낼 거다.' }] }
-                      ], link: '이 아이의 이야기는 "아다"에서 이어져요.' },
+                      ] },
                     { place: '대서양 한가운데, 중간 항로', title: '모두가 병든 배', enter: '배는 사람들을 가득 싣고 대서양으로 나섰다',
                       video: './images/story/thomas-4.mp4', subs: [{ from: 2.6, to: 4.6, text: '아래에 가둬 두라고 했다.' }, { from: 5.1, to: 7.8, text: '하루 늦을 때마다 돈이 날아간다.' }],
                       text: '두 달 가까운 항해 동안 화물칸 아래에서는 매일 신음 소리가 들렸어요. 열병이 돌아 갇힌 사람들이 숨졌고, 선원들도 쓰러졌어요.',
@@ -2700,150 +2701,16 @@
                 ],
                 ending: { text: '일자리이자 돈벌이였지만, 평생 지울 수 없는 기억이기도 했어요.',
                     gain: '임금과 바다 경험, 그리고 리버풀이라는 도시의 번영', loss: '함께 떠난 동료 선원들, 그리고 화물칸 아래에서 본 수많은 죽음',
-                    q: '토머스 한 사람이 배를 타지 않았다면 노예무역이 멈췄을까요? 한 사람의 선택과 도시 전체가 얽힌 구조 가운데 무엇이 더 큰 힘을 가졌을까요?' } },
-
-            ada: { name: '아다', initial: '아', age: '12살', home: '서아프리카 이그보 마을', color: '#f59e0b', role: '납치되어 바다를 건넌 소녀', next: 'kofi',
-                scenes: [
-                    { place: '이그보 마을 (지금의 나이지리아 동남부), 1788년', title: '맏딸 아다',
-                      text: '"아다"는 이그보 말로 <b>"맏딸"</b>이라는 뜻이에요. 아다의 마을 사람들은 얌을 키우고 천을 짜고, 나흘마다 열리는 장에서 물건을 사고팔았어요. 요즘 어른들은 아이들끼리만 있지 말라고 자주 당부해요. 아이를 훔쳐 가는 사람들이 있다는 소문 때문이에요.',
-                      q: '오늘 아다는 무엇을 할까요?',
-                      choices: [
-                          { label: '어른들이 일하러 간 사이 지붕에 올라 망을 본다', result: '아다는 동생과 함께 지붕 위에서 낯선 사람이 오는지 살폈어요. 올라우다 에퀴아노도 어린 시절 이렇게 망을 봤다고 자서전에 썼어요.' },
-                          { label: '어머니를 따라 장에 간다', result: '장터에는 바닷가에서 온 유럽 옷감과 놋쇠 고리, 총이 놓여 있었어요. 아다는 이 물건들이 <b>무엇과 바뀌어</b> 여기까지 왔는지 아직 몰랐어요.' }
-                      ] },
-                    { place: '마을, 어느 날 오후', title: '담을 넘어온 사람들',
-                      text: '어른들이 모두 밭에 나간 오후, 낯선 사람 둘이 담을 넘어 들어왔어요. 그들은 아다와 남동생을 붙잡았어요.',
-                      q: '아다는 어떻게 할까요?',
-                      choices: [
-                          { label: '소리를 질러 도움을 청한다', result: '입이 막혔어요. 아무도 오지 않았어요.' },
-                          { label: '동생 손을 잡고 도망친다', result: '몇 걸음 가지 못해 붙잡혔어요.' }
-                      ], after: '아다가 무엇을 골랐든 결과는 같았어요. 이 순간부터 아다는 자기 삶을 스스로 고를 수 없게 되었어요.' },
-                    { place: '바닷가로 가는 길, 몇 주 동안', title: '헤어짐',
-                      text: '아다와 동생은 몇 주 동안 걸으며 여러 번 다른 사람에게 팔렸어요. 어느 날 아침, 낯선 상인이 동생만 데려가려 했어요.',
-                      q: '아다는 어떻게 할까요?',
-                      choices: [
-                          { label: '동생의 손을 끝까지 놓지 않는다', result: '어른들이 억지로 둘을 떼어 놓았어요. 아다는 그 뒤로 다시는 동생을 보지 못했어요.' },
-                          { label: '동생과 함께 팔려 가겠다고 한다', locked: '고를 수 없어요. 아다에게는 그런 권리가 없었어요.' }
-                      ], note: '에퀴아노도 납치된 뒤 함께 끌려온 누나와 헤어졌고, 다시는 만나지 못했어요.' },
-                    { place: '보니 항구, 처음 본 바다', title: '집채만 한 배',
-                      text: '아다는 처음으로 바다를 보았어요. 바다 위에는 집채만 한 배가 떠 있었고, 낯선 얼굴의 선원들이 알아들을 수 없는 말로 소리쳤어요. 한 어린 선원이 아다를 오래 바라보았어요.',
-                      q: '배 위에서 아다는 어떻게 할까요?',
-                      choices: [
-                          { label: '이그보 말을 하는 사람을 찾는다', result: '"얘야, 이리 오렴." 같은 고향 말을 하는 아주머니가 아다를 꼭 안아 주었어요. 같은 배에 탄 사람들은 서로를 <b>"배 동무"</b>라고 부르며 평생 가족처럼 여겼어요.' },
-                          { label: '아무 말 없이 바다만 바라본다', result: '겁에 질린 아다의 손을 옆에 있던 아주머니가 말없이 잡아 주었어요. 같은 배에 탄 사람들은 서로를 <b>"배 동무"</b>라고 부르며 평생 가족처럼 여겼어요.' }
-                      ], note: '에퀴아노는 자서전에서 노예선에 처음 올랐을 때 선원들이 자신을 잡아먹으려는 줄 알았다고 썼어요.' },
-                    { place: '중간 항로, 두 달 가까이', title: '배 밑바닥에서',
-                      text: '사람들은 쇠사슬에 묶인 채 겨우 누울 만한 선반에 갇혔어요. 공기는 뜨겁고 더러웠어요. 날씨가 좋은 날에는 갑판으로 끌려 올라가 억지로 춤을 춰야 했어요. 몸이 약해지면 값이 떨어진다는 이유였어요.',
-                      q: '아다는 어떻게 버틸까요?',
-                      choices: [
-                          { label: '아주머니와 고향 노래를 부른다', result: '낮은 목소리로 시작한 노래를 다른 사람들이 따라 불렀어요. 말이 다른 사람들도 장단을 맞췄어요. <b>노래는 서로가 살아 있다는 신호</b>였어요.' },
-                          { label: '고향의 모든 것을 하나하나 떠올린다', result: '아다는 장날의 소리, 어머니의 얼굴, 동생의 웃음을 매일 밤 떠올렸어요. 빼앗긴 것이 많았지만 <b>기억만은 빼앗기지 않으려</b> 했어요.' }
-                      ], after: '함께 배에 오른 사람 가운데 여러 명이 끝내 육지를 보지 못했어요.' },
-                    { place: '자메이카 킹스턴, 1788년 가을', title: '두 개의 이름',
-                      text: '배가 자메이카에 닿자 사람들은 시장에 세워져 팔렸어요. 아다를 산 사탕수수 농장 주인은 아다를 <b>"메리"</b>라고 불렀어요.',
-                      q: '아다는 어떻게 할까요?',
-                      choices: [
-                          { label: '"메리"라는 이름에 대답한다', result: '대답하지 않으면 매를 맞았어요. 아다는 낮에는 메리로 불렸어요. 하지만 밤이 되면 배 동무 아주머니는 여전히 "아다"라고 불러 주었어요.' },
-                          { label: '마음속으로 "나는 아다야"라고 되뇐다', result: '겉으로는 메리라고 불렸지만 마음속 이름은 지켜 냈어요. 많은 노예들이 이렇게 <b>두 개의 이름</b>을 지니고 살았어요.' }
-                      ], link: '아다가 간 농장의 이야기는 "코피"에서 이어져요.' }
-                ],
-                ending: { text: '모든 것을 빼앗긴 일이었어요. 하지만 아다는 고향의 말과 노래와 기억을 지닌 채 바다를 건넜고, 그것은 아메리카 문화의 한 조각이 되었어요.',
-                    taken: '가족과 고향과 자유, 그리고 자기 삶을 스스로 고를 권리', kept: '빼앗기지 않으려고 끝까지 지켜 낸 이름과 노래. 이것은 노예무역이 준 것이 아니라, 아다가 폭력에 맞서 지켜 낸 것이에요.',
-                    q: '아다의 이야기에서 "고를 수 없는" 순간을 만났을 때 어떤 느낌이 들었나요? 토머스가 고를 수 있었던 것과 비교해 보세요.' } },
-
-            kofi: { name: '코피', initial: '코', age: '16살', home: '자메이카 사탕수수 농장', color: '#34d399', role: '농장에서 노예로 태어난 소년', next: 'eliza',
-                scenes: [
-                    { place: '자메이카 사탕수수 농장, 1789년 수확기', title: '금요일에 태어난 아이',
-                      text: '"코피"는 가나 아칸 말로 <b>"금요일에 태어난 남자아이"</b>라는 뜻이에요. 아칸 출신인 어머니가 지어 준 이름이에요. 코피는 이 농장에서 노예로 태어났어요. 노예의 자식은 태어날 때부터 노예였어요. 수확기에는 사탕수수를 베고, 즙을 짜고, 끓이는 일이 밤낮없이 이어졌어요.',
-                      q: '오늘 코피는 어디서 일할까요?',
-                      choices: [
-                          { label: '밭에서 사탕수수를 벤다', result: '뜨거운 햇볕 아래 감독관의 채찍이 하루 종일 따라다녔어요.' },
-                          { label: '설탕 끓이는 작업장에서 일한다', result: '펄펄 끓는 솥 옆에서 밤새 일하다 졸면 크게 다치기 일쑤였어요.' }
-                      ], after: '사실 코피는 어디서 일할지 고를 수 없었어요. 감독관이 정했지요. 설탕 한 숟가락에는 이런 노동이 담겨 있었어요.' },
-                    { place: '농장 오두막, 새로 온 사람들', title: '말이 통하지 않는 소녀',
-                      text: '노예선이 들어온 뒤, 이그보 말만 하는 소녀가 농장에 왔어요. 주인은 소녀를 "메리"라고 불렀지만 소녀는 대답하지 않았어요. 농장에는 아칸, 이그보, 콩고 등 <b>서로 다른 말을 쓰던 사람들</b>이 함께 살았어요.',
-                      q: '코피는 소녀에게 무엇을 해 줄까요?',
-                      choices: [
-                          { label: '농장에서 쓰는 말을 가르쳐 준다', result: '영어와 여러 아프리카 말이 섞인 농장의 말을 하나씩 알려 주었어요. 이렇게 섞여 만들어진 말이 지금 자메이카 사람들이 쓰는 <b>"파트와"</b>의 뿌리가 되었어요.' },
-                          { label: '거미 아난시 이야기를 들려준다', result: '작은 거미 아난시가 꾀로 힘센 호랑이를 골탕 먹이는 이야기(아프리카의 표범 이야기가 자메이카로 건너와 호랑이로 바뀌었어요)에 소녀가 처음으로 웃었어요. <b>약한 자가 꾀로 이기는 이야기</b>는 노예들에게 작은 희망이었어요.' }
-                      ], link: '이 소녀가 바로 "아다"예요.' },
-                    { place: '일요일의 텃밭과 장터', title: '일요일의 작은 자유',
-                      text: '일요일에는 노예들도 작은 텃밭을 가꿀 수 있었어요. 아프리카에서 온 <b>얌과 오크라</b>, 아메리카의 <b>옥수수</b>를 함께 키웠어요. 남은 것은 장터에 내다 팔았어요.',
-                      q: '코피는 일요일에 무엇을 할까요?',
-                      choices: [
-                          { label: '채소를 팔아 돈을 모은다', result: '코피는 언젠가 자유를 사려고 동전을 모았어요. 하지만 자유의 값은 몇 년을 모아도 닿기 힘들 만큼 비쌌어요.' },
-                          { label: '밤에 사람들과 모여 북을 친다', result: '북소리에 사람들이 모여 춤을 추었어요. 하지만 농장 주인들은 북을 금지하기도 했어요. <b>북소리로 반란 신호를 주고받을까</b> 두려웠기 때문이에요.' }
-                      ] },
-                    { place: '푸른 산 아래, 밤', title: '할머니의 이야기',
-                      text: '코피의 할머니는 1760년 이야기를 몰래 들려주었어요. 아칸 출신 <b>"태키"</b>가 이끈 사람들이 농장에서 들고일어났던 큰 반란 이야기였어요. 산속에는 오래전 도망친 사람들이 세운 <b>"마룬"</b> 마을도 있다고 했어요.',
-                      q: '코피는 무엇을 마음먹을까요?',
-                      choices: [
-                          { label: '언젠가 산으로 도망칠 꿈을 꾼다', result: '붙잡힌 사람은 끔찍한 벌을 받았어요. 게다가 마룬들은 영국과 맺은 약속 때문에 새로 도망친 사람을 돌려보내야 했어요. 탈출은 목숨을 건 일이었어요.' },
-                          { label: '이 이야기를 다음 아이들에게 전하기로 한다', result: '저항의 이야기는 이렇게 입에서 입으로 전해졌어요. 1831년 자메이카에서는 또 한 번 큰 봉기가 일어났어요.' }
-                      ] },
-                    { place: '농장, 1791년', title: '바다 건너 들려온 소식',
-                      text: '항구를 오가는 선원들이 소식을 전했어요. 영국에서 노예무역을 없애자는 사람들이 늘고 있고, 가까운 프랑스 식민지 생도맹그에서는 노예들이 들고일어났다는 거예요.',
-                      q: '코피는 이 소식을 어떻게 받아들일까요?',
-                      choices: [
-                          { label: '곧 자유가 올 거라고 믿는다', result: '바다 건너의 움직임은 정말로 코피의 삶을 바꾸었어요. 하지만 자유는 생각보다 훨씬 늦게 왔어요.' },
-                          { label: '"우리와는 상관없는 일"이라고 생각한다', result: '그러나 바다 건너의 움직임은 결국 코피의 삶을 바꾸었어요. 아주 늦게였지만요.' }
-                      ], after: '영국은 1807년 노예무역을 금지했고, 1833년에 노예제 폐지법을 만들어 1834년부터 시행했어요. 그래도 "견습생"이라는 이름으로 일은 계속되었고, 코피가 정말 자유를 얻은 것은 1838년, 예순다섯 살이 되어서였어요.' }
-                ],
-                ending: { text: '평생 이어진 고된 노동이었어요. 그러나 그 농장은 아칸, 이그보, 콩고 사람들이 만나 새로운 말과 음식, 음악을 만든 곳이기도 했어요.',
-                    taken: '평생의 자유와 노동의 대가, 그리고 어머니의 고향', kept: '여러 고향에서 끌려온 사람들이 서로 기대어 새로 만든 말과 이야기, 음악. 노예제가 준 것이 아니라, 그 속에서 버텨 낸 사람들이 만든 것이에요.',
-                    q: '끌려온 사람들이 만든 문화를 노예무역의 "성과"라고 부르면 어떤 문제가 생길까요? 누가 그 문화를 만들었는지 생각해 보세요.' } },
-
-            eliza: { name: '엘리자', initial: '엘', age: '14살', home: '영국 런던', color: '#c084fc', role: '설탕을 먹던 런던의 소녀', next: 'thomas',
-                scenes: [
-                    { place: '런던의 식료품 가게, 1791년 아침', title: '홍차에 설탕 두 숟가락',
-                      text: '엘리자의 아버지는 런던에서 식료품 가게를 해요. 엘리자는 아침마다 홍차에 설탕을 두 숟가락씩 넣어요. 100년 전에는 부자들만 먹던 설탕을, 이제는 가난한 집도 먹을 만큼 영국 사람들은 설탕을 많이 먹게 되었어요.',
-                      q: '엘리자는 어떻게 할까요?',
-                      choices: [
-                          { label: '설탕을 한 숟가락 더 넣는다', result: '달콤한 차는 엘리자의 하루를 여는 즐거움이었어요. 엘리자는 설탕이 어디서 오는지 생각해 본 적이 없었어요.' },
-                          { label: '아버지께 설탕이 어디서 오는지 묻는다', result: '"카리브해의 자메이카 같은 곳에서 오지. 덕분에 우리 가게도 장사가 잘된단다." 아버지는 <b>누가</b> 그 설탕을 만들었는지는 말하지 않았어요.' }
-                      ], link: '그 설탕을 만든 사람의 이야기는 "코피"에서 볼 수 있어요.' },
-                    { place: '엘리자의 방', title: '오빠가 가져온 것',
-                      img: ['./images/exchange/africa.jpg', '노예선 브룩스호에 사람들을 실은 모습을 그린 도면 (1789년 런던판)'],
-                      text: '오빠가 요즘 런던에서 화제라며 책 한 권과 그림 한 장을 가져왔어요. 책은 노예였던 <b>올라우다 에퀴아노</b>가 쓴 자서전이고, 그림은 노예선 <b>"브룩스호"</b>에 사람들을 실은 모습을 그린 것이에요.',
-                      q: '엘리자는 무엇을 먼저 볼까요?',
-                      choices: [
-                          { label: '에퀴아노의 책을 읽는다', result: '열한 살에 납치되어 누나와 헤어지고, 배 밑바닥에서 바다를 건넌 이야기였어요. <b>엘리자와 비슷한 나이의 아이</b> 이야기였어요.' },
-                          { label: '노예선 그림을 들여다본다', result: '사람들이 숟가락을 포개 놓은 것처럼 빈틈없이 줄지어 누워 있었어요. 이 그림은 영국 곳곳에 퍼져 많은 사람에게 충격을 주었어요.' }
-                      ] },
-                    { place: '런던, 1791년 가을', title: '설탕을 끊을까?',
-                      text: '윌리엄 폭스라는 사람이 쓴 소책자가 큰 화제가 되었어요. 노예가 만든 설탕을 먹는 것은 <b>그 사람들의 고통을 먹는 것과 같다</b>는 거센 내용이었어요. 사람들은 노예가 만든 설탕을 사지 말자고 했어요.',
-                      q: '엘리자는 어떻게 할까요?',
-                      choices: [
-                          { label: '가족에게 설탕을 끊자고 한다', result: '엘리자의 가족도 설탕 없이 차를 마시기 시작했어요. 이렇게 설탕을 끊은 영국 사람이 <b>약 30만 명</b>이나 되었어요. 아버지 가게에는 "노예가 만들지 않은 동인도 설탕"이라는 팻말이 붙었어요.' },
-                          { label: '"나 하나 안 먹는다고 뭐가 달라져?" 하고 망설인다', result: '많은 사람이 그렇게 생각했어요. 하지만 <b>약 30만 명</b>이 함께 설탕을 끊자 가게들이 "노예가 만들지 않은 설탕"을 따로 팔기 시작했어요. 한 사람 한 사람의 선택이 모이자 시장이 움직였어요.' }
-                      ] },
-                    { place: '런던, 1792년', title: '목소리를 내는 방법',
-                      text: '노예무역을 없애 달라는 청원서가 전국에서 500개 넘게 의회로 보내졌어요. 당시 여성은 투표를 할 수 없었지만, 불매 운동과 모임으로 목소리를 냈어요.',
-                      q: '엘리자는 무엇을 할까요?',
-                      choices: [
-                          { label: '"나는 사람이 아닌가요, 형제가 아닌가요?" 메달을 단다', result: '도자기 회사 웨지우드가 만든 이 메달에는 무릎 꿇은 노예가 새겨져 있었어요. 사람들은 이것을 브로치나 머리핀으로 달고 다니며 생각을 드러냈어요.' },
-                          { label: '친구들에게 에퀴아노의 책을 빌려준다', result: '에퀴아노는 영국 곳곳을 돌며 강연하고 책을 팔았어요. 그의 책은 여러 번 다시 찍을 만큼 널리 읽혔어요.' }
-                      ] },
-                    { place: '런던, 1792년 이후', title: '긴 기다림',
-                      text: '1792년 의회는 노예무역을 "점차" 없애기로 결정했어요. 하지만 프랑스와의 전쟁 등을 핑계로 결정은 계속 미뤄졌어요.',
-                      q: '엘리자는 어떻게 할까요?',
-                      choices: [
-                          { label: '계속 설탕을 끊는다', result: '불매 운동은 몇 번이나 잦아들었다가 다시 일어나며 이어졌어요.' },
-                          { label: '다시 설탕을 먹는다', result: '운동이 시들해지면서 많은 사람이 다시 설탕을 먹었어요. 꾸준히 목소리를 내는 일은 쉽지 않았어요.' }
-                      ], after: '영국이 마침내 노예무역을 금지한 것은 1807년, 엘리자가 서른 살이 되었을 때였어요. 노예제 폐지법이 시행된 것은 그로부터 27년 뒤인 1834년이었어요.' }
-                ],
-                ending: { text: '처음에는 식탁 위의 달콤함일 뿐이었어요. 그러나 그 뒤에 있는 사람을 알게 되자, 교류는 엘리자가 바꿀 수 있는 것이 되었어요.',
-                    gain: '값싸고 달콤한 설탕, 그리고 장사가 잘되는 가게', loss: '엘리자가 잃은 것은 거의 없었어요. 그 대가는 바다 건너 사람들이 치렀어요.',
-                    q: '오늘 우리가 쓰는 초콜릿, 옷, 스마트폰 뒤에도 보이지 않는 사람이 있을까요? 엘리자처럼 우리가 할 수 있는 일은 무엇일까요?' } }
+                    q: '토머스 한 사람이 배를 타지 않았다면 노예무역이 멈췄을까요? 한 사람의 선택과 도시 전체가 얽힌 구조 가운데 무엇이 더 큰 힘을 가졌을까요?' } }
         };
-        const XP_ORDER = ['thomas', 'ada', 'kofi', 'eliza'];
+        const XP_ORDER = ['thomas'];
 
         // 체험 2: 설탕 한 숟가락의 여행
         const XP_CHAIN = [
-            { who: 'eliza', title: '런던, 엘리자의 홍차', text: '엘리자가 아침마다 넣은 설탕 두 숟가락. 그 설탕은 아버지 가게에 들어온 자메이카산 설탕이었어요.' },
-            { who: 'kofi', title: '자메이카, 코피의 손', text: '그 설탕은 코피가 베고, 짜고, 밤새 끓인 사탕수수에서 나왔어요. 코피는 그 대가로 아무것도 받지 못했어요.' },
-            { who: 'ada', title: '보니에서 자메이카로, 아다', text: '농장 주인은 일손을 늘리려고 노예선에서 사람을 샀어요. 그중 한 명이 이름을 빼앗긴 열두 살 아다였어요.' },
-            { who: 'thomas', title: '리버풀, 토머스의 배', text: '아다를 실어 온 배는 리버풀에서 옷감과 총을 싣고 떠난 배였어요. 그 배는 돌아올 때 설탕을 싣고 와 다시 엘리자의 가게로 보냈어요.' }
+            { color: '#c084fc', title: '런던, 엘리자의 홍차', text: '엘리자가 아침마다 넣은 설탕 두 숟가락. 그 설탕은 아버지 가게에 들어온 자메이카산 설탕이었어요.' },
+            { color: '#34d399', title: '자메이카, 코피의 손', text: '그 설탕은 코피가 베고, 짜고, 밤새 끓인 사탕수수에서 나왔어요. 코피는 그 대가로 아무것도 받지 못했어요.' },
+            { color: '#f59e0b', title: '보니에서 자메이카로, 아다', text: '농장 주인은 일손을 늘리려고 노예선에서 사람을 샀어요. 그중 한 명이 이름을 빼앗긴 열두 살 아다였어요.' },
+            { color: '#60a5fa', title: '리버풀, 토머스의 배', text: '아다를 실어 온 배는 리버풀에서 옷감과 총을 싣고 떠난 배였어요. 그 배는 돌아올 때 설탕을 싣고 와 다시 엘리자의 가게로 보냈어요.' }
         ];
 
         /* ===== 반 친구들과 생각 나누기 (멘티미터) =====
@@ -2907,9 +2774,14 @@
         const XP_PERSON_SVG = '<svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><circle cx="20" cy="12" r="7"/><path d="M6 38c0-9 6-15 14-15s14 6 14 15z"/></svg>';
 
         function openExperience(sub) {
-            const views = { sort: 'sort', people: 'people', sugar: 'chain' };
+            const views = { sort: 'sort', sugar: 'chain' };
             xpHideToast();
             xpCloseModal();
+            if (sub === 'people' || sub === 'thomas') {   // 예전 주소(#experience-people)도 토머스 이야기로
+                showScreen('experience-screen', '#experience-thomas');
+                xpStartPerson('thomas');
+                return;
+            }
             xp.view = views[sub] || 'hub';
             if (xp.view === 'sort' && !xp.sort) xpSortReset();
             showScreen('experience-screen', '#experience' + (sub && views[sub] ? '-' + sub : ''));
@@ -2925,7 +2797,7 @@
 
         function xpRender(toTop) {
             const body = document.getElementById('xp-body');
-            const html = { hub: xpHubHTML, sort: xpSortHTML, sortDone: xpSortDoneHTML, people: xpPeopleHTML, story: xpStoryHTML, ending: xpEndingHTML, chain: xpChainHTML }[xp.view]();
+            const html = { hub: xpHubHTML, sort: xpSortHTML, sortDone: xpSortDoneHTML, story: xpStoryHTML, ending: xpEndingHTML, chain: xpChainHTML }[xp.view]();
             body.innerHTML = html;
             if (toTop) document.getElementById('experience-screen').scrollTop = 0;
             if (xp.view === 'story') fmvMaybeOpen();
@@ -2950,7 +2822,13 @@
             document.documentElement.classList.add('fmv-on');
             const req = box.requestFullscreen || box.webkitRequestFullscreen;
             if (req && !document.fullscreenElement) { try { const r = req.call(box); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
-            fmvLoad();
+            fmvBegin();
+        }
+        // 첫 장면 전에는 인물 소개 카드(검은 화면)를 먼저 보여 줌
+        function fmvBegin() {
+            const p = XP_PEOPLE[xp.person];
+            if (xp.scene === 0 && xp.pick == null && p.intro) fmvCard(p.intro, fmvLoad);
+            else fmvLoad();
         }
         function fmvClose() {
             const box = fmvEl('fmv'), v = fmvEl('fmv-video');
@@ -3046,7 +2924,7 @@
         function fmvRestart() {
             xp.scene = 0; xp.pick = null; xp.path = [];
             xpRender(true);
-            if (fmvHasVideo(fmvScene())) fmvLoad(); else fmvClose();
+            if (fmvHasVideo(fmvScene())) fmvBegin(); else fmvClose();
         }
         function fmvNext() {
             const last = xp.scene === XP_PEOPLE[xp.person].scenes.length - 1;
@@ -3108,7 +2986,7 @@
 
         /* ----- 체험실 첫 화면 ----- */
         function xpHubHTML() {
-            const n = xpDoneCount();
+            const done = xpStore.done.thomas;
             const row = (num, act, title, desc, note, btn) => `<li class="path-step">
                     <span class="num">${num}</span>
                     <h2>${title}</h2>
@@ -3117,17 +2995,17 @@
                 </li>`;
             return `<div class="xp-wrap">
                 <h1 class="xp-h1">대서양을 건넌 것은<br>물건만이 아니었어요</h1>
-                <p class="xp-lead">대서양 교류는 세 대륙을 하나로 이었어요. 그 연결 속에서 누가 무엇을 얻고, 누가 무엇을 잃었을까요? 앞에서 배운 내용을 바탕으로, 그 시대를 살았던 네 사람의 이야기를 따라가 보세요.</p>
+                <p class="xp-lead">대서양 교류는 세 대륙을 하나로 이었어요. 그 연결 속에서 누가 무엇을 얻고, 누가 무엇을 잃었을까요? 1788년 리버풀의 열다섯 살 견습 선원 토머스가 되어, 노예선 "희망호"에 직접 올라 보세요.</p>
                 <ol class="path" style="margin-top:2rem">
-                    ${row(1, 'go-people', '같은 배, 네 사람', '선원, 끌려간 소녀, 농장의 소년, 런던의 소녀가 같은 배로 이어져 있어요. 한 사람씩 이야기를 따라가며, 사람마다 고를 수 있었던 것이 어떻게 달랐는지 살펴봐요.',
-                        n ? `네 사람 가운데 ${n}명의 이야기를 들었어요.` : '한 사람당 5분쯤 걸려요.', '이야기 고르기')}
-                    ${row(2, 'go-chain', '설탕 한 숟가락의 여행', '런던의 홍차에 들어간 설탕 한 숟가락을 거꾸로 따라가며, 네 이야기를 하나로 이어 정리해요.',
-                        n === 4 ? '' : '네 사람의 이야기를 먼저 들으면 더 잘 보여요.', '정리하기')}
+                    ${row(1, 'go-thomas', '토머스의 항해', '실사 영상으로 보는 인터랙티브 이야기예요. 토머스의 눈으로 리버풀 항구에서 서아프리카, 중간 항로를 거쳐 다시 리버풀로 돌아와요. 선택에 따라 이야기가 달라지고, 배드 엔딩도 있어요.',
+                        done ? '토머스의 이야기를 끝까지 봤어요. 다른 선택도 해 보세요.' : '10분쯤 걸려요. 소리를 켜고 보세요.', '이야기 시작하기')}
+                    ${row(2, 'go-chain', '설탕 한 숟가락의 여행', '런던의 홍차에 들어간 설탕 한 숟가락을 거꾸로 따라가며, 대서양을 오간 배 한 척이 어떤 사람들을 이어 놓았는지 정리해요.',
+                        '', '정리하기')}
                 </ol>
                 <h2 class="xp-h2" style="font-size:1.3rem;color:var(--muted);margin-top:0">시간이 남는다면</h2>
                 <p class="xp-lead" style="margin-top:.4rem">화물 카드를 알맞은 뱃길에 실으며 상품, 사람, 문화, 작물이 어떻게 오갔는지 복습해요. 10분쯤 걸려요.${xpStore.sort ? ' 한 번 끝까지 해 봤어요.' : ''}</p>
                 <button class="home-btn" data-act="go-sort" style="margin-top:.4rem">어느 뱃길에 실렸을까?</button>
-                <p class="home-note" style="margin-top:3rem">네 사람은 에퀴아노의 자서전, 선원들의 증언, 농장 기록, 설탕 불매 운동 자료 같은 실제 기록을 바탕으로 만든 가상 인물이에요. 적은 생각은 이 기기에만 저장돼요.</p>
+                <p class="home-note" style="margin-top:3rem">토머스는 노예선 선원들의 증언(토머스 클라크슨이 모은 기록)과 노예선 기록을 바탕으로 만든 가상 인물이에요. 영상은 AI로 생성한 재현 영상이에요. 적은 생각은 이 기기에만 저장돼요.</p>
             </div>`;
         }
 
@@ -3224,7 +3102,6 @@
                 <p class="xp-text" style="font-size:.95rem;color:#CDD3E2">이들이 지닌 <b>기술과 문화</b>도 함께 바다를 건넜어요. 그래서 2번 뱃길에는 벼농사 기술, 북 장단, 아난시 이야기도 실려 있어요. 이것들은 빼앗긴 사람들이 <b>몸과 기억 속에 지켜 낸</b> 것들이에요.</p>
                 <div class="flex flex-wrap gap-2 mt-5">
                     <button class="ex-btn primary" data-act="modal-close">기억할게요, 계속하기</button>
-                    <button class="ex-btn" data-act="modal-ada">끌려간 소녀 "아다"의 이야기 듣기</button>
                 </div>
             </div>`;
             m.hidden = false;
@@ -3279,29 +3156,10 @@
             </div>`;
         }
 
-        /* ----- 체험 1: 네 사람 ----- */
-        function xpPeopleHTML() {
-            return `<div class="xp-wrap">
-                <div class="xp-top"><button class="ex-btn" data-act="hub">${XP_BACK} 체험실</button></div>
-                <h1 class="xp-h1">같은 배, 네 사람</h1>
-                <p class="xp-lead">1788년, 배 한 척이 리버풀을 떠나 아프리카와 자메이카를 거쳐 돌아왔어요. 이 배와 얽힌 네 사람 가운데 한 명을 골라 그 사람의 이야기를 따라가 보세요. 장면마다 그 사람이 할 수 있었던 선택이 나오는데, <b>사람마다 고를 수 있는 것이 달랐어요.</b></p>
-                <div class="xp-pick">${XP_ORDER.map(k => {
-                    const p = XP_PEOPLE[k];
-                    return `<button class="xp-person" style="--c:${p.color}" data-act="person" data-k="${k}">
-                        ${xpStore.done[k] ? '<span class="xp-badge">들었어요</span>' : ''}
-                        <b>${p.name}</b>
-                        <small>${p.age}, ${p.home}</small>
-                        <span>${p.role}</span>
-                    </button>`;
-                }).join('')}</div>
-                <p class="xp-lead" style="margin-top:1.6rem;font-size:.95rem">추천 순서: 토머스 → 아다 → 코피 → 엘리자. 네 사람의 이야기를 모두 들으면 <b>체험 2</b>에서 하나로 이어 볼 수 있어요. (지금 ${xpDoneCount()} / 4명)</p>
-            </div>`;
-        }
-
         function xpStartPerson(k) {
             if (!XP_PEOPLE[k]) return;
             xp.person = k; xp.scene = 0; xp.pick = null; xp.path = []; xp.fmvOff = false;
-            xpGo('story', 'people');
+            xpGo('story', 'thomas');
         }
 
         function xpWhoBar(p, idx) {
@@ -3331,7 +3189,7 @@
                 </div>
                 <div class="flex gap-2 mt-5"><button class="ex-btn primary" data-act="scene-next">${last ? '이야기 마무리하기' : '다음 장면'}</button></div>` : '';
             return `<div class="xp-wrap"><div class="xp-scene" style="--c:${p.color}">
-                <div class="xp-top"><button class="ex-btn" data-act="go-people">${XP_BACK} 인물 고르기</button></div>
+                <div class="xp-top"><button class="ex-btn" data-act="hub">${XP_BACK} 체험실</button></div>
                 ${xpWhoBar(p, xp.scene)}
                 <p class="xp-place">${sc.place}</p>
                 <h1 class="xp-scene-title">${sc.title}</h1>
@@ -3366,11 +3224,10 @@
         }
 
         function xpEndingHTML() {
-            const k = xp.person, p = XP_PEOPLE[k], e = p.ending, nx = XP_PEOPLE[p.next];
+            const k = xp.person, p = XP_PEOPLE[k], e = p.ending;
             const path = p.scenes.map((sc, i) => xp.path[i] != null ? `<li><span>${sc.title}</span>${sc.choices[xp.path[i]].label}</li>` : '').join('');
-            const all = xpDoneCount() === 4;
             return `<div class="xp-wrap"><div class="xp-scene" style="--c:${p.color}">
-                <div class="xp-top"><button class="ex-btn" data-act="go-people">${XP_BACK} 인물 고르기</button></div>
+                <div class="xp-top"><button class="ex-btn" data-act="hub">${XP_BACK} 체험실</button></div>
                 ${xpWhoBar(p)}
                 <p class="xp-place">이야기를 마치며</p>
                 <h1 class="xp-scene-title">${e.kept ? `${p.name}에게 이 바닷길은 무엇이었나?` : `${p.name}에게 대서양 교류란?`}</h1>
@@ -3386,39 +3243,25 @@
                     <p class="xp-saved">적은 내용은 이 기기에 저장돼요.</p>
                 </div>
                 <div class="flex flex-wrap gap-2 mt-6">
-                    ${all ? '<button class="ex-btn primary" data-act="go-chain">체험 2. 네 이야기를 하나로 잇기</button>' : ''}
-                    <button class="ex-btn${all ? '' : ' primary'}" data-act="person" data-k="${p.next}">이어서 ${nx.name}의 이야기 듣기${xpStore.done[p.next] ? ' (다시)' : ''}</button>
+                    <button class="ex-btn primary" data-act="go-chain">체험 2. 설탕 한 숟가락의 여행</button>
                     <button class="ex-btn" data-act="person" data-k="${k}">처음부터 다른 선택 해 보기</button>
                 </div>
-                <p class="xp-note" style="margin-top:1.2rem">들은 이야기: ${xpDoneCount()} / 4명</p>
+
             </div></div>`;
         }
 
         /* ----- 체험 2: 설탕 한 숟가락의 여행 ----- */
         function xpChainHTML() {
-            const n = xpDoneCount();
-            const items = XP_CHAIN.map((c, i) => {
-                const p = XP_PEOPLE[c.who];
-                return `${i ? '<li class="arrow" aria-hidden="true">▼</li>' : ''}
-                    <li style="--c:${p.color}"><span><b>${c.title}</b>${c.text}${xpStore.done[c.who] ? '' : `<br><small>아직 ${p.name}의 이야기를 듣지 않았어요.</small>`}</span></li>`;
-            }).join('');
-            const scale = XP_ORDER.map(k => {
-                const p = XP_PEOPLE[k], e = p.ending;
-                return `<div style="--c:${p.color}"><b>${p.name}</b> <small style="color:#AEB7D2">${p.role}</small><br>
-                    ${e.kept ? `<span style="color:#D7707B">빼앗긴 것</span> ${e.taken}<br><span style="color:#8FD8C8">지켜 낸 것</span> ${e.kept}` : `<span style="color:#D9B65A">얻은 것</span> ${e.gain}<br><span style="color:#D7707B">잃은 것</span> ${e.loss}`}</div>`;
-            }).join('');
+            const items = XP_CHAIN.map((c, i) => `${i ? '<li class="arrow" aria-hidden="true">▼</li>' : ''}
+                    <li style="--c:${c.color}"><span><b>${c.title}</b>${c.text}</span></li>`).join('');
             const notes = XP_ORDER.map(k => [k, XP_PEOPLE[k].name + '의 이야기']).concat([['chain', '체험 2 마무리'], ['sort', '더 해 보기 결산표']]);
             return `<div class="xp-wrap">
                 <div class="xp-top"><button class="ex-btn" data-act="hub">${XP_BACK} 체험실</button></div>
                 <h1 class="xp-h1">설탕 한 숟가락의 여행</h1>
-                ${n < 4 ? `<p class="xp-lead" style="color:#E6A3AA">아직 ${4 - n}명의 이야기를 듣지 않았어요. 먼저 들으면 더 잘 이해할 수 있어요. <button class="ex-btn ml-1" data-act="go-people">이야기 들으러 가기</button></p>` : ''}
+
                 <p class="xp-lead">1791년 런던, 엘리자의 홍차 속 설탕 한 숟가락을 거꾸로 따라가 볼까요?</p>
                 <ol class="xp-chain">${items}</ol>
-                <p class="xp-lead" style="margin-top:1.5rem">네 사람은 한 번도 한자리에 모인 적이 없어요. 하지만 <b>대서양을 오간 배 한 척</b>으로 모두 이어져 있었어요. 교류는 세계를 하나로 이었지만, 그 연결은 평등하지 않았어요.</p>
-
-                <h2 class="xp-h2">같은 배, 다른 자리</h2>
-                <p class="xp-lead" style="font-size:.95rem">토머스와 엘리자에게는 "얻은 것"이 있었어요. 아다와 코피에게 노예무역은 무언가를 주지 않았어요. 그들이 가진 것은 빼앗기지 않으려고 스스로 지켜 낸 것이에요.</p>
-                <div class="xp-scale">${scale}</div>
+                <p class="xp-lead" style="margin-top:1.5rem">런던의 소녀, 자메이카 농장의 소년, 끌려간 소녀, 리버풀의 선원. 이 네 사람은 한 번도 한자리에 모인 적이 없어요. 하지만 <b>대서양을 오간 배 한 척</b>으로 모두 이어져 있었어요. 교류는 세계를 하나로 이었지만, 그 연결은 평등하지 않았어요.</p>
 
                 <div class="xp-think"><b>마지막 질문</b><br>여러분이 생각하는 "공정한 교류"는 무엇인가요? 노예무역과 무엇이 달라야 할까요? 오늘날 우리가 할 수 있는 일도 함께 적어 보세요.
                     <textarea class="xp-textarea" data-note="chain" placeholder="내 생각을 적어 보세요.">${exEsc(xpStore.notes.chain || '')}</textarea>
@@ -3484,7 +3327,7 @@
                     if (full) { xpStore.sort = true; xpSave(); }
                     xpGo(full ? 'sortDone' : 'sort', 'sort');
                 }
-                else if (act === 'go-people') xpGo('people', 'people');
+                else if (act === 'go-people' || act === 'go-thomas') xpStartPerson('thomas');
                 else if (act === 'go-chain') xpGo('chain', 'sugar');
                 else if (act === 'card') xpSelectCard(b.dataset.id);
                 else if (act === 'lane') xpPlace(b.dataset.lane);
@@ -3493,7 +3336,6 @@
                 else if (act === 'sort-again') { xpSortReset(); xpGo('sort', 'sort'); }
                 else if (act === 'who') { b.classList.add('on'); const w = XP_WHO[+b.dataset.i]; b.innerHTML = `<span class="q">${w[1]}</span>`; b.removeAttribute('aria-label'); }
                 else if (act === 'modal-close') { xpCloseModal(); const c = xpCard('people'); xpToast(`<b>${c.name} → 2번 뱃길 (중간 항로)</b><br>${c.fact}`, 'ok'); }
-                else if (act === 'modal-ada') { xpCloseModal(); xpStartPerson('ada'); }
                 else if (act === 'today') b.classList.toggle('on');
                 else if (act === 'person') xpStartPerson(b.dataset.k);
                 else if (act === 'choose') xpChoose(+b.dataset.i);
@@ -3631,7 +3473,7 @@
                     <p class="text-sm" style="color:#A7B0C8">사이트에 쓰인 그림과 지도, 영상의 출처예요.</p>
                     <ol class="refs-list">${imgList}</ol>
                     ${DRAFT ? '<div class="refs-draft">✍️ <code>REFERENCES.images</code>의 <code>credit</code>을 채우면 학생 화면에도 보여요. 형식 예) 작가, 〈작품 이름〉, 연도, 소장처(또는 사이트), 이용 조건</div>' : ''}` : ''}
-                <p class="text-xs text-slate-500 mt-12">이 사이트의 인물 이야기(체험 1)에 나오는 네 사람은 실제 기록을 바탕으로 만든 가상 인물이에요.</p>
+                <p class="text-xs text-slate-500 mt-12">이 사이트의 인물 이야기(체험 1)에 나오는 토머스는 노예선 선원들의 증언과 기록을 바탕으로 만든 가상 인물이며, 영상은 AI로 생성한 재현 영상이에요.</p>
                 <div class="mt-8 flex flex-wrap gap-3">
                     <button onclick="showScreen('voices-screen')" class="home-btn">중간 항로와 저항의 역사</button>
                     <button onclick="showScreen('home-screen')" class="home-btn">홈으로</button>
