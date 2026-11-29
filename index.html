@@ -687,9 +687,47 @@
         html.motion-off .lt-line, html.motion-off .landing-sub, html.motion-off .landing-legend, html.motion-off .chapter, html.motion-off #countries-screen.active .flip-wrap { animation: none !important; }
         html.motion-off .flip { transition: none; }
         html.motion-off .rv { opacity: 1; transform: none; transition: none; }
+
+        /* ---------- 첫 방문 인트로 영상 ---------- */
+        .intro { position: fixed; inset: 0; z-index: 100; background: #000; display: flex; align-items: center; justify-content: center; opacity: 1; transition: opacity .9s ease; }
+        .intro[hidden] { display: none; }
+        .intro.out { opacity: 0; pointer-events: none; }
+        .intro video { width: 100%; height: 100%; object-fit: cover; }
+        .intro-cap { position: absolute; left: 50%; bottom: 11vh; transform: translateX(-50%); width: min(92vw, 46rem); text-align: center;
+                     font-family: var(--font-display); font-size: clamp(1.15rem, 2.6vw, 1.9rem); line-height: 1.55; color: #fff;
+                     text-shadow: 0 2px 12px rgba(0,0,0,.95), 0 0 2px #000; opacity: 0; transition: opacity .6s ease; }
+        .intro-cap.on { opacity: 1; }
+        .intro-end { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 1.4rem; padding: 1.5rem; background: #0A0806;
+                     opacity: 0; visibility: hidden; transition: opacity 1.2s ease, visibility 0s 1.2s; }
+        .intro-end.on { opacity: 1; visibility: visible; transition: opacity 1.2s ease; }
+        .intro-end img { max-height: 62vh; max-width: 92vw; filter: sepia(.25) contrast(1.05); box-shadow: 0 0 60px rgba(0,0,0,.9); }
+        .intro-end.on img { animation: introZoom 7s ease-out both; }
+        @keyframes introZoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+        .intro-end p { max-width: 40rem; margin: 0; text-align: center; font-family: var(--font-display); font-size: clamp(1.05rem, 2.2vw, 1.5rem); line-height: 1.6; color: #F6DCE1; }
+        .intro-end small { display: block; margin-top: .5rem; font-family: var(--font-body); font-size: .8rem; color: #A7B0C8; }
+        .intro-ctrl { position: absolute; top: 1rem; right: 1rem; display: flex; gap: .5rem; }
+        .intro-ctrl button { padding: .5rem 1rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.45); background: rgba(0,0,0,.55); color: #fff; font-size: .9rem; }
+        .intro-ctrl button:hover, .intro-ctrl button:focus-visible { background: rgba(255,255,255,.18); outline: none; }
+        .intro-link[hidden] { display: none; }
+        .intro-ai { position: absolute; left: 1rem; top: 1.2rem; margin: 0; padding: .3rem .7rem; border-radius: 6px; background: rgba(0,0,0,.55); font-size: .78rem; color: #D5DBEC; }
     </style>
 </head>
 <body>
+
+    <!-- 첫 방문 인트로 영상: images/intro/intro.mp4 가 있을 때만 나타나요 (만드는 법은 images/intro/README.md) -->
+    <div id="intro" class="intro" hidden role="dialog" aria-label="인트로 영상">
+        <video id="intro-video" muted playsinline preload="auto"></video>
+        <p id="intro-cap" class="intro-cap" aria-live="polite"></p>
+        <p class="intro-ai">AI로 만든 재현 영상입니다. 실제 기록 화면이 아닙니다.</p>
+        <div id="intro-end" class="intro-end">
+            <img src="./images/exchange/africa.jpg" alt="노예선 브룩스호의 단면도. 사람들이 화물칸 바닥에 빈틈없이 눕혀져 있다.">
+            <p id="intro-end-text"></p>
+        </div>
+        <div class="intro-ctrl">
+            <button type="button" id="intro-sound">소리 켜기</button>
+            <button type="button" id="intro-skip">건너뛰기</button>
+        </div>
+    </div>
 
     <!-- 메인 홈 화면 -->
     <main id="home-screen" class="screen active">
@@ -728,6 +766,7 @@
             <p class="landing-foot">
                 <button class="refs-link" onclick="openMap()">370년의 항해를 타임랩스로 보기</button>
                 <button class="refs-link" onclick="openRefs()">참고문헌과 그림 출처</button>
+                <button class="refs-link intro-link" id="intro-again" hidden onclick="playIntro()">인트로 영상 다시 보기</button>
                 <button class="refs-link motion-btn" id="motion-btn" onclick="toggleMotion()">움직임 효과 끄기</button>
             </p>
         </div>
@@ -1166,6 +1205,7 @@
                 { file: 'images/exchange/netherlands.jpg', where: '교류 지도(네덜란드), "황금시대 암스테르담 항구"', credit: '' },
                 { file: 'images/exchange/portugal.jpg', where: '교류 지도(포르투갈), "리스본 항구"', credit: '' },
                 { file: 'images/exchange/spain.jpg', where: '교류 지도(스페인), "아메리카의 은이 들어온 세비야 항구"', credit: '' },
+                { file: 'images/intro/intro.mp4', where: '첫 화면 인트로 영상', credit: '' },   // 예) 'AI 영상 생성 도구(도구 이름)로 2026년 12월에 만든 재현 영상'
                 { file: 'images/siu.mp4', where: '나라별 명과 암 › 포르투갈의 명(明) 영상', credit: '' },
                 { file: '세계 지도 데이터 (world-atlas)', where: '교류 지도, 항해 타임랩스', credit: 'Natural Earth 지도 데이터를 바탕으로 한 world-atlas, https://github.com/topojson/world-atlas' }
             ]
@@ -3444,6 +3484,84 @@
             if (mapActive && worldGeoData) drawRealWorldMap();
         });
 
+        /* ================= 첫 방문 인트로 영상 =================
+           - 영상 파일: images/intro/intro.mp4 (없으면 인트로는 그냥 건너뜀)
+           - 자막 시간(초)과 문장은 아래 INTRO.captions 에서 고치면 돼요.
+           - 영상이 끝나면 브룩스호 도면과 마지막 문장(INTRO.end)이 나온 뒤 홈으로 넘어가요. */
+        const INTRO = {
+            src: './images/intro/intro.mp4',
+            captions: [
+                { from: 0.3, to: 5.2, text: '1780년대, 영국 리버풀 항구.<br>배에 옷감과 총, 놋쇠 고리가 실립니다.' },
+                { from: 5.6, to: 10.6, text: '서아프리카 보니 강 하구.<br>그 물건들은 사람과 맞바뀌었습니다.' },
+                { from: 11.0, to: 16.0, text: '배의 장부에 이 사람들은 "화물"로 적혔습니다.' }
+            ],
+            end: { text: '1789년 영국에서 인쇄된 노예선 브룩스호 도면. 이 배 한 척에 454명이 눕혀졌습니다.<br>이런 항해가 360여 년 동안 3만 6천 번 넘게 이어졌습니다.<small>그림: Description of a Slave Ship (London, 1789)</small>', hold: 6500 }
+        };
+        const INTRO_SEEN_KEY = 'slave-trade-intro-seen';
+        let introTimer = null;
+
+        function playIntro() {
+            const box = document.getElementById('intro'), v = document.getElementById('intro-video');
+            const cap = document.getElementById('intro-cap'), end = document.getElementById('intro-end');
+            clearTimeout(introTimer);
+            end.classList.remove('on'); cap.classList.remove('on'); box.classList.remove('out');
+            document.getElementById('intro-end-text').innerHTML = INTRO.end.text;
+            document.getElementById('intro-sound').textContent = v.muted ? '소리 켜기' : '소리 끄기';
+            box.hidden = false;
+            v.currentTime = 0;
+            const pr = v.play();
+            if (pr && pr.catch) pr.catch(() => {});
+            document.getElementById('intro-skip').focus({ preventScroll: true });
+            if (globe.ready) globe.stop();
+        }
+
+        function closeIntro() {
+            const box = document.getElementById('intro'), v = document.getElementById('intro-video');
+            if (box.hidden) return;
+            clearTimeout(introTimer);
+            try { sessionStorage.setItem(INTRO_SEEN_KEY, '1'); } catch (e) {}
+            v.pause();
+            box.classList.add('out');
+            setTimeout(() => { box.hidden = true; box.classList.remove('out'); }, 900);
+            if (globe.ready && currentScreen === 'home-screen') globe.start();
+        }
+
+        function initIntro() {
+            const v = document.getElementById('intro-video'), cap = document.getElementById('intro-cap');
+            let shown = '';
+            v.addEventListener('timeupdate', () => {
+                const c = INTRO.captions.find(c => v.currentTime >= c.from && v.currentTime < c.to);
+                const t = c ? c.text : '';
+                if (t === shown) return;
+                shown = t;
+                if (t) { cap.innerHTML = t; cap.classList.add('on'); } else cap.classList.remove('on');
+            });
+            v.addEventListener('ended', () => {
+                cap.classList.remove('on');
+                document.getElementById('intro-end').classList.add('on');
+                introTimer = setTimeout(closeIntro, INTRO.end.hold);
+            });
+            v.addEventListener('error', closeIntro);
+            document.getElementById('intro-skip').addEventListener('click', closeIntro);
+            document.getElementById('intro-sound').addEventListener('click', e => {
+                v.muted = !v.muted;
+                e.currentTarget.textContent = v.muted ? '소리 켜기' : '소리 끄기';
+                if (!v.muted && v.paused && !v.ended) v.play().catch(() => {});
+            });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.getElementById('intro').hidden) closeIntro(); });
+
+            // 영상 파일이 실제로 있을 때만 인트로를 켬
+            fetch(INTRO.src, { method: 'HEAD' }).then(r => {
+                if (!r.ok) return;
+                v.src = INTRO.src;
+                document.getElementById('intro-again').hidden = false;
+                let seen = false;
+                try { seen = sessionStorage.getItem(INTRO_SEEN_KEY) === '1'; } catch (e) {}
+                // 처음 들어왔을 때만, 홈 화면으로 들어왔을 때만, 움직임 효과를 끈 기기가 아닐 때만 자동 재생
+                if (!seen && !location.hash && !motionOff()) playIntro();
+            }).catch(() => {});
+        }
+
         initApp();
         initGlobe();
         initGlobeDrag();
@@ -3453,6 +3571,7 @@
         initExchange();
         renderSources();
         initExperience();
+        initIntro();
         if (location.hash) route();
     </script>
 </body>
