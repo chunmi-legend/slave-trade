@@ -631,6 +631,21 @@
         .xp-text { line-height: 2; color: #E3E7F0; font-size: 1.05rem; }
         .xp-scene img { width: 100%; max-height: 260px; object-fit: cover; border-radius: 6px; border: 1px solid #34447A; margin-bottom: 1.2rem; }
         .xp-q { margin-top: 1.6rem; font-weight: 700; color: #fff; }
+        .xp-video { position: relative; margin: 1.2rem 0 1.4rem; border-radius: 10px; overflow: hidden; background: #000; box-shadow: 0 20px 50px rgba(0,0,0,.55); }
+        .xp-video video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+        .xp-sub { position: absolute; left: 50%; bottom: 3.4rem; transform: translateX(-50%); width: 92%; margin: 0; text-align: center; font-family: var(--font-display);
+                  font-size: clamp(.95rem, 2.2vw, 1.35rem); line-height: 1.5; color: #fff; text-shadow: 0 2px 10px #000, 0 0 2px #000; opacity: 0; transition: opacity .3s; }
+        .xp-sub.on { opacity: 1; }
+        .xp-ai { position: absolute; left: .6rem; top: .6rem; padding: .1rem .4rem; border-radius: 4px; background: rgba(0,0,0,.45); font-size: .66rem; color: #C3CADB; }
+        .xp-vctrl { position: absolute; right: .6rem; bottom: .6rem; display: flex; gap: .4rem; }
+        .xp-vctrl button { padding: .35rem .8rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.45); background: rgba(0,0,0,.55); color: #fff; font-size: .82rem; }
+        .xp-vctrl button:hover, .xp-vctrl button:focus-visible { background: rgba(255,255,255,.18); outline: none; }
+        @media (max-width: 640px) {
+            .xp-vctrl { position: static; justify-content: flex-end; padding: .45rem .5rem; background: #000; }
+            .xp-sub { bottom: 3.1rem; font-size: .9rem; }
+        }
+        .xp-pick { transition: opacity .5s ease, transform .5s ease; }
+        .xp-pick.xp-wait { opacity: 0; transform: translateY(12px); pointer-events: none; height: 0; overflow: hidden; }
         .xp-choices { display: flex; flex-direction: column; gap: .6rem; margin-top: .7rem; }
         .xp-choice { text-align: left; padding: 1rem 1.15rem; border-radius: 6px; border: 1px solid #4A5A8F; background: rgba(22, 34, 74, .88); color: #EEF0F4; font: inherit; font-size: 1rem;
                      transition: background .2s, border-color .2s; }
@@ -2547,6 +2562,7 @@
             thomas: { name: '토머스', initial: '토', age: '15살', home: '영국 리버풀', color: '#60a5fa', role: '노예선을 탄 견습 선원', next: 'ada',
                 scenes: [
                     { place: '영국 리버풀 항구, 1788년 봄', title: '일자리를 찾아서',
+                      video: './images/story/thomas-1.mp4', subs: [{ from: 0.6, to: 3.9, text: '일자리 찾나, 꼬마? \'희망호\'가 다음 물때에 아프리카로 떠난다.' }, { from: 4.1, to: 7.8, text: '돌아오면 임금도 두둑하지. 밧줄은 당길 줄 아나?' }],
                       text: '토머스는 가난한 밧줄 장인의 둘째 아들이에요. 항구 벽에 <b>"아프리카행 배, 견습 선원 구함. 돌아오면 두둑한 임금!"</b>이라는 광고가 붙었어요. 리버풀은 당시 영국에서 노예선이 가장 많이 떠나는 항구였어요.',
                       q: '토머스는 어떻게 할까요?',
                       choices: [
@@ -2554,6 +2570,7 @@
                           { label: '항구에서 다른 일을 찾아본다', result: '밧줄 작업장, 배 만드는 곳, 총포 가게, 설탕 정제소… 어디를 가도 노예무역과 이어진 일뿐이었어요. <b>도시 전체가 이 무역으로 먹고살았던 거예요.</b> 결국 토머스는 배에 올랐어요.' }
                       ], note: '1700년대 후반, 영국 노예선의 절반 이상이 리버풀에서 출발했어요.' },
                     { place: '노예선 "희망호"의 화물칸', title: '배에 짐을 싣다',
+                      video: './images/story/thomas-2.mp4', subs: [{ from: 0.6, to: 3.9, text: '여기선 머리 조심해라, 꼬마.' }, { from: 4.1, to: 7.8, text: '목수들이 돌아가는 뱃길에 쓸 선반을 짜고 있다.' }],
                       text: '화물칸에 인도에서 들여온 면직물, 버밍엄의 총, 놋쇠 고리, 브랜디 통이 가득 실렸어요. 그런데 목수들이 화물칸 아래에 앉기도 힘들 만큼 낮은 선반을 여러 층으로 짜고 있었어요.',
                       q: '토머스는 무엇을 할까요?',
                       choices: [
@@ -2561,6 +2578,7 @@
                           { label: '선장실의 장부를 몰래 들여다본다', result: '장부에는 "옷감 ○○필, 총 ○○자루" 아래에 <b>"노예 350명 예정"</b>이라고 적혀 있었어요. 사람의 수가 물건과 똑같은 줄에 적혀 있었어요.' }
                       ] },
                     { place: '서아프리카 보니 항구 (지금의 나이지리아), 1788년 여름', title: '해안에서 보낸 몇 달',
+                      video: './images/story/thomas-3.mp4', subs: [{ from: 0.6, to: 3.9, text: '멍하니 서 있지 마라!' }, { from: 4.1, to: 7.8, text: '물통 가져오고 일이나 해.' }],
                       text: '배는 몇 달 동안 해안에 머물며 싣고 온 물건과 사람을 바꿨어요. 매일 작은 배로 사람들이 끌려왔어요. 쇠사슬에 묶인 열두 살쯤 된 여자아이가 토머스를 똑바로 쳐다봤어요.',
                       q: '토머스는 어떻게 할까요?',
                       choices: [
@@ -2568,6 +2586,7 @@
                           { label: '못 본 척 고개를 돌린다', result: '대부분의 선원이 그렇게 했어요. 하지만 그 눈빛은 토머스의 기억에서 오래도록 지워지지 않았어요.' }
                       ], link: '이 아이의 이야기는 "아다"에서 이어져요.' },
                     { place: '대서양 한가운데, 중간 항로', title: '모두가 병든 배',
+                      video: './images/story/thomas-4.mp4', subs: [{ from: 0.6, to: 3.9, text: '아래에 가둬 두라고 했다.' }, { from: 4.1, to: 7.8, text: '하루 늦을 때마다 돈이 날아간다.' }],
                       text: '두 달 가까운 항해 동안 화물칸 아래에서는 매일 신음 소리가 들렸어요. 열병이 돌아 갇힌 사람들이 숨졌고, 선원들도 쓰러졌어요.',
                       q: '토머스는 무엇을 할까요?',
                       choices: [
@@ -2575,6 +2594,7 @@
                           { label: '선장에게 사람들을 갑판에 더 오래 있게 해 달라고 한다', result: '선장은 "건방지다"며 토머스에게 채찍질을 했어요. 노예선에서는 선원도 거친 벌을 받는 일이 흔했어요.' }
                       ], note: '노예선 선원은 다른 배의 선원보다 훨씬 많이 목숨을 잃었어요. 노예무역은 선원에게도 위험한 일이었어요.' },
                     { place: '다시 리버풀, 1789년', title: '돌아온 항구',
+                      video: './images/story/thomas-5.mp4', subs: [{ from: 0.6, to: 3.9, text: '제 이름은 토머스 클라크슨입니다.' }, { from: 4.1, to: 7.8, text: '희망호를 타셨다고 들었어요. 보신 것을 말씀해 주시겠어요?' }],
                       text: '배는 자메이카에서 사람들을 팔고, 설탕과 럼주를 싣고 돌아왔어요. 배 주인은 큰 이익을 남겼지만 토머스의 임금은 이런저런 이유로 깎여 있었어요. 그때 <b>토머스 클라크슨</b>이라는 사람이 선원들을 찾아다니며 노예선 이야기를 모으고 있었어요.',
                       q: '토머스는 어떻게 할까요?',
                       choices: [
@@ -2765,6 +2785,41 @@
             const html = { hub: xpHubHTML, sort: xpSortHTML, sortDone: xpSortDoneHTML, people: xpPeopleHTML, story: xpStoryHTML, ending: xpEndingHTML, chain: xpChainHTML }[xp.view]();
             body.innerHTML = html;
             if (toTop) document.getElementById('experience-screen').scrollTop = 0;
+            if (xp.view === 'story') xpWireVideo();
+        }
+
+        /* ----- 실사 영상 장면 (1인칭 시점, 영어 대사 + 한국어 자막) -----
+           장면에 video: '파일 경로', subs: [{ from, to, text }] 를 넣으면 영상이 나와요.
+           영상이 끝나거나 '건너뛰고 선택하기'를 누르면 선택지가 나타나요. 파일이 없으면 예전처럼 글로만 보여요. */
+        const xpVideoBroken = {};
+        function xpWireVideo() {
+            const sc = XP_PEOPLE[xp.person].scenes[xp.scene];
+            const v = document.getElementById('xp-video');
+            if (!v) return;
+            const key = xp.person + ':' + xp.scene;
+            if (xp.vidKey !== key) { xp.vidKey = key; xp.vidReady = false; }
+            const sub = document.getElementById('xp-sub');
+            const reveal = () => {
+                xp.vidReady = true;
+                const w = document.getElementById('xp-pick');
+                if (w) w.classList.remove('xp-wait');
+            };
+            v.addEventListener('timeupdate', () => {
+                const c = (sc.subs || []).find(c => v.currentTime >= c.from && v.currentTime < c.to);
+                const t = c ? c.text : '';
+                if (sub.dataset.t !== t) { sub.dataset.t = t; sub.innerHTML = t; sub.classList.toggle('on', !!t); }
+            });
+            v.addEventListener('ended', () => { sub.classList.remove('on'); reveal(); });
+            v.addEventListener('error', () => {
+                xpVideoBroken[sc.video] = true;
+                const box = document.getElementById('xp-video-box');
+                if (box) box.remove();
+                reveal();
+            });
+            // 선택을 이미 했으면 다시 재생하지 않음
+            if (xp.pick == null && !xp.vidReady) v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+            xp.vidSkip = () => { v.pause(); sub.classList.remove('on'); reveal(); if (xp.pick != null) document.getElementById('xp-video-box').remove(); };
+            xp.vidReplay = () => { v.currentTime = 0; v.muted = false; v.play().catch(() => {}); };
         }
 
         /* ----- 체험실 첫 화면 ----- */
@@ -2992,10 +3047,17 @@
                 ${xpWhoBar(p, xp.scene)}
                 <p class="xp-place">${sc.place}</p>
                 <h1 class="xp-scene-title">${sc.title}</h1>
-                ${sc.img ? `<img src="${sc.img[0]}" alt="${exEsc(sc.img[1])}" onerror="this.remove()">` : ''}
+                ${sc.video && !xpVideoBroken[sc.video] ? `<div class="xp-video" id="xp-video-box">
+                    <video id="xp-video" src="${sc.video}" playsinline preload="auto"></video>
+                    <p class="xp-sub" id="xp-sub" aria-live="polite"></p>
+                    <span class="xp-ai">AI로 생성한 영상입니다.</span>
+                    <div class="xp-vctrl"><button type="button" data-act="vid-replay">다시 보기</button><button type="button" data-act="vid-skip">${picked ? '닫기' : '건너뛰고 선택하기'}</button></div>
+                </div>` : (sc.img ? `<img src="${sc.img[0]}" alt="${exEsc(sc.img[1])}" onerror="this.remove()">` : '')}
                 <p class="xp-text">${sc.text}</p>
+                <div class="xp-pick${sc.video && !xpVideoBroken[sc.video] && !picked && !(xp.vidReady && xp.vidKey === xp.person + ':' + xp.scene) ? ' xp-wait' : ''}" id="xp-pick">
                 <p class="xp-q">${sc.q}</p>
                 <div class="xp-choices">${choices}</div>
+                </div>
                 ${result}
             </div></div>`;
         }
@@ -3152,6 +3214,8 @@
                 else if (act === 'today') b.classList.toggle('on');
                 else if (act === 'person') xpStartPerson(b.dataset.k);
                 else if (act === 'choose') xpChoose(+b.dataset.i);
+                else if (act === 'vid-skip') { if (xp.vidSkip) xp.vidSkip(); }
+                else if (act === 'vid-replay') { if (xp.vidReplay) xp.vidReplay(); }
                 else if (act === 'scene-next') xpNextScene();
                 else if (act === 'toast-x') xpHideToast();
                 else if (act === 'copy-notes') xpCopyNotes();
