@@ -223,13 +223,14 @@
         .panel { position: absolute; inset: 0; }
         #panel-dark { background: #24101C; z-index: 1; }
         #panel-light { background: var(--sugar); z-index: 2; clip-path: inset(0 50% 0 0); }
-        #flag-overlay {
+        /* 명·암 쪽으로 밀 때 화면 가장자리를 어둡게 하고 금색/붉은색을 입히는 겹 */
+        #tone-overlay {
             position: absolute; inset: 0;
             background-size: cover; background-position: center;
             z-index: 3; pointer-events: none;
             box-shadow: inset 0 0 100px rgba(0,0,0,0.8);
         }
-        #flag-tint { position: absolute; inset: 0; opacity: 0; mix-blend-mode: multiply; }
+        #tone-tint { position: absolute; inset: 0; opacity: 0; mix-blend-mode: multiply; }
         .content-layer { position: absolute; inset: 0; display: flex; z-index: 4; pointer-events: none; }
         .content-wrapper {
             width: 50%; height: 100%;
@@ -417,7 +418,8 @@
         .ex-land.sel { filter: brightness(1.7) !important; }
         .ex-arrow { fill: none; stroke-linecap: round; transition: opacity .35s; }
         .ex-arrow-g { transition: opacity .35s; }
-        .ex-arrow-g.dim { opacity: .15; }
+        .ex-arrow-g.dim, .ex-direct.dim { opacity: .15; }
+        .ex-direct { transition: opacity .35s; }
         .ex-alabel rect { fill: #0D1735; stroke-width: 2; }
         .ex-alabel text { fill: #fff; font-weight: 700; font-size: 13px; }
         .ex-pill { cursor: pointer; outline: none; }
@@ -505,6 +507,7 @@
         .ex-cargo-line { display: flex; gap: .5rem; align-items: center; margin-top: .8rem; padding: .6rem .8rem; border-radius: 5px; background: #16224A; border: 1px dashed #4A5A8F; font-size: .92rem; color: #CDD3E2; }
         .ex-cargo-line b { color: #fff; }
         .ex-sum-row { display: flex; gap: .7rem; padding: .75rem .9rem; border-radius: 5px; background: #16224A; margin-top: .5rem; line-height: 1.65; }
+        .ex-direct-path { stroke-dasharray: 9 7; fill: none; }
         .ex-sum-row.gain { border-left: 3px solid var(--brass); } .ex-sum-row.loss { border-left: 3px solid var(--madder); }
         .ex-sum-row b { display: block; color: #fff; }
         .ex-think { margin-top: 1.4rem; padding: .2rem 0 .2rem 1rem; border-left: 3px solid var(--brass); line-height: 1.85; color: var(--sugar); }
@@ -810,7 +813,7 @@
         </div>
         <div id="panel-dark" class="panel"></div>
         <div id="panel-light" class="panel"></div>
-        <div id="flag-overlay"><div id="flag-tint"></div></div>
+        <div id="tone-overlay"><div id="tone-tint"></div></div>
         <div class="content-layer">
             <div class="content-wrapper content-left" id="content-light">
                 <div class="info-box light">
@@ -1052,7 +1055,7 @@
                 <div><strong>약 40%</strong><span>당시 영국 정부 1년 지출에서 차지한 비율</span></div>
                 <div class="loss"><strong>0파운드</strong><span>노예였던 사람들이 받은 배상금</span></div>
             </div>
-            <p>영국은 노예를 "재산"으로 보고, 그 재산을 잃은 주인에게 보상했습니다. 이 돈을 마련하려고 빌린 나랏빚은 영국 납세자들이 2015년에야 다 갚았습니다. 노예였던 사람들은 오히려 몇 년 동안 "견습생"으로 무급 노동을 더 해야 했습니다.</p>
+            <p>영국은 노예를 "재산"으로 보고, 그 재산을 잃은 주인에게 보상했습니다. 이 돈을 마련하려고 빌린 나랏빚은 뒤에 다른 나랏빚과 합쳐졌고, 2015년에야 최종 청산되었습니다. 노예였던 사람들은 오히려 몇 년 동안 "견습생"으로 무급 노동을 더 해야 했습니다.</p>
             <p><b>아이티</b>는 더 가혹했습니다. 1825년 프랑스는 군함을 앞세워, 아이티의 독립을 인정하는 대가로 1억 5천만 프랑(뒤에 9천만 프랑으로 줄임)을 요구했습니다. 스스로 자유를 얻은 사람들이 옛 주인에게 "자기 몸값"을 물어 준 셈입니다. 아이티는 이 돈과 그 이자를 갚느라 20세기 중반까지 프랑스 은행에 돈을 보냈고, 많은 역사학자들은 이것이 아이티가 오랫동안 가난에서 벗어나지 못한 원인 가운데 하나라고 봅니다.</p>
             <div class="src-slot" data-slot="compensation"></div>
 
@@ -1219,9 +1222,9 @@
 
         /* ================= 국가 데이터 ================= */
         const countryData = {
-            pt: { name: '포르투갈', 
+            pt: { name: '포르투갈·브라질', port: '살바도르', portSub: '브라질 바이아, 주요 출발 항구', 
                 link: '브라질의 설탕과 금을 만든 것은 끌려온 아프리카 사람들의 노동이었습니다. 포르투갈의 부와 585만 명의 고통은 같은 농장에서 나왔습니다.',
-                stats: { people: '약 585만 명', period: '1510년대 ~ 1850년대', ports: '리스본, 리우데자네이루, 살바도르', dest: '브라질' },
+                stats: { people: '약 585만 명', period: '1510년대 ~ 1850년대', ports: '리우데자네이루, 살바도르(바이아), 리스본', dest: '브라질' },
                 think: '오늘날 브라질은 아프리카 밖에서 아프리카계 사람이 가장 많이 사는 나라 가운데 하나입니다. 노예무역은 지금의 사회에 어떤 흔적을 남겼을까요?',
                 light: { title: '최초의 대서양 무역망', description: '포르투갈은 15세기부터 아프리카 해안을 탐험하며 유럽·아프리카·아메리카를 잇는 무역망을 처음 만들었습니다. 식민지 브라질의 설탕과 18세기에 발견된 금은 포르투갈에 막대한 부를 안겨 주었습니다.', mediaType: 'video', mediaSrc: './images/siu.mp4' },
                 dark: { title: '가장 길고 거대한 착취', description: '포르투갈과 브라질 배는 약 585만 명, 대서양을 건넌 전체 인원의 절반 가까이를 실어 날랐습니다. 이 배들은 대부분 브라질 항구에서 출발해 앙골라와 곧장 오갔고, 1822년 독립한 브라질 제국은 1850년까지 노예무역을 가장 크게 이어 갔습니다. 노예무역은 300년 넘게 이어졌고, 브라질은 1888년에야 아메리카 대륙에서 가장 늦게 노예제를 폐지했습니다.', mediaType: 'image', mediaSrc: './images/pt-dark.jpg' }},
@@ -1316,7 +1319,7 @@
                 wrap.style.setProperty('--i', i);
                 wrap.innerHTML = `<div class="flip" role="button" tabindex="0" aria-label="${c.name}의 명과 암 자세히 보기">
                     <span class="flip-face flip-front">
-                        <span class="fimg"><span class="fport">${c.stats.ports.split(',')[0]}</span><span class="fport-sub">주요 출발 항구</span></span>
+                        <span class="fimg"><span class="fport">${c.port || c.stats.ports.split(',')[0]}</span><span class="fport-sub">${c.portSub || '주요 출발 항구'}</span></span>
                         <span class="fname">${c.name}</span>
                         <span class="fnum">${c.stats.people} 강제 수송</span>
                         <span class="fhint">${c.stats.period}<span class="touch-only">, 눌러서 뒤집어 보세요</span></span>
@@ -1342,8 +1345,8 @@
         const sliderWrapper = document.getElementById('slider-wrapper');
         const sliderButton = document.getElementById('slider-button');
         const panelLight = document.getElementById('panel-light');
-        const flagOverlay = document.getElementById('flag-overlay');
-        const flagTint = document.getElementById('flag-tint');
+        const toneOverlay = document.getElementById('tone-overlay');
+        const toneTint = document.getElementById('tone-tint');
         const contentLight = document.getElementById('content-light');
         const contentDark = document.getElementById('content-dark');
         const centerCard = document.getElementById('center-card');
@@ -1401,23 +1404,23 @@
             sliderWrapper.setAttribute('aria-valuenow', Math.round(percentage));
             panelLight.style.clipPath = `inset(0 ${100 - percentage}% 0 0)`;
             const diff = Math.abs(percentage - 50);
-            flagOverlay.style.opacity = Math.max(0, 1 - diff / 25);
+            toneOverlay.style.opacity = Math.max(0, 1 - diff / 25);
             setVisible(centerCard, Math.max(0, 1 - diff / 8));
 
             if (percentage < 49.5) {
-                flagTint.style.mixBlendMode = 'multiply';
-                flagTint.style.backgroundColor = 'rgba(153, 0, 0, 1)';
-                flagTint.style.opacity = Math.min(1, diff / 25);
+                toneTint.style.mixBlendMode = 'multiply';
+                toneTint.style.backgroundColor = 'rgba(153, 0, 0, 1)';
+                toneTint.style.opacity = Math.min(1, diff / 25);
                 setVisible(contentDark, percentage < 45 ? Math.min(1, (45 - percentage) / 20) : 0);
                 setVisible(contentLight, 0);
             } else if (percentage > 50.5) {
-                flagTint.style.mixBlendMode = 'overlay';
-                flagTint.style.backgroundColor = 'rgba(255, 215, 0, 1)';
-                flagTint.style.opacity = Math.min(1, diff / 25);
+                toneTint.style.mixBlendMode = 'overlay';
+                toneTint.style.backgroundColor = 'rgba(255, 215, 0, 1)';
+                toneTint.style.opacity = Math.min(1, diff / 25);
                 setVisible(contentLight, percentage > 55 ? Math.min(1, (percentage - 55) / 20) : 0);
                 setVisible(contentDark, 0);
             } else {
-                flagTint.style.opacity = 0;
+                toneTint.style.opacity = 0;
                 setVisible(contentLight, 0);
                 setVisible(contentDark, 0);
             }
@@ -1477,8 +1480,10 @@
             { year: 1781, title: '종(Zong)호 학살', text: '영국 노예선 종호의 선원들이 보험금을 노리고 130명이 넘는 아프리카인을 바다에 던졌습니다.' },
             { year: 1787, title: '영국 폐지 운동의 시작', text: '노예무역 폐지 위원회가 만들어지고 "나는 인간이자 형제가 아닌가?"라는 구호가 퍼졌습니다.' },
             { year: 1791, title: '생도맹그 봉기', text: '프랑스 식민지 생도맹그의 노예들이 봉기했습니다. 이후 프랑스 배(하늘색)가 급격히 줄어듭니다.' },
+            { year: 1802, title: '나폴레옹, 노예제 부활', text: '프랑스가 1794년에 폐지했던 식민지 노예제를 나폴레옹이 되살렸습니다. 생도맹그는 이에 맞서 싸워 1804년 독립을 이뤘습니다.' },
             { year: 1804, title: '아이티 독립', text: '노예였던 사람들이 세운 첫 번째 독립국 아이티가 탄생했습니다.' },
             { year: 1807, title: '영국, 노예무역 금지', text: '영국 선박의 노예무역이 불법이 되었습니다. 파란 점이 사라지는 것을 확인해 보세요.' },
+            { year: 1825, title: '아이티에 강요된 배상금', text: '프랑스가 군함을 앞세워 아이티에 독립 인정의 대가로 1억 5천만 프랑을 요구했습니다. 스스로 자유를 얻은 사람들이 옛 주인에게 돈을 물어 준 셈입니다.' },
             { year: 1831, title: '브라질의 첫 금지법', text: '브라질이 노예무역을 금지했지만 단속이 거의 없어 몇 년 뒤 다시 크게 늘어났습니다.' },
             { year: 1833, title: '영국, 노예제 폐지법', text: '영국이 노예무역뿐 아니라 식민지의 노예제 자체를 없애는 법을 만들었습니다.' },
             { year: 1848, title: '프랑스, 노예제 폐지', text: '프랑스가 모든 식민지의 노예제를 폐지했습니다.' },
@@ -1881,6 +1886,8 @@
             { id: 'a2', from: 'africa', to: 'america', color: '#C24A57', num: 2, label: '끌려간 사람들', cargo: '끌려가는 사람들', bend: -1 },
             { id: 'a3', from: 'america', to: 'europe', color: '#C8A24A', num: 3, label: '설탕·담배·커피', cargo: '설탕·담배·커피', bend: -1 }
         ];
+        // 세모 바깥의 뱃길: 전체의 40% 안팎이 유럽을 거치지 않고 브라질과 아프리카를 곧장 오갔다
+        const EX_DIRECT = { from: [-40, -13], to: [12, -10], bend: 0.9, color: '#F08A5D', label: '브라질↔앙골라 직항' };
         const EX_HUB = { europe: [-12, 47], africa: [1, 3], america: [-63, 15] };
         const EX_PILL = { europe: [28, 55], africa: [21, 6], america: [-60, -9] };
         const EX_TINT = { europe: '#60a5fa', africa: '#f59e0b', america: '#34d399' };
@@ -1891,8 +1898,8 @@
         const EX = {
             europe: { tag: '대륙', name: '유럽', summary: '물건을 보내고 설탕·담배·커피를 받아 부자가 된 곳',
                 sent: '옷감, 총, 술', recv: '설탕, 담배, 커피',
-                story: ['영국, 프랑스, 포르투갈, 스페인, 네덜란드가 노예무역에 뛰어들었어요.', '유럽의 배는 공장에서 만든 물건을 싣고 아프리카로 떠났어요.', '돌아올 때 가져온 설탕·담배·커피를 팔아 큰돈을 벌었어요.'],
-                good: '상인, 배 주인, 공장 주인, 은행', bad: '유럽이 번 돈은 아프리카 사람들의 고통으로 만들어졌어요.',
+                story: ['영국, 프랑스, 포르투갈, 스페인, 네덜란드가 노예무역에 뛰어들었어요.', '유럽의 배는 아프리카 상인들이 원하는 물건, 곧 인도에서 사들인 면직물과 유럽에서 만든 총·술·쇠붙이를 싣고 떠났어요.', '돌아올 때 가져온 설탕·담배·커피를 팔아 큰돈을 벌었어요.'],
+                good: '상인, 배 주인, 은행과 보험 회사', bad: '유럽이 번 돈은 아프리카 사람들의 고통으로 만들어졌어요.',
                 img: [['./images/exchange/europe.jpg', '노예무역으로 번성한 유럽의 항구'], ['./images/exchange/uk.jpg', '18세기 영국 리버풀 항구'], ['./images/exchange/france.jpg', '프랑스 낭트의 부자 상인들이 지은 저택']] },
             africa: { tag: '대륙', name: '아프리카', summary: '가장 소중한 사람들을 빼앗긴 곳',
                 sent: '강제로 끌려간 사람들 (약 1,250만 명)', recv: '옷감, 총, 술<br>옥수수, 카사바',
@@ -1905,9 +1912,9 @@
                 good: '사탕수수·담배·커피 농장 주인', bad: '끌려와 평생 일한 사람들과 노예로 태어난 그 자녀들',
                 img: [['./images/exchange/caribbean.jpg', '사탕수수 농장에서 일하는 사람들을 그린 그림 (1823년)'], ['./images/exchange/brazil.jpg', '19세기 초 브라질의 노예들을 그린 그림'], ['./images/exchange/north-america.jpg', '1800년대 미국 남부의 면화 농장. 삼각무역 시대보다 뒤의 모습이에요.']] },
             uk: { parent: 'europe', tag: '유럽', name: '영국', summary: '18세기에 노예무역을 가장 활발하게 한 나라',
-                sent: '옷감, 총, 쇠붙이', recv: '설탕, 담배, 커피',
+                sent: '옷감, 총, 쇠붙이', recv: '설탕, 담배, 쌀, 쪽빛 염료(인디고)',
                 story: ['리버풀 항구에서 수많은 노예선이 아프리카로 떠났어요.', '돌아올 때 싣고 온 설탕과 담배를 팔아 큰돈을 벌었어요.', '이 돈이 공장과 은행으로 흘러가 산업혁명에 힘을 보탰다는 주장도 있어요.'],
-                good: '리버풀의 상인, 은행, 공장 주인', bad: '영국 배에 실려 간 약 326만 명의 아프리카 사람들',
+                good: '리버풀의 상인, 은행, 보험 회사', bad: '영국 배에 실려 간 약 326만 명의 아프리카 사람들',
                 img: [['./images/exchange/uk.jpg', '18세기 리버풀 항구. 노예무역으로 크게 성장한 도시예요.'], ['./images/uk-light.jpg', '영국의 번영을 보여 주는 자료']] },
             fr: { parent: 'europe', tag: '유럽', name: '프랑스', summary: '설탕과 커피로 부자가 된 항구 도시들',
                 sent: '옷감, 술, 총', recv: '설탕, 커피',
@@ -1919,15 +1926,15 @@
                 story: ['네덜란드 서인도 회사가 아프리카 해안의 요새들을 차지했어요.', '서아프리카에서 돈처럼 쓰이던 조개껍데기를 가져가 사람과 바꿨어요.', '남아메리카 수리남의 농장에서 설탕을 들여왔어요.'],
                 good: '서인도 회사의 주인과 상인', bad: '해안 요새에 갇혔다가 끌려간 사람들',
                 img: [['./images/exchange/netherlands.jpg', '황금시대 암스테르담 항구'], ['./images/nl-light.png', '네덜란드 황금시대를 보여 주는 자료']] },
-            pt: { parent: 'europe', tag: '유럽', name: '포르투갈', summary: '노예무역을 가장 먼저, 가장 많이 한 나라',
+            pt: { parent: 'europe', tag: '유럽', name: '포르투갈', summary: '식민지 브라질과 함께 노예무역을 가장 먼저, 가장 많이 한 나라',
                 sent: '옷감과 여러 물건', recv: '설탕<br>금 (브라질에서)',
-                story: ['포르투갈은 1400년대부터 아프리카 해안을 오갔어요.', '식민지 브라질로 가장 많은 아프리카 사람들을 끌고 갔어요.', '브라질의 설탕과 금으로 큰 부를 얻었어요.'],
+                story: ['포르투갈은 1400년대부터 아프리카 해안을 오갔어요.', '식민지 브라질로 가장 많은 아프리카 사람들을 끌고 갔어요. 이 배들은 대부분 리스본이 아니라 브라질 항구에서 출발해 아프리카와 곧장 오갔어요.', '브라질의 설탕과 금으로 큰 부를 얻었어요.'],
                 good: '포르투갈 왕실과 상인, 브라질의 농장 주인', bad: '브라질로 끌려간 수백만 명의 아프리카 사람들',
                 img: [['./images/exchange/portugal.jpg', '리스본 항구']] },
             es: { parent: 'europe', tag: '유럽', name: '스페인', summary: '쿠바의 설탕 때문에 가장 늦게까지 노예무역을 이어 간 나라',
                 sent: '유럽 물건', recv: '설탕 (쿠바에서)',
-                story: ['스페인은 아메리카 은광에서 엄청난 은을 캤지만, 광산에서 일한 사람은 주로 강제로 동원된 원주민이었어요.', '1700년대까지는 다른 나라 상인에게 허가증(아시엔토)을 주고 아프리카 사람들을 데려오게 했어요.', '1800년대 쿠바에 설탕 농장이 늘자 스페인 배가 직접 수많은 사람을 끌고 왔어요. 금지된 뒤에도 몰래 계속했어요.'],
-                good: '스페인 왕실과 쿠바의 설탕 농장 주인', bad: '쿠바로 끌려온 아프리카 사람들',
+                story: ['스페인은 아메리카 은광에서 엄청난 은을 캤지만, 광산에서 일한 사람은 주로 강제로 동원된 원주민이었어요.', '1500~1700년대에는 다른 나라 상인에게 허가증(아시엔토)을 주고, 카르타헤나·베라크루스 같은 항구로 아프리카 사람들을 데려오게 했어요. 이들은 스페인령 아메리카 곳곳의 광산, 농장, 도시에서 일했어요.', '1800년대 쿠바에 설탕 농장이 늘자 스페인 배가 직접 수많은 사람을 끌고 왔어요. 금지된 뒤에도 몰래 계속했어요.'],
+                good: '스페인 왕실, 아시엔토 상인, 쿠바의 설탕 농장 주인', bad: '스페인령 아메리카 본토와 쿠바로 끌려온 아프리카 사람들',
                 img: [['./images/exchange/spain.jpg', '아메리카의 은이 들어온 세비야 항구'], ['./images/es-light.jpg', '스페인이 얻은 신대륙의 부를 보여 주는 자료']] }
         };
         // 유럽 나라 표시 위치 [경도, 위도, 글자 방향]
@@ -1935,7 +1942,7 @@
 
         const EX_STORY = [
             { title: '유럽에서 출발해요', sel: 'europe', arrow: 'a1', cargo: '옷감·총·술', img: 'europe',
-              text: '유럽의 항구에서 배가 출발해요. 배에는 공장에서 만든 <b>옷감, 총, 술</b>이 실려 있어요.' },
+              text: '유럽의 항구에서 배가 출발해요. 배에는 아프리카 상인들이 원하는 <b>옷감(주로 인도산 면직물), 총, 술</b>이 실려 있어요.' },
             { title: '아프리카에서 물건과 사람을 바꿔요', sel: 'africa', at: 'africa', cargo: '붙잡힌 사람들', img: 'africa',
               text: '아프리카 해안에 도착한 상인들은 싣고 온 물건을 내주고, 전쟁이나 납치로 붙잡힌 사람들을 사들였어요. <b>사람을 물건처럼 사고판 거예요.</b>' },
             { title: '대서양을 건너요', sel: 'america', arrow: 'a2', cargo: '끌려가는 사람들', img: 'africa',
@@ -1990,7 +1997,7 @@
             svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
             const proj = exProjCur = exProjection(w, h);
             let out = '<defs>' + EX_ARROWS.map(a =>
-                `<marker id="exm-${a.id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="${mobile ? 12 : 16}" markerHeight="${mobile ? 12 : 16}" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${a.color}"/></marker>`).join('') + '</defs>';
+                `<marker id="exm-${a.id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="${mobile ? 12 : 16}" markerHeight="${mobile ? 12 : 16}" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${a.color}"/></marker>`).join('') + `<marker id="exm-direct" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="${mobile ? 11 : 14}" markerHeight="${mobile ? 11 : 14}" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${EX_DIRECT.color}"/></marker><marker id="exm-direct-s" viewBox="0 0 10 10" refX="3" refY="5" markerWidth="${mobile ? 11 : 14}" markerHeight="${mobile ? 11 : 14}" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${EX_DIRECT.color}"/></marker>` + '</defs>';
 
             // 1) 땅: 유럽 5개국·아프리카·아메리카만 색칠하고 누를 수 있게
             if (window.d3 && window.topojson && worldGeoData) {
@@ -2023,6 +2030,20 @@
                         <text x="${-lw / 2 + 28}" y="4.5">${a.label}</text>
                     </g></g>`;
             }).join('') + '</g>';
+
+            // 2-1) 유럽을 거치지 않은 남대서양 직항 (브라질 ↔ 앙골라)
+            {
+                const p = exArrowPath(proj(EX_DIRECT.from), proj(EX_DIRECT.to), EX_DIRECT.bend);
+                const lw = (mobile ? 30 : 36) + EX_DIRECT.label.length * (mobile ? 11 : 13);
+                out += `<g class="ex-direct" aria-label="남대서양 직항로: 브라질과 앙골라 사이를 유럽을 거치지 않고 곧장 오간 뱃길">
+                    <path class="ex-arrow ex-direct-path" d="${p.d}" stroke="${EX_DIRECT.color}" stroke-width="${mobile ? 3 : 4}" marker-start="url(#exm-direct-s)" marker-end="url(#exm-direct)"/>
+                    <g class="ex-alabel" transform="translate(${p.m[0].toFixed(1)},${p.m[1].toFixed(1)})">
+                        <rect x="${-lw / 2}" y="-13" width="${lw}" height="26" rx="13" stroke="${EX_DIRECT.color}"/>
+                        <circle cx="${-lw / 2 + 13}" cy="0" r="9" fill="${EX_DIRECT.color}"/>
+                        <text x="${-lw / 2 + 13}" y="4.5" text-anchor="middle" style="fill:#0D1735;font-weight:900">4</text>
+                        <text x="${-lw / 2 + 28}" y="4.5">${EX_DIRECT.label}</text>
+                    </g></g>`;
+            }
 
             // 3) 대륙 이름표 (누르면 설명)
             out += '<g>' + Object.keys(EX_PILL).map(k => {
@@ -2137,6 +2158,9 @@
                 else if (!step && grp) on = a.from === grp || a.to === grp;
                 g.classList.toggle('dim', !on);
             });
+            // 남대서양 직항: 이야기 단계 중에는 마지막 정리 단계에서만, 고른 대륙이 유럽이면 흐리게
+            const direct = document.querySelector('.ex-direct');
+            if (direct) direct.classList.toggle('dim', step ? !step.loop : grp === 'europe');
             document.querySelectorAll('#ex-land .ex-land').forEach(el => {
                 const r = el.dataset.r;
                 el.classList.toggle('sel', !!r && (r === sel || (grp === 'europe' && sel === 'europe' && EX[r] && EX[r].parent === 'europe')));
@@ -2237,7 +2261,7 @@
                     <button class="ex-link" data-act="home">처음 화면으로</button>`;
             } else {
                 html = `<h2 class="ex-title">대서양 교류 지도</h2>
-                    <p class="ex-lead">배 한 척이 <b>유럽 → 아프리카 → 아메리카 → 유럽</b>을 한 바퀴 돌며 물건과 사람을 실어 날랐어요. 뱃길이 세모 모양이라서 <b>삼각무역</b>이라고 불러요.</p>
+                    <p class="ex-lead">배 한 척이 <b>유럽 → 아프리카 → 아메리카 → 유럽</b>을 한 바퀴 돌며 물건과 사람을 실어 날랐어요. 뱃길이 세모 모양이라서 <b>삼각무역</b>이라고 불러요. 하지만 세모 바깥에도 큰 뱃길(4번)이 있었어요.</p>
                     <button class="ex-big-btn" data-act="story">▶ 배를 따라가 보기 (6단계)</button>
                     <p class="ex-hint">또는 지도에서 대륙이나 나라를 눌러 보세요.</p>
                     <div class="ex-quick">${['europe', 'africa', 'america'].map(k => `<button data-act="region" data-r="${k}" style="background:${EX_TINT[k]}33;border-color:${EX_TINT[k]}66">${EX[k].name}</button>`).join('')}</div>
@@ -2246,6 +2270,7 @@
                         <li><span class="ex-num" style="background:#60a5fa">1</span><span>유럽에서 아프리카로 간 <b>물건</b> (옷감·총·술)</span></li>
                         <li><span class="ex-num" style="background:#C24A57">2</span><span>아프리카에서 아메리카로 <b>끌려간 사람들</b></span></li>
                         <li><span class="ex-num" style="background:#C8A24A">3</span><span>아메리카에서 유럽으로 간 <b>설탕·담배·커피</b></span></li>
+                        <li><span class="ex-num" style="background:#F08A5D">4</span><span>세모 바깥의 뱃길: 유럽을 거치지 않고 <b>브라질과 앙골라</b>를 곧장 오간 배 (전체의 40% 안팎)</span></li>
                     </ul>
                     <details class="ex-words"><summary>어려운 낱말 풀이</summary><dl>
                         <dt>삼각무역</dt><dd>유럽·아프리카·아메리카 세 대륙을 세모 모양으로 오가며 한 무역</dd>
@@ -2325,10 +2350,10 @@
         ];
         const XP_CARGO = [
             { id: 'cloth', name: '면직물', lane: 'l1',
-              hint: '공장에서 많이 만든 물건이에요. 공장이 많았던 대륙은 어디일까요?',
-              fact: '아프리카 상인들이 가장 원한 물건은 옷감이었어요. 노예선이 싣고 간 물건의 절반 가까이가 인도와 영국에서 만든 면직물이었어요.' },
+              hint: '아프리카 상인들이 가장 원한 물건이에요. 유럽 상인들은 이것을 멀리 인도에서 사 오기도 했어요.',
+              fact: '아프리카 상인들이 가장 원한 물건은 옷감이었어요. 노예선이 싣고 간 물건의 절반 가까이가 면직물이었고, 대부분은 <b>인도 장인들이 손으로 짠 옷감</b>이었어요. 1700년대 후반부터는 영국 맨체스터에서 인도 옷감을 흉내 낸 옷감도 늘었어요.' },
             { id: 'gun', name: '총과 화약', lane: 'l1',
-              hint: '영국 버밍엄 같은 유럽 도시의 공장에서 만들었어요.',
+              hint: '영국 버밍엄 같은 유럽 도시의 작업장에서 만들었어요.',
               fact: '유럽에서 만든 총이 아프리카로 갔어요. 이 총은 사람을 붙잡는 전쟁에 쓰였고, 전쟁이 늘수록 더 많은 사람이 끌려가는 <b>악순환</b>이 생겼어요.' },
             { id: 'manilla', name: '놋쇠 고리(마닐라)', lane: 'l1',
               hint: '유럽에서 놋쇠로 만들어 사람과 바꾸는 데 쓴 물건이에요.',
@@ -2869,7 +2894,7 @@
                 <div class="xp-top"><button class="ex-btn" data-act="go-people">${XP_BACK} 인물 고르기</button></div>
                 ${xpWhoBar(p)}
                 <p class="xp-place">이야기를 마치며</p>
-                <h1 class="xp-scene-title">${p.name}에게 대서양 교류란?</h1>
+                <h1 class="xp-scene-title">${e.kept ? `${p.name}에게 이 바닷길은 무엇이었나?` : `${p.name}에게 대서양 교류란?`}</h1>
                 <p class="xp-text">${e.text}</p>
                 <div class="xp-two">
                     ${e.kept ? `<div class="loss"><b>빼앗긴 것</b>${e.taken}</div>
@@ -3048,7 +3073,7 @@
 
         /* ================= 사료 읽기, 참고문헌 (그리기) ================= */
         const DRAFT = /[?&]draft\b/.test(location.search);
-        const SLOT_NAME = { triangle: '삼각무역', 'middle-passage': '중간 항로', voice: '끌려간 사람의 목소리', resistance: '멈추지 않은 저항', abolition: '폐지까지의 긴 길', africa: '아프리카에 남은 상처' };
+        const SLOT_NAME = { triangle: '삼각무역', 'middle-passage': '중간 항로', voice: '끌려간 사람의 목소리', resistance: '멈추지 않은 저항', abolition: '폐지까지의 긴 길', africa: '아프리카에 남은 상처', 'south-atlantic': '세모만은 아니었다', kingdoms: '아프리카의 왕국들', race: '자유를 외친 시대의 모순', compensation: '배상금은 누구에게 갔을까' };
         const srcEsc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
         const srcBr = v => srcEsc(v).replace(/\n/g, '<br>');
         const srcFilled = s => !!(s.title && (s.text || s.image));
