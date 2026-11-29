@@ -1409,7 +1409,7 @@
                 </div>
             </div>
 
-            <p class="text-xs text-slate-500 mt-12">참고: SlaveVoyages(slavevoyages.org) 대서양 노예무역 데이터베이스 추정치. 수치는 반올림했으며 연구에 따라 다를 수 있습니다.
+            <p class="text-xs text-slate-500 mt-12">참고: SlaveVoyages(slavevoyages.org) 대서양 노예무역 데이터베이스 추정치. 수치는 반올림하였음.
                 <button class="refs-link" onclick="openRefs()">참고문헌과 그림 출처 전체 보기</button></p>
             <div class="mt-8 flex flex-wrap gap-3">
                 <button onclick="openExperience('thomas')" class="home-btn feature">다음 단계: 토머스의 항해</button>
@@ -1560,7 +1560,7 @@
                 { file: 'images/exchange/netherlands.jpg', where: '교류 지도(네덜란드), "황금시대 암스테르담 항구"', credit: '' },
                 { file: 'images/exchange/portugal.jpg', where: '교류 지도(포르투갈), "리스본 항구"', credit: '' },
                 { file: 'images/exchange/spain.jpg', where: '교류 지도(스페인), "아메리카의 은이 들어온 세비야 항구"', credit: '' },
-                { file: 'images/intro/intro.mp4', where: '첫 화면 인트로 영상', credit: 'Google Gemini(Veo)로 2026년 11월에 만든 AI 재현 영상. 실제 기록 화면이 아닙니다.' },
+                { file: 'images/intro/intro.mp4', where: '첫 화면 인트로 영상', credit: 'Google Gemini' },
                 { file: 'images/es-light-2026.jpg', where: '나라별 명과 암 › 스페인의 명(明) 사진 (2026 FIFA 월드컵 우승 축하 장면)', credit: '' },
                 { file: 'images/france-light.jpg', where: '나라별 명과 암 › 프랑스의 명(明) 사진 (2018 FIFA 월드컵 우승)', credit: '' },
                 { file: 'images/uk-light.jpg', where: '나라별 명과 암 › 영국의 명(明) 사진 (리버풀 FC)', credit: '' },
@@ -3291,15 +3291,15 @@
                 <h1 class="xp-h1">대서양을 건넌 것은<br>물건만이 아니었어요</h1>
                 <p class="xp-lead">대서양 교류는 세 대륙을 하나로 이었어요. 그 연결 속에서 누가 무엇을 얻고, 누가 무엇을 잃었을까요? 1788년 리버풀의 열다섯 살 견습 선원 토머스가 되어, 노예선 "희망호"에 직접 올라 보세요.</p>
                 <ol class="path" style="margin-top:2rem">
-                    ${row(1, 'go-thomas', '토머스의 항해', '실사 영상으로 보는 인터랙티브 이야기예요. 토머스의 눈으로 리버풀 항구에서 서아프리카, 중간 항로를 거쳐 다시 리버풀로 돌아와요. 선택에 따라 이야기가 달라지고, 배드 엔딩도 있어요.',
-                        done ? '토머스의 이야기를 끝까지 봤어요. 다른 선택도 해 보세요.' : '10분쯤 걸려요. 소리를 켜고 보세요.', '이야기 시작하기')}
+                    ${row(1, 'go-thomas', '토머스의 항해', '실사 영상으로 보는 인터랙티브 이야기예요. 토머스의 눈으로 리버풀 항구에서 서아프리카, 중간 항로를 거쳐 다시 리버풀로 돌아와요. 선택에 따라 이야기가 달라져요.',
+                        done ? '토머스의 이야기를 끝까지 봤어요. 다른 선택도 해 보세요.' : '소리를 켜고 보세요.', '이야기 시작하기')}
                     ${row(2, 'go-chain', '설탕 한 숟가락의 여행', '런던의 홍차에 들어간 설탕 한 숟가락을 거꾸로 따라가며, 대서양을 오간 배 한 척이 어떤 사람들을 이어 놓았는지 정리해요.',
                         '', '정리하기')}
                 </ol>
                 <h2 class="xp-h2" style="font-size:1.3rem;color:var(--muted);margin-top:0">시간이 남는다면</h2>
-                <p class="xp-lead" style="margin-top:.4rem">화물 카드를 알맞은 뱃길에 실으며 상품, 사람, 문화, 작물이 어떻게 오갔는지 복습해요. 10분쯤 걸려요.${xpStore.sort ? ' 한 번 끝까지 해 봤어요.' : ''}</p>
+                <p class="xp-lead" style="margin-top:.4rem">화물 카드를 알맞은 뱃길에 실으며 상품, 사람, 문화, 작물이 어떻게 오갔는지 복습해요.${xpStore.sort ? ' 한 번 끝까지 해 봤어요.' : ''}</p>
                 <button class="home-btn" data-act="go-sort" style="margin-top:.4rem">어느 뱃길에 실렸을까?</button>
-                <p class="home-note" style="margin-top:3rem">토머스는 노예선 선원들의 증언(토머스 클라크슨이 모은 기록)과 노예선 기록을 바탕으로 만든 가상 인물이에요. 영상은 AI로 생성한 재현 영상이에요. 적은 생각은 이 기기에만 저장돼요.</p>
+                <p class="home-note" style="margin-top:3rem">토머스는 노예선 선원들의 증언(토머스 클라크슨이 모은 기록)과 노예선 기록을 바탕으로 만든 가상 인물이에요.</p>
             </div>`;
         }
 
@@ -3551,7 +3551,7 @@
 
                 <div class="xp-think"><b>마지막 질문</b><br>여러분이 생각하는 "공정한 교류"는 무엇인가요? 노예무역과 무엇이 달라야 할까요? 오늘날 우리가 할 수 있는 일도 함께 적어 보세요.
                     <textarea class="xp-textarea" data-note="chain" placeholder="내 생각을 적어 보세요.">${exEsc(xpStore.notes.chain || '')}</textarea>
-                    <p class="xp-saved">적은 내용은 이 기기에 저장돼요.</p>
+
                 </div>
                 ${xpMentiHTML()}
 
