@@ -650,31 +650,33 @@
                    font-family: var(--font-display); font-size: clamp(1.05rem, 2.6vw, 1.9rem); line-height: 1.5; text-shadow: 0 2px 12px #000, 0 0 3px #000;
                    opacity: 0; transition: opacity .3s; }
         .fmv-sub.on { opacity: 1; }
-        .fmv-panel { position: absolute; left: 50%; bottom: 5%; width: min(92vw, 44rem); max-height: 70vh; overflow-y: auto; padding: 1.1rem 1.2rem 1.2rem;
-                     border-radius: 16px; border: 1px solid rgba(255,255,255,.2); background: rgba(8, 12, 32, .84); backdrop-filter: blur(10px);
-                     box-shadow: 0 20px 60px rgba(0,0,0,.6); opacity: 0; transform: translate(-50%, 16px); pointer-events: none; transition: opacity .45s ease, transform .45s ease; }
-        .fmv-panel.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
-        .fmv-q { margin: 0 0 .5rem; font-family: var(--font-display); font-size: clamp(1.05rem, 2.2vw, 1.4rem); color: #F3D77A; }
-        .fmv-choice { display: flex; align-items: center; gap: .75rem; width: 100%; margin-top: .55rem; padding: .85rem 1rem; text-align: left; border-radius: 12px;
-                      border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.06); color: #fff; font: inherit; font-size: 1.02rem; transition: border-color .2s, background .2s, transform .2s; }
+        .fmv-panel { position: absolute; left: 0; right: 0; bottom: 0; max-height: 75vh; overflow-y: auto; padding: 4.5rem max(1.2rem, calc((100% - 58rem) / 2)) 2.2rem;
+                     background: linear-gradient(to bottom, transparent, rgba(0,0,0,.55) 35%, rgba(0,0,0,.78));
+                     text-shadow: 0 1px 8px rgba(0,0,0,.9); opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .45s ease, transform .45s ease; }
+        .fmv-panel.on { opacity: 1; transform: none; pointer-events: auto; }
+        .fmv-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+        .fmv-q { text-align: center; margin: 0 0 .9rem; font-family: var(--font-display); font-size: clamp(1.05rem, 2.2vw, 1.4rem); color: #F3D77A; }
+        .fmv-choice { display: flex; align-items: center; gap: .75rem; width: 100%; padding: .9rem 1rem; text-align: left; border-radius: 12px;
+                      border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08); backdrop-filter: blur(3px); color: #fff; font: inherit; font-size: 1.02rem; transition: border-color .2s, background .2s, transform .2s; }
         .fmv-choice:hover:not(:disabled), .fmv-choice:focus-visible { border-color: #E3C46A; background: rgba(227,196,106,.14); transform: translateX(4px); outline: none; }
         .fmv-choice .k { flex: none; display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: #E3C46A; color: #0D1735; font-weight: 900; font-size: .9rem; }
         .fmv-choice:disabled { opacity: .55; cursor: not-allowed; }
         .fmv-choice small { display: block; margin-left: auto; font-size: .78rem; color: #E6A3AA; }
-        .fmv-more { margin-top: .8rem; font-size: .88rem; color: #C3CADB; }
+        .fmv-more { margin-top: .9rem; text-align: center; font-size: .88rem; color: #C3CADB; }
         .fmv-more summary { cursor: pointer; }
-        .fmv-more p { margin: .5rem 0 0; line-height: 1.8; }
-        .fmv-picked { margin: 0 0 .5rem; font-size: .9rem; color: #F3D77A; }
-        .fmv-result { line-height: 1.9; font-size: 1.02rem; }
-        .fmv-note { margin: .6rem 0 0; font-size: .88rem; color: #AEB7D2; }
-        .fmv-next { display: block; margin: 1rem 0 0 auto; padding: .7rem 1.3rem; border-radius: 999px; border: 0; background: linear-gradient(135deg, #F3D77A, #C8A24A);
+        .fmv-more p { margin: .5rem auto 0; max-width: 46rem; line-height: 1.8; text-align: left; }
+        .fmv-picked { text-align: center; margin: 0 0 .5rem; font-size: .9rem; color: #F3D77A; }
+        .fmv-result { max-width: 46rem; margin: 0 auto; line-height: 1.9; font-size: 1.05rem; text-align: center; }
+        .fmv-note { margin: .6rem 0 0; font-size: .88rem; color: #C3CADB; }
+        .fmv-next { display: block; margin: 1.1rem auto 0; padding: .7rem 1.3rem; border-radius: 999px; border: 0; background: linear-gradient(135deg, #F3D77A, #C8A24A);
                     color: #1B2246; font: inherit; font-weight: 700; }
         .fmv-ai { position: absolute; left: .7rem; bottom: .6rem; padding: .1rem .4rem; border-radius: 4px; background: rgba(0,0,0,.45); font-size: .66rem; color: #C3CADB; }
         @media (max-width: 640px) {
             .fmv-top { flex-direction: column; }
             .fmv-ctrl button { padding: .3rem .65rem; font-size: .78rem; }
             .fmv-sub { bottom: 22%; }
-            .fmv-panel { bottom: 3%; }
+            .fmv-panel { padding: 3rem .8rem 1.4rem; }
+            .fmv-choice { flex-direction: column; align-items: flex-start; gap: .4rem; padding: .7rem .75rem; font-size: .92rem; }
         }
         .xp-menti-code { font-size: 1.15rem; letter-spacing: .06em; color: #F3D77A; }
         .xp-choices { display: flex; flex-direction: column; gap: .6rem; margin-top: .7rem; }
@@ -2939,7 +2941,7 @@
             const btns = sc.choices.map((c, i) => c.locked
                 ? `<button class="fmv-choice" disabled><span class="k">${i + 1}</span>${c.label}<small>${c.locked}</small></button>`
                 : `<button class="fmv-choice" data-fmv="choose" data-i="${i}"><span class="k">${i + 1}</span>${c.label}</button>`).join('');
-            fmvPanel(`<p class="fmv-q">${sc.q}</p>${btns}
+            fmvPanel(`<p class="fmv-q">${sc.q}</p><div class="fmv-choices">${btns}</div>
                 <details class="fmv-more"><summary>장면 설명 읽기</summary><p>${sc.text}</p></details>`);
         }
         function fmvChoose(i) {
