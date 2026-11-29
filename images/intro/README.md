@@ -7,13 +7,15 @@
 - 홈 화면 맨 아래의 "인트로 영상 다시 보기"로 다시 볼 수 있습니다.
 - 학생은 언제든 "건너뛰기"를 누르거나 Esc 키로 넘길 수 있습니다.
 
-## 전체 흐름 (약 16초 + 마지막 장면 6초)
+## 전체 흐름 (약 20초 + 마지막 장면 6초)
+
+지금 올라간 `intro.mp4`는 Gemini(Veo)로 만든 10초짜리 장면 세 개(`gemini_generated_video_*.mp4`)를 잘라 이어 붙인 것입니다. 리버풀 0.3~6.3초, 보니 1.5~9.5초, 화물칸 3~10초를 썼습니다.
 
 | 시간 | 장면 | 화면에 나오는 자막 (사이트가 자동으로 띄움) |
 |---|---|---|
-| 0 ~ 5.5초 | ① 1780년대 리버풀 항구: 활기차게 화물을 싣는 선원들 | 1780년대, 영국 리버풀 항구. 배에 옷감과 총, 놋쇠 고리가 실립니다. |
-| 5.5 ~ 11초 | ② 서아프리카 보니 강 하구: 카누로 실려 와 노예선에 오르는 사람들 | 서아프리카 보니 강 하구. 그 물건들은 사람과 맞바뀌었습니다. |
-| 11 ~ 16초 | ③ 노예선 화물칸 안: 선반에 빽빽하게 눕혀진 사람들, 한 소녀의 눈 | 배의 장부에 이 사람들은 "화물"로 적혔습니다. |
+| 0 ~ 6초 | ① 1780년대 리버풀 항구: 활기차게 화물을 싣는 선원들 | 1780년대, 영국 리버풀 항구. 배에 옷감과 총, 놋쇠 고리가 실립니다. |
+| 6 ~ 13초 | ② 서아프리카 보니 강 하구: 카누로 실려 와 노예선에 오르는 사람들 | 서아프리카 보니 강 하구. 그 물건들은 사람과 맞바뀌었습니다. |
+| 13 ~ 20초 | ③ 노예선 화물칸 안: 선반에 빽빽하게 눕혀진 사람들, 한 여성의 눈 | 배의 장부에 이 사람들은 "화물"로 적혔습니다. |
 | 영상이 끝난 뒤 | 실제 사료: 브룩스호 도면(1789) + 마지막 문장 | 사이트가 자동으로 보여 줌 (영상에 넣지 않아도 됨) |
 
 - 장면은 사이트의 '토머스'와 '아다' 이야기와 같은 시대, 같은 뱃길(리버풀 → 보니)로 맞췄습니다.
@@ -46,8 +48,8 @@ atmosphere. Slow dolly shot along the quay toward the ship.
 
 ```
 A wide river mouth in West Africa lined with mangroves, 1785, humid haze. The same three-masted
-ship lies at anchor. Large dugout canoes paddled by local boatmen bring African men, women and
-children to the ship. The men are shackled in pairs at the ankles; their faces show fear, grief
+ship lies at anchor. Large dugout canoes paddled by local boatmen bring African men and women
+to the ship (adults only). The men are shackled in pairs at the ankles; their faces show fear, grief
 and quiet dignity. On deck, European crew members count bolts of cloth and muskets exchanged with
 African traders. The atmosphere shifts from busy trade to heavy silence. Camera slowly rises from
 the water level to the ship's side. Respectful, non-graphic, no blood.
@@ -56,11 +58,13 @@ the water level to the ship's side. Respectful, non-graphic, no blood.
 **③ 화물칸 안 (5~6초)**
 
 ```
-Inside the lower deck of an 18th-century slave ship. The ceiling is very low, barely higher than
-a sitting person. Thin beams of daylight fall through an iron grating above. Rows of African
-people lie side by side on wooden platforms, packed tightly, chained. Creaking timber, the sound
-of the sea. The camera slowly pushes in and ends on the face of a twelve-year-old girl looking
-directly at the camera with steady, human eyes. Respectful, non-graphic, no blood, no gore.
+Inside the lower deck of an 18th-century transatlantic ship, a historical reconstruction for a
+school history museum. The ceiling is very low, barely higher than a seated adult. Thin beams
+of daylight fall through an iron grating above. Rows of adult African men and women lie side by
+side on wooden platforms, tightly packed, with iron shackles at their ankles. Creaking timber,
+the muffled sound of the sea. The camera slowly pushes in and ends on the face of an adult
+African woman in her twenties, looking directly at the camera with steady, dignified eyes.
+Somber and respectful, non-graphic, no injuries, no blood.
 ```
 
 **도구가 거절할 때**
