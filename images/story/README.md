@@ -220,3 +220,28 @@ away into the crowd. About 6-8 seconds, no text on screen.
 자막: 그럼 말해 줄 다른 사람을 찾아보겠습니다.
 
 올리면 대사 시간에 맞춰 자막을 고치겠습니다.
+
+### 사진 없이 프롬프트만으로 만들 때 (배드 엔딩 두 편)
+
+같은 인물의 얼굴이 크게 나오면 앞 장면과 다른 사람처럼 보일 수 있습니다. 사진 없이 만들 때는 **얼굴을 보여 주지 않는 아래 프롬프트**를 쓰세요. 얼굴을 맞추고 싶으면 `ref/` 폴더의 기준 사진을 넣으면 됩니다.
+- `ref/mate.jpg`: ③ 영상에서 뽑은 항해사
+- `ref/clarkson.jpg`: ⑤ 영상에서 뽑은 클라크슨
+
+**`thomas-bad-3.mp4` (항해사는 목소리만)**
+```
+First-person point of view from the rail of a wooden sailing ship at dusk, 1788. The ship is
+setting sail; the mangrove coast of a wide West African river slowly recedes into the haze.
+Sailors in linen shirts haul ropes in the background, muffled sounds come from below deck
+through a wooden grating. From just off-screen beside the camera, a gruff man's voice says
+calmly in English: "Good lad. Do as you're told and you'll do well on this ship."
+No one looks at the camera. Somber, non-graphic. About 8 seconds, no text on screen.
+```
+
+**`thomas-bad-5.mp4` (클라크슨은 뒷모습)**
+```
+A grey morning on a Liverpool dock in the 1790s, first-person point of view. A wooden sailing
+ship is being loaded with cargo for Africa. A tall young gentleman in a dark frock coat, seen
+from behind, closes a small notebook and says over his shoulder in English, in a disappointed
+voice: "Then I'll find someone who will speak." He walks away into the crowd of dock workers
+without turning around. About 6-8 seconds, no text on screen.
+```
