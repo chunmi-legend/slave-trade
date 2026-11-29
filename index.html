@@ -92,7 +92,7 @@
         .landing-legend i { display: inline-block; width: 1.6rem; height: 3px; border-radius: 3px; margin-right: .5rem; vertical-align: middle; box-shadow: 0 0 10px currentColor; }
         @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
-        .chapters { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .9rem; }
+        .chapters { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .9rem; }
         .chapter { --mx: 50%; --my: 50%; position: relative; display: flex; flex-direction: column; gap: .4rem; min-height: 9.5rem; padding: 1.1rem 1.1rem 1.2rem; border-radius: 18px;
                    text-align: left; color: var(--sugar); cursor: pointer; overflow: hidden;
                    background: linear-gradient(160deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .03));
@@ -164,6 +164,8 @@
         /* 페이지마다 다른 빛 (배경은 고정, 내용만 스크롤) */
         #voices-screen { background: radial-gradient(ellipse 70% 55% at 12% -8%, rgba(178, 58, 72, .55), transparent 70%),
                                      radial-gradient(ellipse 60% 60% at 105% 35%, rgba(52, 70, 160, .55), transparent 70%), #0b1233; }
+        #wider-screen { background: radial-gradient(ellipse 70% 55% at 90% -8%, rgba(240, 138, 93, .4), transparent 70%),
+                                    radial-gradient(ellipse 60% 60% at -5% 40%, rgba(52, 70, 160, .55), transparent 70%), #0b1233; }
         #quiz-screen { background: radial-gradient(ellipse 70% 55% at 85% -10%, rgba(150, 110, 230, .45), transparent 70%),
                                    radial-gradient(ellipse 60% 55% at -5% 60%, rgba(200, 162, 74, .3), transparent 70%), #0b1233; }
         #experience-screen { background: radial-gradient(ellipse 70% 55% at 90% -10%, rgba(60, 190, 170, .38), transparent 70%),
@@ -182,7 +184,7 @@
         /* 역사 읽기: 스크롤하면 문단이 3D로 떠오름 */
         .rv { opacity: 0; transform: perspective(900px) translateY(46px) rotateX(18deg); transition: opacity .9s ease, transform 1s cubic-bezier(.2, .8, .2, 1); }
         .rv.in { opacity: 1; transform: none; }
-        #voices-screen { overflow-x: hidden; } /* 기울어진 채 나타나는 문단이 화면 밖으로 삐져나가지 않게 */
+        #voices-screen, #wider-screen { overflow-x: hidden; } /* 기울어진 채 나타나는 문단이 화면 밖으로 삐져나가지 않게 */
 
         .home-note { margin-top: 2.5rem; font-size: .85rem; line-height: 1.8; color: var(--muted); }
         /* 배움의 순서: 장부의 줄처럼 */
@@ -344,7 +346,11 @@
         .debate > div:nth-child(2) { border-top-color: #C8A24A; } .debate > div:nth-child(3) { border-top-color: #E0566A; }
         .callout { margin: 1.4rem 0; padding: 1.1rem 1.3rem; border: 1px solid rgba(224, 86, 106, .45); border-radius: 10px; background: rgba(178, 58, 72, .1); display: grid; gap: .6rem; line-height: 1.85; color: #CDD3E2; }
         .callout > b { color: #FF8A9A; }
-        @media (max-width: 720px) { .debate { grid-template-columns: 1fr; } .stat-row strong { font-size: 1.15rem; } .stat-row span { overflow-wrap: anywhere; } }
+        .debate-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+        .callout-sum { border-color: rgba(200, 162, 74, .5); background: rgba(200, 162, 74, .08); }
+        .callout-sum > b { color: #F3D77A; }
+        .callout .inline { display: inline; font-family: var(--font-display); font-weight: 400; color: #F3D77A; margin-right: .4rem; }
+        @media (max-width: 720px) { .debate-2 { grid-template-columns: 1fr; } .debate { grid-template-columns: 1fr; } .stat-row strong { font-size: 1.15rem; } .stat-row span { overflow-wrap: anywhere; } }
         .stat-row > div { min-width: 0; }
         .stat-row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1rem; margin: 1.5rem 0; }
         .stat-row div { border-top: 3px solid #4A5A8F; padding-top: .6rem; }
@@ -763,13 +769,16 @@
                     <span class="ch-num">2</span><span class="ch-title">나라별 명과 암</span><span class="ch-desc">다섯 나라의 번영이 무엇 위에 세워졌는지 봐요</span>
                 </button>
                 <button class="chapter" data-step="3" onclick="showScreen('voices-screen')" style="--i:2; --c:#E0566A">
-                    <span class="ch-num">3</span><span class="ch-title">끌려간 사람들의 시선</span><span class="ch-desc">중간 항로와 멈추지 않은 저항의 역사</span>
+                    <span class="ch-num">3</span><span class="ch-title">끌려간 사람들의 시선</span><span class="ch-desc">배 밑바닥의 기록과 멈추지 않은 저항</span>
                 </button>
-                <button class="chapter" data-step="4" onclick="openExperience()" style="--i:3; --c:#5FD3C0">
-                    <span class="ch-num">4</span><span class="ch-title">이야기 따라가기</span><span class="ch-desc">같은 배로 이어진 네 사람의 이야기</span>
+                <button class="chapter" data-step="4" onclick="showScreen('wider-screen')" style="--i:3; --c:#F08A5D">
+                    <span class="ch-num">4</span><span class="ch-title">더 넓게 보기</span><span class="ch-desc">세모 바깥의 뱃길, 사상과 종교, 폐지 뒤의 불평등</span>
                 </button>
-                <button class="chapter" data-step="5" onclick="openQuiz()" style="--i:4; --c:#C79BFF">
-                    <span class="ch-num">5</span><span class="ch-title">정리하기</span><span class="ch-desc">퀴즈로 확인하고 내 생각을 정리해요</span>
+                <button class="chapter" data-step="5" onclick="openExperience()" style="--i:4; --c:#5FD3C0">
+                    <span class="ch-num">5</span><span class="ch-title">이야기 따라가기</span><span class="ch-desc">같은 배로 이어진 네 사람의 이야기</span>
+                </button>
+                <button class="chapter" data-step="6" onclick="openQuiz()" style="--i:5; --c:#C79BFF">
+                    <span class="ch-num">6</span><span class="ch-title">정리하기</span><span class="ch-desc">퀴즈로 확인하고 내 생각을 정리해요</span>
                 </button>
             </nav>
             <p class="landing-foot">
@@ -952,7 +961,7 @@
         </div>
         <article>
             <h1 class="text-3xl md:text-5xl font-black leading-tight text-white">배 밑바닥의 역사,<br>그리고 끝나지 않은 저항</h1>
-            <p class="mt-6">나라별 화면이 유럽의 항구에서 출발했다면, 이 페이지는 끌려간 사람들과 아프리카의 시선에서 노예무역을 봅니다. 교과서의 세모 그림 바깥에 있던 뱃길, 자유를 외친 시대의 모순, 폐지 뒤에 남은 불평등까지 함께 살펴봅니다.</p>
+            <p class="mt-6">나라별 화면이 유럽의 항구에서 출발했다면, 이 페이지는 배 밑바닥에 갇혔던 사람들의 시선에서 노예무역을 봅니다. 중간 항로, 끌려간 사람의 목소리, 멈추지 않은 저항, 그리고 폐지까지의 긴 길을 따라갑니다. 노예무역을 움직인 더 큰 구조는 다음 장 "더 넓게 보기"에서 이어집니다.</p>
 
             <h2>삼각무역: 배가 한 바퀴 돌 때마다 이익이 남는 구조</h2>
             <svg viewBox="0 0 600 360" class="w-full h-auto my-4" role="img" aria-label="유럽에서 아프리카로 공산품, 아프리카에서 아메리카로 노예가 된 사람들, 아메리카에서 유럽으로 설탕·담배·커피가 이동한 삼각무역 지도">
@@ -972,6 +981,65 @@
             </svg>
             <p>유럽 상인들은 총, 직물, 술 같은 공산품을 싣고 아프리카 해안으로 가서 사람과 맞바꿨습니다. 사로잡힌 사람들은 대부분 아프리카 내부의 전쟁이나 납치로 붙잡혀 해안의 요새로 끌려온 이들이었습니다. 배는 이들을 아메리카에 팔고, 그 돈으로 설탕·담배·커피를 사서 유럽으로 돌아갔습니다.</p>
             <div class="src-slot" data-slot="triangle"></div>
+
+            <h2>중간 항로</h2>
+            <p>아프리카에서 아메리카로 건너는 구간을 '중간 항로'라고 부릅니다. 보통 한두 달 넘게 걸리는 항해 동안 사람들은 사슬에 묶인 채 몸을 제대로 펼 수도 없는 선창에 갇혔습니다. 더위와 오염된 물, 전염병, 폭력 속에서 많은 이들이 바다 위에서 목숨을 잃었습니다.</p>
+            <div class="stat-row">
+                <div><strong>약 1,250만 명</strong><span>아프리카에서 배에 실림</span></div>
+                <div><strong>약 1,070만 명</strong><span>아메리카에 도착</span></div>
+                <div class="loss"><strong>약 180만 명</strong><span>항해 중 사망</span></div>
+            </div>
+            <p class="text-sm text-slate-400">해안까지 끌려오는 길과 요새에서 숨진 사람은 이 숫자에 포함되지 않습니다.</p>
+            <div class="src-slot" data-slot="middle-passage"></div>
+
+            <h2>끌려간 사람의 목소리</h2>
+            <p>올라우다 에퀴아노는 어린 시절 납치되어 노예로 팔렸습니다. 그는 오랜 노력 끝에 스스로 몸값을 치러 자유를 얻었고, 1789년 노예선의 참상과 자신의 삶을 담은 자서전을 영국에서 펴냈습니다. 이 책은 많은 영국인에게 노예무역의 실상을 알리며 폐지 운동의 중요한 근거가 되었습니다.</p>
+            <div class="src-slot" data-slot="voice"></div>
+
+            <h2>멈추지 않은 저항</h2>
+            <p>끌려간 사람들은 결코 순순히 따르지 않았습니다. 배 위에서 반란을 일으키기도 했고, 아메리카에서는 농장을 탈출해 스스로 공동체를 만들었습니다. 브라질의 팔마리스는 탈출한 노예들이 거의 100년 가까이 지켜 낸 공동체였고, 자메이카의 '마룬'들은 영국군과 싸워 자치를 인정받았습니다.</p>
+            <p>가장 큰 저항은 1791년 프랑스 식민지 생도맹그에서 일어났습니다. 투생 루베르튀르 등이 이끈 봉기는 13년 동안 이어졌고, 1804년 노예였던 사람들이 세운 첫 번째 독립국 아이티가 탄생했습니다.</p>
+            <div class="src-slot" data-slot="resistance"></div>
+
+            <h2>폐지까지의 긴 길</h2>
+            <ol class="abolition">
+                <li><b>1787</b>영국에서 노예무역 폐지 위원회가 만들어졌습니다.</li>
+                <li><b>1791</b>생도맹그에서 노예들의 봉기가 시작되었습니다.</li>
+                <li><b>1794</b>프랑스가 아이티 혁명에 떠밀려 식민지 노예제를 폐지했습니다. 1802년 나폴레옹이 이를 되살렸습니다.</li>
+                <li><b>1804</b>아이티가 독립했습니다.</li>
+                <li><b>1807</b>영국이 노예무역을 금지했습니다. 이듬해 미국도 노예 수입을 금지했습니다.</li>
+                <li><b>1833</b>영국이 식민지의 노예제 자체를 폐지하는 법을 만들었습니다. 법은 1834년부터 시행되었지만, 노예였던 사람들은 1838년까지 "견습생"이라는 이름으로 일해야 했습니다.</li>
+                <li><b>1848</b>프랑스가 식민지의 노예제를 폐지했습니다.</li>
+                <li><b>1865</b>미국이 남북전쟁 뒤 헌법 수정으로 노예제를 폐지했습니다.</li>
+                <li><b>1888</b>브라질이 아메리카 대륙에서 가장 늦게 노예제를 폐지했습니다.</li>
+            </ol>
+            <p>노예무역을 금지하는 것과 노예제 자체를 없애는 것은 다른 일이었습니다. 무역이 금지된 뒤에도 이미 노예가 된 사람들과 그 자녀들은 수십 년 동안 노예로 살아야 했습니다.</p>
+            <div class="src-slot" data-slot="abolition"></div>
+
+            <h2>아프리카에 남은 상처</h2>
+            <p>수백 년 동안 가장 일할 나이의 젊은이들이 끌려가면서 서아프리카와 중앙아프리카의 여러 지역은 큰 인구 손실을 겪었습니다. 노예를 얻기 위한 전쟁과 납치가 늘면서 이웃 공동체 사이의 신뢰도 무너졌습니다. 많은 역사학자들은 이 상처가 오늘날까지 아프리카 사회에 영향을 주고 있다고 봅니다.</p>
+            <div class="src-slot" data-slot="africa"></div>
+
+            <p class="text-xs text-slate-500 mt-12">참고: SlaveVoyages(slavevoyages.org) 대서양 노예무역 데이터베이스 추정치. 수치는 반올림했으며 연구에 따라 다를 수 있습니다.
+                <button class="refs-link" onclick="openRefs()">참고문헌과 그림 출처 전체 보기</button></p>
+            <div class="mt-8 flex flex-wrap gap-3">
+                <button onclick="showScreen('wider-screen')" class="home-btn feature">다음 단계: 더 넓게 보기</button>
+                <button onclick="openExchange()" class="home-btn">교류 지도에서 따라가기</button>
+            </div>
+        </article>
+    </section>
+
+    <!-- 4단계: 더 넓게 보기 (세모 바깥의 대서양) -->
+    <section id="wider-screen" class="screen scroll-screen reading" aria-label="더 넓게 보기">
+        <div class="detail-header" style="position:fixed">
+            <button onclick="showScreen('home-screen')" class="back-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                홈으로
+            </button>
+        </div>
+        <article>
+            <h1 class="text-3xl md:text-5xl font-black leading-tight text-white">더 넓게 보기,<br>세모 바깥의 대서양</h1>
+            <p class="mt-6">앞 장이 배 밑바닥에서 본 역사였다면, 이 장은 한 걸음 물러나 노예무역을 움직인 더 큰 구조를 봅니다. 교과서의 세모 그림 바깥에 있던 뱃길, 아프리카 왕국들의 선택, 노예제를 정당화한 사상과 종교, 그리고 폐지 뒤에 남은 불평등까지 살펴봅니다.</p>
 
             <h2>세모만은 아니었다: 남대서양과 브라질, 그리고 미국</h2>
             <p>교과서의 삼각무역 그림은 배 한 척이 유럽, 아프리카, 아메리카를 한 바퀴 도는 모습입니다. 하지만 실제 뱃길은 훨씬 복잡했습니다. 영국과 프랑스의 노예선 가운데 상당수는 설탕 대신 <b>어음</b>(나중에 돈을 받기로 한 증서)만 싣고 돌아왔습니다. 수확기가 맞지 않거나, 사람을 싣도록 개조한 배가 설탕을 나르기에 알맞지 않았기 때문입니다.</p>
@@ -996,28 +1064,20 @@
             <p>일부 지배자와 상인은 노예무역으로 이익을 얻었고, 어떤 왕은 이를 막으려 했습니다. 하지만 어느 경우든 붙잡혀 팔린 사람들에게는 선택권이 없었습니다. 또 수요를 만들고 값을 치른 것은 대서양 건너의 농장과 상인이었습니다. 아프리카 사람들이 노예무역에 참여했다는 사실이 유럽의 책임을 덜어 주지는 않습니다.</p>
             <div class="src-slot" data-slot="kingdoms"></div>
 
-            <h2>중간 항로</h2>
-            <p>아프리카에서 아메리카로 건너는 구간을 '중간 항로'라고 부릅니다. 보통 한두 달 넘게 걸리는 항해 동안 사람들은 사슬에 묶인 채 몸을 제대로 펼 수도 없는 선창에 갇혔습니다. 더위와 오염된 물, 전염병, 폭력 속에서 많은 이들이 바다 위에서 목숨을 잃었습니다.</p>
-            <div class="stat-row">
-                <div><strong>약 1,250만 명</strong><span>아프리카에서 배에 실림</span></div>
-                <div><strong>약 1,070만 명</strong><span>아메리카에 도착</span></div>
-                <div class="loss"><strong>약 180만 명</strong><span>항해 중 사망</span></div>
-            </div>
-            <p class="text-sm text-slate-400">해안까지 끌려오는 길과 요새에서 숨진 사람은 이 숫자에 포함되지 않습니다.</p>
-            <div class="src-slot" data-slot="middle-passage"></div>
-
-            <h2>끌려간 사람의 목소리</h2>
-            <p>올라우다 에퀴아노는 어린 시절 납치되어 노예로 팔렸습니다. 그는 오랜 노력 끝에 스스로 몸값을 치러 자유를 얻었고, 1789년 노예선의 참상과 자신의 삶을 담은 자서전을 영국에서 펴냈습니다. 이 책은 많은 영국인에게 노예무역의 실상을 알리며 폐지 운동의 중요한 근거가 되었습니다.</p>
-            <div class="src-slot" data-slot="voice"></div>
-
-            <h2>멈추지 않은 저항</h2>
-            <p>끌려간 사람들은 결코 순순히 따르지 않았습니다. 배 위에서 반란을 일으키기도 했고, 아메리카에서는 농장을 탈출해 스스로 공동체를 만들었습니다. 브라질의 팔마리스는 탈출한 노예들이 거의 100년 가까이 지켜 낸 공동체였고, 자메이카의 '마룬'들은 영국군과 싸워 자치를 인정받았습니다.</p>
-            <p>가장 큰 저항은 1791년 프랑스 식민지 생도맹그에서 일어났습니다. 투생 루베르튀르 등이 이끈 봉기는 13년 동안 이어졌고, 1804년 노예였던 사람들이 세운 첫 번째 독립국 아이티가 탄생했습니다.</p>
-            <div class="src-slot" data-slot="resistance"></div>
+            <h2>아프리카에도 노예가 있지 않았나요?</h2>
+            <p>맞습니다. 노예제는 아프리카, 유럽, 중동, 아시아 등 세계 여러 사회에 오래전부터 있었고, 아프리카 왕국들도 전쟁 포로를 노예로 삼거나 팔았습니다. 그곳의 노예들 역시 자유를 빼앗긴 사람들이었고 가혹한 대우를 받는 일도 많았습니다. 그런데 대서양 노예제는 몇 가지 점에서 크게 달랐습니다.</p>
+            <ul class="kingdoms">
+                <li><b>규모</b>360여 년 동안 약 1,250만 명이 바다 건너로 실려 갔습니다. 한 대륙의 사람들이 다른 대륙의 농장을 위해 이만큼 옮겨진 일은 그 전에 없었습니다.</li>
+                <li><b>재산</b>노예는 법으로 주인의 "재산"이 되어 가축이나 물건처럼 사고팔리고, 빚의 담보가 되고, 유산으로 물려졌습니다.</li>
+                <li><b>대물림과 피부색</b>노예의 신분이 자식에게 그대로 이어졌고, 피부색과 묶였습니다. 여러 아프리카 사회에서는 (모든 경우는 아니지만) 노예나 그 자녀가 세대가 지나며 가족이나 공동체의 일원이 될 길이 있었는데, 대서양의 농장에서는 그 길이 거의 막혀 있었습니다.</li>
+                <li><b>목적</b>노예는 수출할 설탕과 담배를 대량으로 만드는 농장의 노동력이었습니다. 사람의 목숨보다 수확량과 이윤이 앞섰습니다.</li>
+            </ul>
+            <p>그래서 역사학자들은 대서양 노예제를 <b>"재산 노예제"</b>(chattel slavery)라고 부르며 그 전의 예속 형태와 구분합니다. "다른 곳에도 노예가 있었다"는 사실이 대서양 노예제의 책임을 가볍게 만들지는 않습니다.</p>
 
             <h2>자유를 외친 시대에, 왜 노예제가 계속되었을까</h2>
             <p>노예무역이 가장 활발했던 18세기는 유럽에서 <b>계몽주의</b>가 꽃핀 시대였습니다. 사상가들은 "모든 사람은 태어날 때부터 자유롭고 평등하다"고 외쳤고, 미국 독립 선언(1776)과 프랑스 인권 선언(1789)이 이 생각을 글로 남겼습니다. 그런데 바로 그 시대에 수백만 명이 재산으로 사고팔렸습니다.</p>
             <p>이 모순을 덮은 것이 <b>인종주의</b>였습니다. 노예제는 오래전부터 여러 사회에 있었지만, 대서양 노예제는 노예의 신분을 <b>피부색</b>과 묶고 자식에게 물려주게 만들었습니다. 1662년 버지니아는 "어머니가 노예이면 자식도 노예"라는 법을 만들었고, 1685년 프랑스의 흑인법은 노예를 법적으로 "재산"이라 적었습니다. 18세기의 일부 학자들은 사람을 피부색으로 나누고 등급을 매기는 글을 썼고, 철학자 데이비드 흄은 아프리카인이 본래 뒤떨어진다고 주장하기도 했습니다. "그들은 우리와 같은 사람이 아니다"라는 생각이 있어야 "모든 사람은 평등하다"와 노예제가 함께 설 수 있었던 것입니다.</p>
+            <p>1662년 법은 특히 <b>여성</b>의 삶을 바꾸었습니다. 노예 여성이 낳은 아이는 아버지가 누구든 태어나는 순간 주인의 재산이 되었습니다. 여성의 출산이 곧 주인의 재산이 늘어나는 일이 된 것입니다. 1808년 미국이 노예 수입을 금지한 뒤에도 노예 인구가 약 400만 명까지 늘어난 데에는 이 논리가 있었습니다. 노예 여성들은 들판의 노동에 더해, 주인의 폭력과 아이가 따로 팔려 가는 아픔을 견뎌야 했습니다.</p>
             <div class="callout"><b>모순의 얼굴들</b>
                 <span>"모든 사람은 평등하게 창조되었다"고 독립 선언서에 쓴 토머스 제퍼슨은 평생 600명이 넘는 사람을 노예로 소유했습니다.</span>
                 <span>인권 선언을 발표한 프랑스는 아이티 혁명에 떠밀려 1794년 노예제를 폐지했지만, 1802년 나폴레옹이 이를 되살렸습니다. 완전한 폐지는 1848년이었습니다.</span>
@@ -1026,19 +1086,14 @@
             <p>그래서 노예무역은 "돈 욕심" 하나로만 설명되지 않습니다. 돈을 벌려는 욕심이 사람을 등급으로 나누는 생각을 키웠고, 그 생각은 노예제가 끝난 뒤에도 차별의 모습으로 오래 남았습니다.</p>
             <div class="src-slot" data-slot="race"></div>
 
-            <h2>폐지까지의 긴 길</h2>
-            <ol class="abolition">
-                <li><b>1787</b>영국에서 노예무역 폐지 위원회가 만들어졌습니다.</li>
-                <li><b>1791</b>생도맹그에서 노예들의 봉기가 시작되었습니다.</li>
-                <li><b>1804</b>아이티가 독립했습니다.</li>
-                <li><b>1807</b>영국이 노예무역을 금지했습니다. 이듬해 미국도 노예 수입을 금지했습니다.</li>
-                <li><b>1833</b>영국이 식민지의 노예제 자체를 폐지하는 법을 만들었습니다. 법은 1834년부터 시행되었지만, 노예였던 사람들은 1838년까지 "견습생"이라는 이름으로 일해야 했습니다.</li>
-                <li><b>1848</b>프랑스가 식민지의 노예제를 폐지했습니다.</li>
-                <li><b>1865</b>미국이 남북전쟁 뒤 헌법 수정으로 노예제를 폐지했습니다.</li>
-                <li><b>1888</b>브라질이 아메리카 대륙에서 가장 늦게 노예제를 폐지했습니다.</li>
-            </ol>
-            <p>노예무역을 금지하는 것과 노예제 자체를 없애는 것은 다른 일이었습니다. 무역이 금지된 뒤에도 이미 노예가 된 사람들과 그 자녀들은 수십 년 동안 노예로 살아야 했습니다.</p>
-            <div class="src-slot" data-slot="abolition"></div>
+            <h2>십자가의 두 얼굴: 종교는 무엇을 했나</h2>
+            <p>노예무역은 종교의 이름으로 정당화되기도 했고, 종교의 이름으로 비판받기도 했습니다.</p>
+            <div class="debate debate-2">
+                <div><b>정당화한 쪽</b><span>1452년과 1455년 교황 니콜라오 5세의 칙서는 포르투갈 왕에게 "이교도"를 정복하고 영원히 노예로 삼을 권리를 주었습니다. 노예로 데려가는 것이 기독교로 이끄는 일이라는 "개종"의 명분도 쓰였고, 성경 속 "함의 저주" 이야기를 아프리카인에게 덧씌워 노예제를 하느님의 뜻처럼 설명하는 주장도 퍼졌습니다. 영국 성공회의 선교 단체는 바베이도스에서 노예 농장을 직접 운영하기도 했습니다.</span></div>
+                <div><b>맞선 쪽</b><span>폐지 운동을 앞장서 조직한 것도 신앙인들이었습니다. 퀘이커교도는 1688년부터 노예제에 반대하는 청원을 냈고, 1787년 영국 폐지 위원회를 만든 12명 가운데 9명이 퀘이커교도였습니다. 복음주의 기독교인 윌버포스는 의회에서 20년 가까이 폐지 법안을 밀어붙였습니다. 아메리카의 노예들도 기독교를 받아들여, 이집트를 탈출한 이스라엘 백성의 이야기를 자기 자유의 희망으로 노래했습니다(흑인 영가).</span></div>
+            </div>
+            <p>같은 성경이 한쪽에서는 쇠사슬을, 다른 쪽에서는 해방을 말하는 데 쓰였습니다. 무엇을 위해 읽고 해석하느냐의 문제였던 것입니다.</p>
+            <div class="src-slot" data-slot="religion"></div>
 
             <h2>왜 폐지되었을까: 역사학자들의 세 가지 설명</h2>
             <p>노예무역과 노예제가 왜 끝났는지에 대해 역사학자들의 생각은 지금도 갈립니다. 어느 하나만 정답이라기보다, 세 힘이 함께 작용했다고 보는 연구가 많습니다.</p>
@@ -1059,19 +1114,23 @@
             <p><b>아이티</b>는 더 가혹했습니다. 1825년 프랑스는 군함을 앞세워, 아이티의 독립을 인정하는 대가로 1억 5천만 프랑(뒤에 9천만 프랑으로 줄임)을 요구했습니다. 스스로 자유를 얻은 사람들이 옛 주인에게 "자기 몸값"을 물어 준 셈입니다. 아이티는 이 돈과 그 이자를 갚느라 20세기 중반까지 프랑스 은행에 돈을 보냈고, 많은 역사학자들은 이것이 아이티가 오랫동안 가난에서 벗어나지 못한 원인 가운데 하나라고 봅니다.</p>
             <div class="src-slot" data-slot="compensation"></div>
 
-            <h2>아프리카에 남은 상처</h2>
-            <p>수백 년 동안 가장 일할 나이의 젊은이들이 끌려가면서 서아프리카와 중앙아프리카의 여러 지역은 큰 인구 손실을 겪었습니다. 노예를 얻기 위한 전쟁과 납치가 늘면서 이웃 공동체 사이의 신뢰도 무너졌습니다. 많은 역사학자들은 이 상처가 오늘날까지 아프리카 사회에 영향을 주고 있다고 봅니다.</p>
-            <div class="src-slot" data-slot="africa"></div>
+            <div class="callout callout-sum"><b>노예무역을 움직이고, 멈추게 한 힘</b>
+                <span><b class="inline">경제</b> 설탕과 이윤을 향한 욕망이 사람을 상품으로 만들었습니다.</span>
+                <span><b class="inline">사상</b> 인종주의가 "모든 사람은 평등하다"는 생각과 노예제 사이의 모순을 덮었습니다.</span>
+                <span><b class="inline">종교</b> 신앙은 노예제를 정당화하는 데도, 폐지를 외치는 데도 쓰였습니다.</span>
+                <span><b class="inline">저항</b> 그리고 끌려간 사람들 스스로가 끝까지 싸웠습니다.</span>
+            </div>
 
             <p class="text-xs text-slate-500 mt-12">참고: SlaveVoyages(slavevoyages.org) 대서양 노예무역 데이터베이스 추정치. 수치는 반올림했으며 연구에 따라 다를 수 있습니다.
                 <button class="refs-link" onclick="openRefs()">참고문헌과 그림 출처 전체 보기</button></p>
             <div class="mt-8 flex flex-wrap gap-3">
                 <button onclick="openExperience('people')" class="home-btn feature">다음 단계: 네 사람의 이야기 따라가기</button>
-                <button onclick="openQuiz()" class="home-btn">퀴즈로 확인하기</button>
-                <button onclick="openExchange()" class="home-btn">교류 지도에서 따라가기</button>
+                <button onclick="showScreen('voices-screen')" class="home-btn">앞 장: 끌려간 사람들의 시선</button>
+                <button onclick="openExchange()" class="home-btn">교류 지도에서 4번 뱃길 보기</button>
             </div>
         </article>
     </section>
+
 
     <!-- 퀴즈 -->
     <section id="quiz-screen" class="screen scroll-screen reading" aria-label="확인 퀴즈">
@@ -1181,6 +1240,10 @@
               hint: '미국 독립 선언문(1776)과 제퍼슨의 『버지니아 주에 관한 비망록』 / 프랑스 인권 선언(1789)과 흑인법(1685) / 버지니아 1662년 법',
               title: '', kind: '글', author: '', year: '', from: '', text: '', original: '', translator: '',
               image: '', imageAlt: '', credit: '', explain: '', questions: [] },
+            { slot: 'religion',        // 더 넓게 보기 › 십자가의 두 얼굴
+              hint: '교황 니콜라오 5세의 칙서 「둠 디베르사스」(1452) / 저먼타운 퀘이커교도의 노예제 반대 청원(1688) / 흑인 영가 「모세여 내려가라」',
+              title: '', kind: '글', author: '', year: '', from: '', text: '', original: '', translator: '',
+              image: '', imageAlt: '', credit: '', explain: '', questions: [] },
             { slot: 'compensation',    // 역사 읽기 › 배상금은 누구에게 갔을까
               hint: '영국 노예제 폐지법(1833)의 배상 조항 / UCL "영국 노예 소유의 유산" 배상 기록 / 샤를 10세의 아이티 칙령(1825)',
               title: '', kind: '글', author: '', year: '', from: '', text: '', original: '', translator: '',
@@ -1256,13 +1319,13 @@
 
         /* ================= 화면 전환 ================= */
         let currentScreen = 'home-screen', currentCountry = null, routing = false;
-        const screenHash = { 'home-screen': '', 'map-screen': '#timelapse', 'voices-screen': '#history', 'quiz-screen': '#quiz', 'exchange-screen': '#exchange', 'experience-screen': '#experience', 'refs-screen': '#references', 'countries-screen': '#countries', 'detail-screen': '' };
+        const screenHash = { 'home-screen': '', 'map-screen': '#timelapse', 'voices-screen': '#history', 'quiz-screen': '#quiz', 'exchange-screen': '#exchange', 'experience-screen': '#experience', 'refs-screen': '#references', 'countries-screen': '#countries', 'wider-screen': '#wider', 'detail-screen': '' };
 
         function showScreen(id, hash) {
             if (currentScreen === 'map-screen' && id !== 'map-screen') stopMap();
             if (currentScreen === 'exchange-screen' && id !== 'exchange-screen') exStopShip();
             if (globe.ready) { if (id === 'home-screen') globe.start(); else globe.stop(); }
-            if (id === 'voices-screen' && currentScreen !== 'voices-screen') setTimeout(revealReset, 60);
+            if ((id === 'voices-screen' || id === 'wider-screen') && currentScreen !== id) setTimeout(() => revealReset(id), 60);
             document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
             currentScreen = id;
             pathMark(id);
@@ -1279,6 +1342,7 @@
                 const h = location.hash.slice(1);
                 if (h === 'timelapse') openMap();
                 else if (h === 'history') showScreen('voices-screen');
+                else if (h === 'wider') showScreen('wider-screen');
                 else if (h === 'quiz') openQuiz();
                 else if (h.startsWith('exchange')) openExchange(h.split('-')[1]);
                 else if (h.startsWith('experience')) openExperience(h.split('-')[1]);
@@ -1291,7 +1355,7 @@
         window.addEventListener('popstate', route);
 
         /* ================= 홈: 배움의 순서 ================= */
-        const PATH_OF = { 'exchange-screen': 1, 'map-screen': 1, 'countries-screen': 2, 'detail-screen': 2, 'voices-screen': 3, 'experience-screen': 4, 'quiz-screen': 5 };
+        const PATH_OF = { 'exchange-screen': 1, 'map-screen': 1, 'countries-screen': 2, 'detail-screen': 2, 'voices-screen': 3, 'wider-screen': 4, 'experience-screen': 5, 'quiz-screen': 6 };
         // '봤어요' 표시는 페이지를 연 동안만 기억함 (새로고침하면 처음부터)
         const pathSeen = {};
         try { localStorage.removeItem('slave-trade-path'); } catch (e) {} // 예전 버전이 저장해 둔 표시 지우기
@@ -3073,7 +3137,7 @@
 
         /* ================= 사료 읽기, 참고문헌 (그리기) ================= */
         const DRAFT = /[?&]draft\b/.test(location.search);
-        const SLOT_NAME = { triangle: '삼각무역', 'middle-passage': '중간 항로', voice: '끌려간 사람의 목소리', resistance: '멈추지 않은 저항', abolition: '폐지까지의 긴 길', africa: '아프리카에 남은 상처', 'south-atlantic': '세모만은 아니었다', kingdoms: '아프리카의 왕국들', race: '자유를 외친 시대의 모순', compensation: '배상금은 누구에게 갔을까' };
+        const SLOT_NAME = { triangle: '삼각무역', 'middle-passage': '중간 항로', voice: '끌려간 사람의 목소리', resistance: '멈추지 않은 저항', abolition: '폐지까지의 긴 길', africa: '아프리카에 남은 상처', 'south-atlantic': '세모만은 아니었다', kingdoms: '아프리카의 왕국들', race: '자유를 외친 시대의 모순', compensation: '배상금은 누구에게 갔을까', religion: '십자가의 두 얼굴' };
         const srcEsc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
         const srcBr = v => srcEsc(v).replace(/\n/g, '<br>');
         const srcFilled = s => !!(s.title && (s.text || s.image));
@@ -3471,19 +3535,22 @@
         }
 
         // 역사 읽기: 스크롤하면 문단이 3D로 떠오름
-        const revealState = { io: null, items: [] };
+        const revealState = {};
         function initReveal() {
             if (motionOff() || !('IntersectionObserver' in window)) return;
-            const root = document.getElementById('voices-screen');
-            revealState.items = [...root.querySelectorAll('article > *')];
-            revealState.items.forEach(el => el.classList.add('rv'));
-            revealState.io = new IntersectionObserver(es => es.forEach(e => {
-                if (e.isIntersecting) { e.target.classList.add('in'); revealState.io.unobserve(e.target); }
-            }), { root, threshold: 0.12 });
+            ['voices-screen', 'wider-screen'].forEach(id => {
+                const root = document.getElementById(id);
+                const st = revealState[id] = { items: [...root.querySelectorAll('article > *')] };
+                st.items.forEach(el => el.classList.add('rv'));
+                st.io = new IntersectionObserver(es => es.forEach(e => {
+                    if (e.isIntersecting) { e.target.classList.add('in'); st.io.unobserve(e.target); }
+                }), { root, threshold: 0.12 });
+            });
         }
-        function revealReset() {
-            if (!revealState.io) return;
-            revealState.items.forEach(el => { el.classList.remove('in'); revealState.io.observe(el); });
+        function revealReset(id) {
+            const st = revealState[id];
+            if (!st) return;
+            st.items.forEach(el => { el.classList.remove('in'); st.io.observe(el); });
         }
 
         /* ================= 공통 이벤트 ================= */
