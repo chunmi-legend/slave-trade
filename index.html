@@ -151,7 +151,14 @@
         @keyframes cardIn { from { opacity: 0; transform: translateY(70px) rotateX(-30deg) rotateY(18deg); } to { opacity: 1; transform: none; } }
         .flip { position: relative; display: block; width: 100%; height: 350px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; text-align: left;
                 transform-style: preserve-3d; transition: transform .85s cubic-bezier(.2, .8, .2, 1); }
-        @media (hover: hover) { .flip:hover, .flip:focus-visible { transform: rotateY(180deg); } }
+        /* 마우스를 올리면 뒤집지 않고 빛이 들어옴 (뒤집히며 마우스가 카드 밖으로 빠져 떨리던 문제 해결) */
+        .flip .flip-front { transition: box-shadow .3s ease, border-color .3s ease, filter .3s ease; }
+        .flip .flip-front::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s ease;
+                                   background: radial-gradient(120% 80% at 50% 0%, rgba(243, 215, 122, .35), transparent 60%); }
+        .flip:hover .flip-front, .flip:focus-visible .flip-front { border-color: #F3D77A; filter: brightness(1.12);
+                                   box-shadow: 0 0 0 1px rgba(243,215,122,.6), 0 0 32px rgba(243, 215, 122, .55), 0 26px 55px rgba(0, 0, 0, .5); }
+        .flip:hover .flip-front::after, .flip:focus-visible .flip-front::after { opacity: 1; }
+        .flip:focus-visible { outline: none; }
         .flip-face { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
                      box-shadow: 0 26px 55px rgba(0, 0, 0, .5); }
         .flip-front { background: linear-gradient(180deg, #16245a, #0b1338); border: 1px solid rgba(255, 255, 255, .15); }
@@ -1011,7 +1018,7 @@
         </div>
         <div class="countries-wrap">
             <h1 class="countries-title">나라별 <span class="lt-light">명</span>과 <span class="lt-dark">암</span></h1>
-            <p class="countries-lead">카드에 마우스를 올리면(태블릿에서는 카드를 누르면) 그 나라가 누린 번영과 그 대가가 뒤집혀 보여요. 자세히 보기를 누르면 가운데 막대를 움직이며 두 얼굴을 비교할 수 있어요.</p>
+            <p class="countries-lead">카드를 누르면 그 나라가 누린 번영과 그 대가를 자세히 볼 수 있어요. 가운데 막대를 움직이며 두 얼굴을 비교해 보세요.</p>
             <div class="flip-grid" id="flags-container"></div>
             <p class="home-note">인원 수는 SlaveVoyages(대서양 노예무역 데이터베이스)의 선박 국적별 추정치를 반올림한 값이며, 연구에 따라 차이가 있을 수 있습니다.</p>
         </div>
@@ -1554,7 +1561,7 @@
                 { file: 'images/exchange/portugal.jpg', where: '교류 지도(포르투갈), "리스본 항구"', credit: '' },
                 { file: 'images/exchange/spain.jpg', where: '교류 지도(스페인), "아메리카의 은이 들어온 세비야 항구"', credit: '' },
                 { file: 'images/intro/intro.mp4', where: '첫 화면 인트로 영상', credit: 'Google Gemini(Veo)로 2026년 11월에 만든 AI 재현 영상. 실제 기록 화면이 아닙니다.' },
-                { file: 'images/es-light.jpg', where: '나라별 명과 암 › 스페인의 명(明) 사진 (2023 FIFA 여자 월드컵 우승)', credit: '' },
+                { file: 'images/es-light.jpg', where: '나라별 명과 암 › 스페인의 명(明) 사진 (2026 FIFA 월드컵 우승 축하 장면)', credit: '' },
                 { file: 'images/france-light.jpg', where: '나라별 명과 암 › 프랑스의 명(明) 사진 (2018 FIFA 월드컵 우승)', credit: '' },
                 { file: 'images/uk-light.jpg', where: '나라별 명과 암 › 영국의 명(明) 사진 (리버풀 FC)', credit: '' },
                 { file: 'images/nl-light-1.jpg, images/nl-light-2.jpg', where: '나라별 명과 암 › 네덜란드의 명(明) 사진 2장 (거스 히딩크 감독과 2002 월드컵 대표팀)', credit: '' },
@@ -1666,7 +1673,7 @@
                         <span class="fimg"><span class="fport">${c.port || c.stats.ports.split(',')[0]}</span><span class="fport-sub">${c.portSub || '주요 출발 항구'}</span></span>
                         <span class="fname">${c.name}</span>
                         <span class="fnum">${c.stats.people} 강제 수송</span>
-                        <span class="fhint">${c.stats.period}<span class="touch-only">, 눌러서 뒤집어 보세요</span></span>
+                        <span class="fhint">${c.stats.period}</span>
                     </span>
                     <span class="flip-face flip-back" aria-hidden="true">
                         <span class="fb-half fb-light"><b>명(明)</b><span>${c.light.title}</span></span>
@@ -1675,11 +1682,8 @@
                     </span>
                 </div>`;
                 const flip = wrap.querySelector('.flip');
-                // 마우스: 올리면 뒤집히고 누르면 상세 화면 / 터치: 누르면 뒤집히고 '자세히 보기'로 상세 화면
-                flip.addEventListener('click', e => {
-                    if (e.target.closest('.fb-go') || window.matchMedia('(hover: hover)').matches) { openDetail(key); return; }
-                    flip.classList.toggle('flipped');
-                });
+                // 누르면 바로 상세 화면 (마우스를 올리면 빛만 들어옴)
+                flip.addEventListener('click', () => openDetail(key));
                 flip.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail(key); } });
                 container.appendChild(wrap);
             });
