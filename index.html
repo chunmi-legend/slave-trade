@@ -927,6 +927,8 @@
         <div class="absolute top-24 right-4 md:right-10 z-20 bg-slate-900/80 p-4 rounded-xl border border-slate-700 backdrop-blur-md shadow-2xl w-44 md:w-64">
             <h3 class="text-white text-sm md:text-base font-bold mb-1">누적 항해 수</h3>
             <p class="text-[11px] text-slate-400 mb-3 border-b border-slate-600 pb-2 leading-snug">기록이 남은 항해 기준. 배 한 척에 실린 사람 수는 시대와 나라마다 달라서, 항해 수가 곧 사람 수는 아니에요.</p>
+            <p class="md:hidden text-[11px] text-[#E3C46A] mb-3 leading-snug">항해 수는 영국, 실어 나른 사람 수는 포르투갈·브라질이 1위예요.</p>
+            <p class="hidden md:block text-[11px] text-[#E3C46A] mb-3 leading-snug">기록이 남은 항해는 영국이 가장 많아요. 하지만 실제로 실어 나른 사람(추정)은 포르투갈·브라질이 약 585만 명으로 가장 많아요. 포르투갈·브라질 배의 항해는 기록이 덜 남았기 때문이에요.</p>
             <div id="bar-chart-container" class="flex flex-col gap-3"></div>
         </div>
 
@@ -1949,7 +1951,7 @@
         const quizData = [
             { q: '대서양 노예무역에서 가장 많은 아프리카인을 실어 나른 배는 어느 나라 배였을까요?',
               opts: ['영국', '포르투갈(브라질 포함)', '프랑스', '네덜란드'], a: 1,
-              ex: '포르투갈·브라질 배가 약 585만 명, 전체의 절반 가까이를 실어 날랐습니다. 영국은 18세기에 가장 활발했지만 전체 규모로는 두 번째입니다.' },
+              ex: '포르투갈·브라질 배가 약 585만 명, 전체의 절반 가까이를 실어 날랐습니다. 영국은 18세기에 가장 활발했고 기록이 남은 항해 수로는 가장 많지만(타임랩스), 실어 나른 사람 수로는 두 번째입니다. 포르투갈·브라질 배의 항해는 기록이 덜 남아, 역사학자들이 남은 기록을 바탕으로 전체 규모를 추정합니다.' },
             { q: '삼각무역에서 유럽 상인들이 아프리카로 싣고 간 물건은 무엇이었을까요?',
               opts: ['설탕과 담배', '옷감·총·술 같은 물건', '은과 금', '커피와 면화'], a: 1,
               ex: '유럽과 인도에서 모은 옷감·총·술을 아프리카에서 사람과 맞바꾸고, 아메리카에서 설탕·담배·커피를 사서 유럽으로 돌아갔습니다.' },
