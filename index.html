@@ -631,21 +631,51 @@
         .xp-text { line-height: 2; color: #E3E7F0; font-size: 1.05rem; }
         .xp-scene img { width: 100%; max-height: 260px; object-fit: cover; border-radius: 6px; border: 1px solid #34447A; margin-bottom: 1.2rem; }
         .xp-q { margin-top: 1.6rem; font-weight: 700; color: #fff; }
-        .xp-video { position: relative; margin: 1.2rem 0 1.4rem; border-radius: 10px; overflow: hidden; background: #000; box-shadow: 0 20px 50px rgba(0,0,0,.55); }
-        .xp-video video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-        .xp-sub { position: absolute; left: 50%; bottom: 3.4rem; transform: translateX(-50%); width: 92%; margin: 0; text-align: center; font-family: var(--font-display);
-                  font-size: clamp(.95rem, 2.2vw, 1.35rem); line-height: 1.5; color: #fff; text-shadow: 0 2px 10px #000, 0 0 2px #000; opacity: 0; transition: opacity .3s; }
-        .xp-sub.on { opacity: 1; }
-        .xp-ai { position: absolute; left: .6rem; top: .6rem; padding: .1rem .4rem; border-radius: 4px; background: rgba(0,0,0,.45); font-size: .66rem; color: #C3CADB; }
-        .xp-vctrl { position: absolute; right: .6rem; bottom: .6rem; display: flex; gap: .4rem; }
-        .xp-vctrl button { padding: .35rem .8rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.45); background: rgba(0,0,0,.55); color: #fff; font-size: .82rem; }
-        .xp-vctrl button:hover, .xp-vctrl button:focus-visible { background: rgba(255,255,255,.18); outline: none; }
+        .xp-fmv-btn { margin: .6rem 0 1.2rem; }
+        /* 게임 화면 (전체 화면 실사 영상) */
+        html.fmv-on, html.fmv-on body { overflow: hidden; }
+        .fmv { position: fixed; inset: 0; z-index: 95; background: #000; color: #fff; }
+        .fmv[hidden] { display: none; }
+        .fmv video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+        .fmv-top { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem;
+                   padding: .9rem 1rem 2.4rem; background: linear-gradient(rgba(0,0,0,.75), transparent); }
+        .fmv-where { min-width: 0; }
+        .fmv-where small { display: block; font-size: .8rem; color: #F3D77A; }
+        .fmv-where b { display: block; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.1rem, 2.4vw, 1.6rem); }
+        .fmv-where i { font-style: normal; font-size: .72rem; color: #C3CADB; }
+        .fmv-ctrl { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .4rem; }
+        .fmv-ctrl button { padding: .4rem .85rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.45); background: rgba(0,0,0,.5); color: #fff; font-size: .85rem; }
+        .fmv-ctrl button:hover, .fmv-ctrl button:focus-visible { background: rgba(255,255,255,.18); outline: none; }
+        .fmv-sub { position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%); width: min(92vw, 56rem); margin: 0; text-align: center;
+                   font-family: var(--font-display); font-size: clamp(1.05rem, 2.6vw, 1.9rem); line-height: 1.5; text-shadow: 0 2px 12px #000, 0 0 3px #000;
+                   opacity: 0; transition: opacity .3s; }
+        .fmv-sub.on { opacity: 1; }
+        .fmv-panel { position: absolute; left: 50%; bottom: 5%; width: min(92vw, 44rem); max-height: 70vh; overflow-y: auto; padding: 1.1rem 1.2rem 1.2rem;
+                     border-radius: 16px; border: 1px solid rgba(255,255,255,.2); background: rgba(8, 12, 32, .84); backdrop-filter: blur(10px);
+                     box-shadow: 0 20px 60px rgba(0,0,0,.6); opacity: 0; transform: translate(-50%, 16px); pointer-events: none; transition: opacity .45s ease, transform .45s ease; }
+        .fmv-panel.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+        .fmv-q { margin: 0 0 .5rem; font-family: var(--font-display); font-size: clamp(1.05rem, 2.2vw, 1.4rem); color: #F3D77A; }
+        .fmv-choice { display: flex; align-items: center; gap: .75rem; width: 100%; margin-top: .55rem; padding: .85rem 1rem; text-align: left; border-radius: 12px;
+                      border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.06); color: #fff; font: inherit; font-size: 1.02rem; transition: border-color .2s, background .2s, transform .2s; }
+        .fmv-choice:hover:not(:disabled), .fmv-choice:focus-visible { border-color: #E3C46A; background: rgba(227,196,106,.14); transform: translateX(4px); outline: none; }
+        .fmv-choice .k { flex: none; display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: #E3C46A; color: #0D1735; font-weight: 900; font-size: .9rem; }
+        .fmv-choice:disabled { opacity: .55; cursor: not-allowed; }
+        .fmv-choice small { display: block; margin-left: auto; font-size: .78rem; color: #E6A3AA; }
+        .fmv-more { margin-top: .8rem; font-size: .88rem; color: #C3CADB; }
+        .fmv-more summary { cursor: pointer; }
+        .fmv-more p { margin: .5rem 0 0; line-height: 1.8; }
+        .fmv-picked { margin: 0 0 .5rem; font-size: .9rem; color: #F3D77A; }
+        .fmv-result { line-height: 1.9; font-size: 1.02rem; }
+        .fmv-note { margin: .6rem 0 0; font-size: .88rem; color: #AEB7D2; }
+        .fmv-next { display: block; margin: 1rem 0 0 auto; padding: .7rem 1.3rem; border-radius: 999px; border: 0; background: linear-gradient(135deg, #F3D77A, #C8A24A);
+                    color: #1B2246; font: inherit; font-weight: 700; }
+        .fmv-ai { position: absolute; left: .7rem; bottom: .6rem; padding: .1rem .4rem; border-radius: 4px; background: rgba(0,0,0,.45); font-size: .66rem; color: #C3CADB; }
         @media (max-width: 640px) {
-            .xp-vctrl { position: static; justify-content: flex-end; padding: .45rem .5rem; background: #000; }
-            .xp-sub { bottom: 3.1rem; font-size: .9rem; }
+            .fmv-top { flex-direction: column; }
+            .fmv-ctrl button { padding: .3rem .65rem; font-size: .78rem; }
+            .fmv-sub { bottom: 22%; }
+            .fmv-panel { bottom: 3%; }
         }
-        .xp-pick { transition: opacity .5s ease, transform .5s ease; }
-        .xp-pick.xp-wait { opacity: 0; transform: translateY(12px); pointer-events: none; height: 0; overflow: hidden; }
         .xp-menti-code { font-size: 1.15rem; letter-spacing: .06em; color: #F3D77A; }
         .xp-choices { display: flex; flex-direction: column; gap: .6rem; margin-top: .7rem; }
         .xp-choice { text-align: left; padding: 1rem 1.15rem; border-radius: 6px; border: 1px solid #4A5A8F; background: rgba(22, 34, 74, .88); color: #EEF0F4; font: inherit; font-size: 1rem;
@@ -758,6 +788,23 @@
             <button type="button" id="intro-sound">소리 켜기</button>
             <button type="button" id="intro-skip">건너뛰기</button>
         </div>
+    </div>
+
+    <!-- 이야기 따라가기: 게임처럼 보는 전체 화면 실사 영상 -->
+    <div id="fmv" class="fmv" hidden role="dialog" aria-label="이야기 영상">
+        <video id="fmv-video" playsinline preload="auto"></video>
+        <div class="fmv-top">
+            <div class="fmv-where"><small id="fmv-place"></small><b id="fmv-title"></b><i id="fmv-count"></i></div>
+            <div class="fmv-ctrl">
+                <button type="button" data-fmv="replay">다시 보기</button>
+                <button type="button" data-fmv="skip">건너뛰고 선택하기</button>
+                <button type="button" data-fmv="sound" id="fmv-sound">소리 끄기</button>
+                <button type="button" data-fmv="exit">나가기</button>
+            </div>
+        </div>
+        <p id="fmv-sub" class="fmv-sub" aria-live="polite"></p>
+        <div id="fmv-panel" class="fmv-panel" aria-live="polite"></div>
+        <span class="fmv-ai">AI로 생성한 영상입니다.</span>
     </div>
 
     <!-- 메인 홈 화면 -->
@@ -2801,8 +2848,9 @@
 
         const XP_STORE_KEY = 'slave-trade-experience';
         let xpStore = { done: {}, notes: {}, sort: false };
-        try { const s = JSON.parse(localStorage.getItem(XP_STORE_KEY)); if (s && typeof s === 'object') xpStore = { done: s.done || {}, notes: s.notes || {}, sort: !!s.sort }; } catch (e) {}
-        function xpSave() { try { localStorage.setItem(XP_STORE_KEY, JSON.stringify(xpStore)); } catch (e) {} }
+        // '들었어요'·'다 했어요' 표시는 페이지를 연 동안만 기억하고, 적은 생각(notes)만 이 기기에 저장함
+        try { const s = JSON.parse(localStorage.getItem(XP_STORE_KEY)); if (s && typeof s === 'object') xpStore = { done: {}, notes: s.notes || {}, sort: false }; } catch (e) {}
+        function xpSave() { try { localStorage.setItem(XP_STORE_KEY, JSON.stringify({ notes: xpStore.notes })); } catch (e) {} }
 
         const xp = { view: 'hub', sort: null, sel: null, person: null, scene: 0, pick: null, path: [] };
         const xpShuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
@@ -2834,41 +2882,120 @@
             const html = { hub: xpHubHTML, sort: xpSortHTML, sortDone: xpSortDoneHTML, people: xpPeopleHTML, story: xpStoryHTML, ending: xpEndingHTML, chain: xpChainHTML }[xp.view]();
             body.innerHTML = html;
             if (toTop) document.getElementById('experience-screen').scrollTop = 0;
-            if (xp.view === 'story') xpWireVideo();
+            if (xp.view === 'story') fmvMaybeOpen();
         }
 
-        /* ----- 실사 영상 장면 (1인칭 시점, 영어 대사 + 한국어 자막) -----
-           장면에 video: '파일 경로', subs: [{ from, to, text }] 를 넣으면 영상이 나와요.
-           영상이 끝나거나 '건너뛰고 선택하기'를 누르면 선택지가 나타나요. 파일이 없으면 예전처럼 글로만 보여요. */
-        const xpVideoBroken = {};
-        function xpWireVideo() {
-            const sc = XP_PEOPLE[xp.person].scenes[xp.scene];
-            const v = document.getElementById('xp-video');
-            if (!v) return;
-            const key = xp.person + ':' + xp.scene;
-            if (xp.vidKey !== key) { xp.vidKey = key; xp.vidReady = false; }
-            const sub = document.getElementById('xp-sub');
-            const reveal = () => {
-                xp.vidReady = true;
-                const w = document.getElementById('xp-pick');
-                if (w) w.classList.remove('xp-wait');
-            };
+        /* ----- 실사 영상 장면: 게임처럼 전체 화면으로 보기 -----
+           장면에 video: '파일 경로', subs: [{ from, to, text }] 를 넣으면 이 장면은 전체 화면 영상으로 나와요.
+           영상이 끝나면 영상 위에 선택지가 뜨고, 고르면 결과와 '다음 장면' 버튼이 같은 화면에 나와요.
+           파일이 없거나 열리지 않으면 예전처럼 글로만 보여요. */
+        const fmv = { open: false, broken: {} };
+        const fmvScene = () => XP_PEOPLE[xp.person].scenes[xp.scene];
+        const fmvHasVideo = sc => !!(sc && sc.video && !fmv.broken[sc.video]);
+        const fmvEl = id => document.getElementById(id);
+
+        function fmvMaybeOpen() {
+            if (fmv.open || xp.fmvOff || xp.pick != null) return;
+            if (fmvHasVideo(fmvScene())) fmvOpen();
+        }
+        function fmvOpen() {
+            const box = fmvEl('fmv');
+            box.hidden = false; fmv.open = true;
+            document.documentElement.classList.add('fmv-on');
+            const req = box.requestFullscreen || box.webkitRequestFullscreen;
+            if (req && !document.fullscreenElement) { try { const r = req.call(box); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
+            fmvLoad();
+        }
+        function fmvClose() {
+            const box = fmvEl('fmv'), v = fmvEl('fmv-video');
+            v.pause(); v.removeAttribute('src'); v.load();
+            box.hidden = true; fmv.open = false;
+            document.documentElement.classList.remove('fmv-on');
+            if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+        }
+        function fmvLoad() {
+            const p = XP_PEOPLE[xp.person], sc = fmvScene(), v = fmvEl('fmv-video');
+            fmvEl('fmv-place').textContent = sc.place;
+            fmvEl('fmv-title').textContent = sc.title;
+            fmvEl('fmv-count').textContent = `${xp.scene + 1} / ${p.scenes.length}`;
+            fmvPanel('');
+            const sub = fmvEl('fmv-sub'); sub.classList.remove('on'); sub.dataset.t = '';
+            v.src = sc.video; v.muted = false;
+            const pr = v.play();
+            if (pr && pr.catch) pr.catch(() => { v.muted = true; v.play().catch(() => {}); });
+            fmvSoundLabel();
+        }
+        function fmvPanel(html) {
+            const panel = fmvEl('fmv-panel');
+            panel.innerHTML = html;
+            panel.classList.toggle('on', !!html);
+            if (html) { fmvEl('fmv-sub').classList.remove('on'); const f = panel.querySelector('button'); if (f) f.focus({ preventScroll: true }); }
+        }
+        function fmvSoundLabel() { fmvEl('fmv-sound').textContent = fmvEl('fmv-video').muted ? '소리 켜기' : '소리 끄기'; }
+        function fmvShowChoices() {
+            if (xp.pick != null) return;
+            const sc = fmvScene();
+            fmvEl('fmv-video').pause();
+            const btns = sc.choices.map((c, i) => c.locked
+                ? `<button class="fmv-choice" disabled><span class="k">${i + 1}</span>${c.label}<small>${c.locked}</small></button>`
+                : `<button class="fmv-choice" data-fmv="choose" data-i="${i}"><span class="k">${i + 1}</span>${c.label}</button>`).join('');
+            fmvPanel(`<p class="fmv-q">${sc.q}</p>${btns}
+                <details class="fmv-more"><summary>장면 설명 읽기</summary><p>${sc.text}</p></details>`);
+        }
+        function fmvChoose(i) {
+            const sc = fmvScene();
+            if (xp.pick != null || !sc.choices[i] || sc.choices[i].locked) return;
+            xp.pick = i; xp.path[xp.scene] = i;
+            const last = xp.scene === XP_PEOPLE[xp.person].scenes.length - 1;
+            fmvPanel(`<p class="fmv-picked">▶ ${sc.choices[i].label}</p>
+                <div class="fmv-result">${sc.choices[i].result}
+                    ${sc.after ? `<p class="xp-after">${sc.after}</p>` : ''}
+                    ${sc.note ? `<p class="fmv-note">${sc.note}</p>` : ''}
+                    ${sc.link ? `<p class="fmv-note">${sc.link}</p>` : ''}</div>
+                <button class="fmv-next" data-fmv="next">${last ? '이야기 마무리하기' : '다음 장면 ▶'}</button>`);
+        }
+        function fmvNext() {
+            const last = xp.scene === XP_PEOPLE[xp.person].scenes.length - 1;
+            if (last) { fmvClose(); xpNextScene(); return; }
+            xpNextScene();
+            if (fmvHasVideo(fmvScene())) fmvLoad(); else fmvClose();
+        }
+        function initFmv() {
+            const v = fmvEl('fmv-video'), sub = fmvEl('fmv-sub');
             v.addEventListener('timeupdate', () => {
-                const c = (sc.subs || []).find(c => v.currentTime >= c.from && v.currentTime < c.to);
+                if (!fmv.open || fmvEl('fmv-panel').classList.contains('on')) return;
+                const c = (fmvScene().subs || []).find(c => v.currentTime >= c.from && v.currentTime < c.to);
                 const t = c ? c.text : '';
                 if (sub.dataset.t !== t) { sub.dataset.t = t; sub.innerHTML = t; sub.classList.toggle('on', !!t); }
             });
-            v.addEventListener('ended', () => { sub.classList.remove('on'); reveal(); });
+            v.addEventListener('ended', () => { sub.classList.remove('on'); if (xp.pick == null) fmvShowChoices(); });
             v.addEventListener('error', () => {
-                xpVideoBroken[sc.video] = true;
-                const box = document.getElementById('xp-video-box');
-                if (box) box.remove();
-                reveal();
+                if (!fmv.open || !v.getAttribute('src')) return;
+                fmv.broken[fmvScene().video] = true;
+                fmvClose(); xpRender(true);
             });
-            // 선택을 이미 했으면 다시 재생하지 않음
-            if (xp.pick == null && !xp.vidReady) v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
-            xp.vidSkip = () => { v.pause(); sub.classList.remove('on'); reveal(); if (xp.pick != null) document.getElementById('xp-video-box').remove(); };
-            xp.vidReplay = () => { v.currentTime = 0; v.muted = false; v.play().catch(() => {}); };
+            fmvEl('fmv').addEventListener('click', e => {
+                const b = e.target.closest('button');
+                if (!b) return;
+                const a = b.dataset.fmv;
+                if (a === 'choose') fmvChoose(+b.dataset.i);
+                else if (a === 'next') fmvNext();
+                else if (a === 'skip') { if (xp.pick == null) fmvShowChoices(); }
+                else if (a === 'replay') {
+                    const panel = fmvEl('fmv-panel');
+                    if (xp.pick == null) fmvPanel('');
+                    else { panel.classList.remove('on'); v.addEventListener('ended', () => panel.classList.add('on'), { once: true }); }
+                    v.currentTime = 0; v.play().catch(() => {});
+                }
+                else if (a === 'sound') { v.muted = !v.muted; fmvSoundLabel(); if (!v.muted && v.paused && xp.pick == null && !fmvEl('fmv-panel').classList.contains('on')) v.play().catch(() => {}); }
+                else if (a === 'exit') { fmvClose(); xp.fmvOff = true; xpRender(true); }
+            });
+            document.addEventListener('keydown', e => {
+                if (!fmv.open) return;
+                if ((e.key === '1' || e.key === '2') && fmvEl('fmv-panel').querySelector('[data-fmv="choose"]')) {
+                    fmvChoose(+e.key - 1); e.preventDefault();
+                }
+            });
         }
 
         /* ----- 체험실 첫 화면 ----- */
@@ -3065,7 +3192,7 @@
 
         function xpStartPerson(k) {
             if (!XP_PEOPLE[k]) return;
-            xp.person = k; xp.scene = 0; xp.pick = null; xp.path = [];
+            xp.person = k; xp.scene = 0; xp.pick = null; xp.path = []; xp.fmvOff = false;
             xpGo('story', 'people');
         }
 
@@ -3096,17 +3223,11 @@
                 ${xpWhoBar(p, xp.scene)}
                 <p class="xp-place">${sc.place}</p>
                 <h1 class="xp-scene-title">${sc.title}</h1>
-                ${sc.video && !xpVideoBroken[sc.video] ? `<div class="xp-video" id="xp-video-box">
-                    <video id="xp-video" src="${sc.video}" playsinline preload="auto"></video>
-                    <p class="xp-sub" id="xp-sub" aria-live="polite"></p>
-                    <span class="xp-ai">AI로 생성한 영상입니다.</span>
-                    <div class="xp-vctrl"><button type="button" data-act="vid-replay">다시 보기</button><button type="button" data-act="vid-skip">${picked ? '닫기' : '건너뛰고 선택하기'}</button></div>
-                </div>` : (sc.img ? `<img src="${sc.img[0]}" alt="${exEsc(sc.img[1])}" onerror="this.remove()">` : '')}
+                ${fmvHasVideo(sc) && !picked ? `<button class="ex-btn primary xp-fmv-btn" data-act="fmv-open">▶ 영상으로 보기 (게임 화면)</button>` : ''}
+                ${sc.img ? `<img src="${sc.img[0]}" alt="${exEsc(sc.img[1])}" onerror="this.remove()">` : ''}
                 <p class="xp-text">${sc.text}</p>
-                <div class="xp-pick${sc.video && !xpVideoBroken[sc.video] && !picked && !(xp.vidReady && xp.vidKey === xp.person + ':' + xp.scene) ? ' xp-wait' : ''}" id="xp-pick">
                 <p class="xp-q">${sc.q}</p>
                 <div class="xp-choices">${choices}</div>
-                </div>
                 ${result}
             </div></div>`;
         }
@@ -3264,8 +3385,7 @@
                 else if (act === 'today') b.classList.toggle('on');
                 else if (act === 'person') xpStartPerson(b.dataset.k);
                 else if (act === 'choose') xpChoose(+b.dataset.i);
-                else if (act === 'vid-skip') { if (xp.vidSkip) xp.vidSkip(); }
-                else if (act === 'vid-replay') { if (xp.vidReplay) xp.vidReplay(); }
+                else if (act === 'fmv-open') { xp.fmvOff = false; fmvOpen(); }
                 else if (act === 'scene-next') xpNextScene();
                 else if (act === 'toast-x') xpHideToast();
                 else if (act === 'copy-notes') xpCopyNotes();
@@ -3873,6 +3993,7 @@
         initExchange();
         renderSources();
         initExperience();
+        initFmv();
         initIntro();
         if (location.hash) route();
     </script>
