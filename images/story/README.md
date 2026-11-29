@@ -175,3 +175,73 @@ Then, leaning forward: "I'm told you sailed on the Hope. Will you tell me what y
 - **대사가 달라져도 괜찮습니다.** AI가 대사를 조금 바꾸거나 시간이 달라지면, 영상을 올린 뒤 알려 주세요. 자막 문장과 시간을 맞춰 고치겠습니다. 자막은 `index.html`의 토머스 장면 `subs`에 있습니다.
 - **고증 점검:** 1801년 이전의 영국 깃발, 증기선이나 굴뚝 없는 나무 범선, 시대에 맞는 옷인지 확인하세요. 인트로 안내서(`images/intro/README.md`)의 점검표를 그대로 쓰면 됩니다.
 - **AI 표시:** 영상 왼쪽 위에 "AI로 생성한 영상입니다." 표시가 자동으로 나옵니다.
+
+## 추가 영상: 갈래 영상과 배드 엔딩
+
+선택에 따라 다른 영상이 나오는 장면입니다. 파일이 없으면 영상 없이 넘어가거나 배드 엔딩 글만 나오므로, 하나씩 천천히 만들어도 됩니다.
+
+| 파일 | 언제 나오나 | 내용 |
+|---|---|---|
+| `thomas-3-water.mp4` | ③에서 "물을 더 나눠 준다"를 골랐을 때 | 물을 받은 사람이 토머스를 바라보고, 항해사가 소리친다. 끝나면 ④로 이어짐 |
+| `thomas-bad-3.mp4` | ③에서 "시킨 일만 하고 고개를 돌린다"를 골랐을 때 | **배드 엔딩: 고개를 돌린 사람들.** 끝나면 "처음부터 다시" |
+| `thomas-bad-5.mp4` | ⑤에서 "입을 다문다"를 골랐을 때 | **배드 엔딩: 침묵.** 끝나면 "처음부터 다시" |
+
+배드 엔딩은 "살아남지 못한 선택"이 아니라 **노예무역에 가담하거나 침묵한 선택**입니다. 배드 엔딩 글에는 "대부분의 선원도 그랬다"는 역사적 사실을 함께 적어, 한 사람의 잘못이 아니라 수많은 사람의 침묵으로 노예무역이 굴러갔음을 보여 줍니다.
+
+### `thomas-3-water.mp4` (③과 같은 항해사 첫 화면 사진을 쓰면 좋아요)
+```
+Historical reconstruction for a school history museum. First-person point of view on the deck of
+the same wooden ship anchored in a West African river with mangroves, humid haze. Adult African
+men and women in shackles sit on the deck. Only a wooden water ladle enters the frame from the
+camera's position; an adult African woman takes a sip, then lifts her head and looks quietly into
+the camera with dignity. After a moment the first mate's voice shouts from off-screen in English:
+"Enough! Get back to work!" Somber, non-graphic, no injuries. About 8 seconds, no text on screen.
+```
+자막: 그만해! 일이나 하라고!
+
+### `thomas-bad-3.mp4`
+```
+First-person point of view from the rail of the same wooden ship at dusk. The ship is setting
+sail; the mangrove coast of the West African river slowly recedes. Sailors haul ropes, muffled
+sounds come from below deck through a grating. The first mate steps next to the camera, pats the
+viewer's shoulder off-screen and says calmly in English: "Good lad. Do as you're told and you'll
+do well on this ship." Somber mood, non-graphic. About 8 seconds, no text on screen.
+```
+자막: 잘했다. 시키는 대로만 하면 이 배에서 잘 지낼 거다.
+
+### `thomas-bad-5.mp4` (⑤와 같은 클라크슨이 나오게 해 주세요)
+```
+A grey morning on a Liverpool dock in the 1790s, first-person point of view. Behind, another
+wooden sailing ship is being loaded with cargo for Africa. Thomas Clarkson (tall, reddish hair,
+dark coat, white cravat) closes his small notebook, looks into the camera with quiet
+disappointment and says in English: "Then I'll find someone who will speak." He turns and walks
+away into the crowd. About 6-8 seconds, no text on screen.
+```
+자막: 그럼 말해 줄 다른 사람을 찾아보겠습니다.
+
+올리면 대사 시간에 맞춰 자막을 고치겠습니다.
+
+### 사진 없이 프롬프트만으로 만들 때 (배드 엔딩 두 편)
+
+같은 인물의 얼굴이 크게 나오면 앞 장면과 다른 사람처럼 보일 수 있습니다. 사진 없이 만들 때는 **얼굴을 보여 주지 않는 아래 프롬프트**를 쓰세요. 얼굴을 맞추고 싶으면 `ref/` 폴더의 기준 사진을 넣으면 됩니다.
+- `ref/mate.jpg`: ③ 영상에서 뽑은 항해사
+- `ref/clarkson.jpg`: ⑤ 영상에서 뽑은 클라크슨
+
+**`thomas-bad-3.mp4` (항해사는 목소리만)**
+```
+First-person point of view from the rail of a wooden sailing ship at dusk, 1788. The ship is
+setting sail; the mangrove coast of a wide West African river slowly recedes into the haze.
+Sailors in linen shirts haul ropes in the background, muffled sounds come from below deck
+through a wooden grating. From just off-screen beside the camera, a gruff man's voice says
+calmly in English: "Good lad. Do as you're told and you'll do well on this ship."
+No one looks at the camera. Somber, non-graphic. About 8 seconds, no text on screen.
+```
+
+**`thomas-bad-5.mp4` (클라크슨은 뒷모습)**
+```
+A grey morning on a Liverpool dock in the 1790s, first-person point of view. A wooden sailing
+ship is being loaded with cargo for Africa. A tall young gentleman in a dark frock coat, seen
+from behind, closes a small notebook and says over his shoulder in English, in a disappointed
+voice: "Then I'll find someone who will speak." He walks away into the crowd of dock workers
+without turning around. About 6-8 seconds, no text on screen.
+```
