@@ -19,9 +19,76 @@
 | `thomas-4.mp4` | 중간 항로 | 선장 |
 | `thomas-5.mp4` | 다시 리버풀, 1789년 | 토머스 클라크슨 |
 
-## 먼저: 인물 기준 사진 (나노바나나 프로)
+## 만드는 순서 (쉽게)
 
-항해사는 장면 ①③에 나오고, 같은 배가 ②③④에 나옵니다. 먼저 기준 사진을 만들어 두고, Flow의 **Ingredients to Video**나 **Frames to Video**에 함께 넣으면 장면이 달라져도 같은 사람, 같은 배로 보입니다.
+### 한눈에 보기
+
+| 장면 | 방법 |
+|---|---|
+| ① 리버풀 항구, ③ 보니 항구 (항해사가 두 번 나옴) | **사진 2단계 + 영상** (아래 1~4단계) |
+| ② 화물칸, ④ 중간 항로, ⑤ 클라크슨 (한 번만 나옴) | **프롬프트만 넣고 바로 영상** |
+
+같은 사람이 두 장면에 나오면 얼굴이 달라지기 쉽습니다. 그래서 ①③만 사진을 먼저 만들어 얼굴을 고정합니다.
+
+### ①③ 장면 만드는 법
+
+**1단계. 항해사 얼굴 사진 만들기 (나노바나나)**
+
+아래 "인물 기준 사진"의 항해사 프롬프트를 나노바나나에 넣어 얼굴 사진을 한 장 만듭니다. 마음에 드는 얼굴이 나올 때까지 다시 뽑고, 저장해 둡니다.
+
+**2단계. 영상의 첫 화면 사진 만들기 (나노바나나)**
+
+1단계 사진을 첨부하고 아래처럼 요청합니다. ①은 리버풀 항구, ③은 보니 강입니다.
+
+①용:
+```
+Using the man in the attached photo, create a photorealistic first-person view image:
+he stands on a busy Liverpool dock in 1788, facing the camera and looking slightly down
+at the viewer. Tall wooden sailing ship behind him, sailors hauling barrels, seagulls.
+35mm film look, no text.
+```
+
+③용:
+```
+Using the man in the attached photo, create a photorealistic first-person view image:
+he stands on the deck of a wooden sailing ship anchored in a wide West African river lined
+with mangroves in 1788, humid haze, facing the camera with an irritated look.
+35mm film look, no text.
+```
+
+사진 단계에서 깃발, 옷차림, 배 모양이 시대에 맞는지 확인하세요. 영상보다 사진에서 고치기가 훨씬 쉽습니다.
+
+**3단계. 영상 만들기 (Flow 또는 Gemini 앱)**
+
+- Flow: **Frames to Video**를 고르고, 2단계 사진을 첨부합니다.
+- Gemini 앱: 2단계 사진을 첨부합니다. 첨부한 사진이 영상의 첫 장면이 됩니다.
+
+그다음 아래 "장면별 영상 프롬프트"에서 **공통 문장 + 그 장면의 문장**을 붙여 넣고 만듭니다.
+
+**4단계. 저장하고 올리기**
+
+`thomas-1.mp4`, `thomas-3.mp4`라는 이름으로 이 폴더에 올립니다.
+
+### ②④⑤ 장면 만드는 법
+
+사진 없이, "장면별 영상 프롬프트"의 **공통 문장 + 그 장면의 문장**을 그대로 넣고 만들면 됩니다.
+
+### 꼭 알아 둘 점: 사진을 넣는 두 가지 방식
+
+Flow에서 사진을 넣는 방식은 두 가지입니다. 메뉴 이름은 업데이트에 따라 조금 다를 수 있습니다.
+
+| 방식 | 사진이 하는 일 | 넣어야 할 사진 |
+|---|---|---|
+| **Frames to Video** (첫 장면으로) | 사진이 **영상의 첫 화면** 그대로 쓰이고, 거기서부터 움직임 | 배경까지 다 담긴 **장면 사진** (2단계 사진) |
+| **Ingredients to Video** (재료로) | 사진 속 **사람을 기억해서** 새 장면에 등장시킴 | **얼굴 사진** (1단계 사진) |
+
+얼굴만 있는 증명사진을 Frames to Video에 넣으면 영상이 그 증명사진에서 시작해 버립니다. 그래서 이 안내서는 **2단계에서 장면 사진을 만들어 Frames to Video에 넣는 방법**을 추천합니다. 한 단계가 더 있지만 얼굴과 배경을 미리 확정할 수 있어 가장 확실합니다.
+
+Ingredients to Video에 1단계 얼굴 사진을 넣고 프롬프트만 써도 됩니다. 한 번에 끝나지만, 얼굴이 조금씩 달라질 수 있습니다. 일부 모델(Quality)에서는 이 기능이 안 될 수 있으니, 그럴 때는 Fast나 Lite 모델을 고르세요.
+
+## 인물 기준 사진 (나노바나나 프로)
+
+항해사는 장면 ①③에 나옵니다. 선장과 클라크슨은 한 번씩만 나오므로 기준 사진 없이 만들어도 괜찮지만, 얼굴을 미리 정해 두고 싶으면 아래 프롬프트를 쓰세요.
 
 **항해사 (장면 ①③)**
 ```
