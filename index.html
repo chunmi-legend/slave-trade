@@ -273,6 +273,9 @@
             box-shadow: 0 10px 20px rgba(0,0,0,0.5);
             object-fit: cover; max-height: 250px;
         }
+        .media-slides { position: relative; aspect-ratio: 16 / 9; overflow: hidden; padding: 0; }
+        .media-slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s ease; }
+        .media-slides img.on { opacity: 1; }
         .light .media-element { border: 2px solid rgba(251, 191, 36, 0.5); }
         .dark .media-element { border: 2px solid rgba(178, 58, 72, 0.5); }
         .whose { margin-top: 1rem; padding-top: .8rem; font-size: .85rem; line-height: 1.7; }
@@ -1593,6 +1596,7 @@
                 { file: 'images/es-light.jpg', where: '나라별 명과 암 › 스페인의 명(明) 사진 (2023 FIFA 여자 월드컵 우승)', credit: '' },
                 { file: 'images/france-light.jpg', where: '나라별 명과 암 › 프랑스의 명(明) 사진 (2018 FIFA 월드컵 우승)', credit: '' },
                 { file: 'images/uk-light.jpg', where: '나라별 명과 암 › 영국의 명(明) 사진 (리버풀 FC)', credit: '' },
+                { file: 'images/nl-light-1.jpg, images/nl-light-2.jpg', where: '나라별 명과 암 › 네덜란드의 명(明) 사진 2장 (거스 히딩크 감독과 2002 월드컵 대표팀)', credit: '' },
                 { file: 'images/siu.mp4', where: '나라별 명과 암 › 포르투갈의 명(明) 영상', credit: '' },
                 { file: '세계 지도 데이터 (world-atlas)', where: '교류 지도, 항해 타임랩스', credit: 'Natural Earth 지도 데이터를 바탕으로 한 world-atlas, https://github.com/topojson/world-atlas' }
             ]
@@ -1628,7 +1632,7 @@
                 link: '서인도 회사의 이익은 엘미나성 지하 감옥을 지나 배에 오른 사람들에게서 나왔습니다.',
                 stats: { people: '약 55만 명', period: '1590년대 ~ 1800년대 초', ports: '플리싱언, 미델뷔르흐, 암스테르담', dest: '수리남, 퀴라소, 브라질 북동부' },
                 think: '엘미나성은 지금 유네스코 세계유산입니다. 이런 아픈 역사의 장소를 지우지 않고 보존하는 이유는 무엇일까요?',
-                light: { title: '황금시대의 상업 제국', description: '17세기 네덜란드는 세계 무역의 중심이었습니다. 네덜란드 서인도 회사(WIC)는 아프리카 해안의 요새와 카리브해 식민지를 연결하며 설탕과 노예무역으로 이익을 거두었습니다.', mediaType: 'image', mediaSrc: './images/nl-light.png' },
+                light: { title: '황금시대의 상업 제국', description: '17세기 네덜란드는 세계 무역의 중심이었습니다. 네덜란드 서인도 회사(WIC)는 아프리카 해안의 요새와 카리브해 식민지를 연결하며 설탕과 노예무역으로 이익을 거두었습니다.', mediaType: 'slides', mediaSrc: ['./images/nl-light-1.jpg', './images/nl-light-2.jpg'] },
                 dark: { title: '엘미나성, 돌아올 수 없는 문', description: '1637년 네덜란드는 포르투갈이 세운 가나의 엘미나성을 빼앗아 노예무역 거점으로 썼습니다. 붙잡힌 사람들은 어둡고 비좁은 지하 감옥에서 몇 주씩 배를 기다리다 좁은 문을 지나 노예선에 올랐습니다. 수리남 농장의 혹독한 노동도 악명이 높았습니다.', mediaType: 'video', mediaSrc: './images/nl-dark.mp4' }}
         };
 
@@ -1733,6 +1737,8 @@
 
         function generateMediaHTML(type, src) {
             if (!src) return '';
+            // 사진 여러 장: 한 장씩 5초 동안 보여 주고 처음으로 돌아가며 반복
+            if (type === 'slides') return `<div class="media-element media-slides">${src.map((s, i) => `<img src="${s}" alt="역사 자료 이미지 ${i + 1}" class="${i ? '' : 'on'}" onerror="this.remove()">`).join('')}</div>`;
             return type === 'video'
                 ? `<video class="media-element" src="${src}" autoplay loop muted playsinline onerror="this.remove()"></video>`
                 : `<img class="media-element" src="${src}" alt="역사 자료 이미지" onerror="this.remove()">`;
@@ -1746,6 +1752,7 @@
             document.getElementById('dark-desc').innerText = d.dark.description;
             document.getElementById('light-media-container').innerHTML = generateMediaHTML(d.light.mediaType, d.light.mediaSrc);
             document.getElementById('dark-media-container').innerHTML = generateMediaHTML(d.dark.mediaType, d.dark.mediaSrc);
+            startMediaSlides();
             document.getElementById('light-link').innerText = `${d.dark.title}. ${d.link}`;
             document.getElementById('dark-link').innerText = `${d.light.title}. ${d.link}`;
             document.getElementById('cc-name').innerText = d.name;
@@ -1944,7 +1951,23 @@
             worldReady.then(() => { if (psKey) renderPortSheet(psKey); });
         }
 
+        let mediaSlideTimer = null;
+        function startMediaSlides() {
+            clearInterval(mediaSlideTimer);
+            const box = document.querySelector('#detail-screen .media-slides');
+            if (!box) return;
+            mediaSlideTimer = setInterval(() => {
+                if (currentScreen !== 'detail-screen') { clearInterval(mediaSlideTimer); return; }
+                const imgs = [...box.querySelectorAll('img')];
+                if (imgs.length < 2) return;
+                const i = imgs.findIndex(im => im.classList.contains('on'));
+                imgs[i].classList.remove('on');
+                imgs[(i + 1) % imgs.length].classList.add('on');
+            }, 5000);
+        }
+
         function goBack() {
+            clearInterval(mediaSlideTimer);
             showScreen('countries-screen');
             setTimeout(() => {
                 document.getElementById('light-media-container').innerHTML = '';
@@ -2488,7 +2511,7 @@
                 sent: '옷감, 총, 조개껍데기 돈', recv: '설탕',
                 story: ['네덜란드 서인도 회사가 아프리카 해안의 요새들을 차지했어요.', '서아프리카에서 돈처럼 쓰이던 조개껍데기를 가져가 사람과 바꿨어요.', '남아메리카 수리남의 농장에서 설탕을 들여왔어요.'],
                 good: '서인도 회사의 주인과 상인', bad: '해안 요새에 갇혔다가 끌려간 사람들',
-                img: [['./images/exchange/netherlands.jpg', '황금시대 암스테르담 항구'], ['./images/nl-light.png', '네덜란드 황금시대를 보여 주는 자료']] },
+                img: [['./images/exchange/netherlands.jpg', '황금시대 암스테르담 항구']] },
             pt: { parent: 'europe', tag: '유럽', name: '포르투갈·브라질', summary: '식민지 브라질과 함께 노예무역을 가장 먼저, 가장 많이 한 나라',
                 sent: '옷감과 여러 물건<br>브라질 담배와 사탕수수 술', recv: '설탕, 금, 커피 (브라질에서)',
                 story: ['포르투갈은 1400년대부터 아프리카 해안을 오갔어요.', '식민지 브라질로 가장 많은 아프리카 사람들을 끌고 갔어요. 이 배들은 대부분 리스본이 아니라 브라질 항구에서 출발해 아프리카와 곧장 오갔어요.', '브라질의 설탕과 금으로 큰 부를 얻었어요.'],
