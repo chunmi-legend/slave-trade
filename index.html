@@ -709,11 +709,11 @@
         .intro-ctrl button { padding: .5rem 1rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.45); background: rgba(0,0,0,.55); color: #fff; font-size: .9rem; }
         .intro-ctrl button:hover, .intro-ctrl button:focus-visible { background: rgba(255,255,255,.18); outline: none; }
         .intro-link[hidden] { display: none; }
-        .intro-ai { position: absolute; left: 1rem; top: 1.2rem; margin: 0; padding: .3rem .7rem; border-radius: 6px; background: rgba(0,0,0,.55); font-size: .78rem; color: #D5DBEC; }
+        .intro-ai { position: absolute; left: .7rem; top: .8rem; margin: 0; padding: .15rem .45rem; border-radius: 4px; background: rgba(0,0,0,.45); font-size: .68rem; color: #C3CADB; }
         /* 세로 화면(휴대폰): 영상이 잘리지 않게 전체를 보여 주고, 표시는 버튼 아래로 */
         @media (max-aspect-ratio: 1/1) {
             .intro video { object-fit: contain; }
-            .intro-ai { top: 4.2rem; }
+            .intro-ai { top: .8rem; }
             .intro-cap { bottom: auto; top: calc(50% + 31vw); }
         }
     </style>
@@ -724,7 +724,7 @@
     <div id="intro" class="intro" hidden role="dialog" aria-label="인트로 영상">
         <video id="intro-video" muted playsinline preload="auto"></video>
         <p id="intro-cap" class="intro-cap" aria-live="polite"></p>
-        <p class="intro-ai">AI로 만든 재현 영상입니다. 실제 기록 화면이 아닙니다.</p>
+        <p class="intro-ai">AI로 생성한 영상입니다.</p>
         <div id="intro-end" class="intro-end">
             <img src="./images/exchange/africa.jpg" alt="노예선 브룩스호의 단면도. 사람들이 화물칸 바닥에 빈틈없이 눕혀져 있다.">
             <p id="intro-end-text"></p>
