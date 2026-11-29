@@ -795,6 +795,23 @@
         .xp-saved { font-size: .8rem; color: #7380A8; margin-top: .3rem; }
 
         /* 설탕 한 숟가락 */
+        .mini-figure { margin: 1.4rem 0; }
+        .mini-map { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: #0b1538; }
+        .mini-figure figcaption { margin-top: .5rem; font-size: .82rem; color: #8C97BB; }
+        .mini-map .mm-sea { fill: #0b1538; }
+        .mini-map .mm-grat { fill: none; stroke: rgba(255,255,255,.06); }
+        .mini-map .mm-land { fill: #26346A; stroke: #3A4A86; stroke-width: .5; }
+        .mini-map .mm-ocean { fill: rgba(200, 210, 240, .35); font-size: 15px; letter-spacing: .3em; font-style: italic; }
+        .mini-map .mm-pin circle { fill: #E3C46A; stroke: #FBF3E4; stroke-width: 2; }
+        .mini-map .mm-pin.port circle { fill: #E0566A; }
+        .mini-map .mm-name { fill: #FBF3E4; font-size: 15px; font-weight: 700; paint-order: stroke; stroke: #0b1538; stroke-width: 4px; }
+        .mini-map .mm-sub { fill: #AEB7D2; font-size: 12px; paint-order: stroke; stroke: #0b1538; stroke-width: 3px; }
+        .chain-map .cm-leg { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 900; stroke-dashoffset: 900; animation: cmDraw 1.6s ease forwards; animation-delay: var(--d, 0s); }
+        @keyframes cmDraw { to { stroke-dashoffset: 0; } }
+        html.motion-off .chain-map .cm-leg { animation: none; stroke-dashoffset: 0; }
+        .chain-map .cm-leg-label { font-size: 14px; font-weight: 700; paint-order: stroke; stroke: #0b1538; stroke-width: 4px; text-anchor: middle; }
+        .chain-map .cm-pin circle { fill: #F3D77A; stroke: #FBF3E4; stroke-width: 2; }
+        .chain-map .cm-num { fill: #1B2246; font-size: 13px; font-weight: 900; text-anchor: middle; }
         .xp-chain { list-style: none; padding: 0; margin: 1.6rem 0 0; display: flex; flex-direction: column; }
         .xp-chain li { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem 1.1rem; border-radius: 6px; background: #16224A; border: 1px solid #24325F; border-left: 5px solid var(--c); line-height: 1.8; color: #E3E7F0; }
         .xp-chain li b { color: #fff; display: block; }
@@ -1230,6 +1247,10 @@
 
             <h2>아프리카의 왕국들은 무엇을 했나</h2>
             <p>"아프리카"는 하나의 나라가 아니었습니다. 대서양 해안과 그 안쪽에는 서로 다른 이해관계를 가진 여러 왕국이 있었고, 노예무역에 대한 태도도 제각각이었습니다.</p>
+            <figure class="mini-figure">
+                <svg id="kingdom-map" class="mini-map" viewBox="0 0 760 460" role="img" aria-label="서아프리카와 중앙아프리카의 왕국 위치: 아산테, 다호메이, 오요, 베냉, 콩고 왕국과 위다 항구"></svg>
+                <figcaption>점은 각 왕국의 중심지(수도)예요. 왕국의 영역은 시대마다 달랐어요.</figcaption>
+            </figure>
             <ul class="kingdoms">
                 <li><b>콩고 왕국</b>왕 아폰수 1세는 기독교를 받아들이고 포르투갈과 손잡았지만, 1526년 포르투갈 왕에게 편지를 보내 "상인들이 날마다 우리 백성을, 귀족의 자식까지 붙잡아 간다"며 무차별적인 노예 사냥과 거래를 막아 달라고 항의했습니다. 노예무역을 모두 없애자는 뜻은 아니었고, 몇 달 뒤에는 왕실이 거래를 심사해 불법으로 붙잡힌 자기 백성만 가려내려 했습니다. 그래도 노예 사냥은 멈추지 않았습니다.</li>
                 <li><b>베냉 왕국</b>16세기 초부터 오랫동안 남자 포로를 바깥으로 파는 것을 금지했습니다. 노예무역에 무조건 끌려간 것이 아니라 스스로 조건을 정하려 한 왕국도 있었습니다.</li>
@@ -1677,6 +1698,80 @@
             currentCountry = key;
             showScreen('detail-screen', '#country-' + key);
             sliderWrapper.focus({ preventScroll: true });
+        }
+
+        /* ================= 작은 지도 (아프리카 왕국들, 설탕의 경로) ================= */
+        // extent: [[서쪽 경도, 남쪽 위도], [동쪽 경도, 북쪽 위도]]
+        function miniMapBase(W, H, extent) {
+            if (!window.d3) return { proj: null, base: '' };
+            const proj = d3.geoMercator().fitExtent([[8, 8], [W - 8, H - 8]], { type: 'MultiPoint', coordinates: extent });
+            const path = d3.geoPath(proj);
+            let base = `<rect width="${W}" height="${H}" class="mm-sea"/><path class="mm-grat" d="${path(d3.geoGraticule10())}"/>`;
+            if (window.topojson && worldGeoData) base += topojson.feature(worldGeoData, worldGeoData.objects.countries).features.map(f => { const dd = path(f); return dd ? `<path class="mm-land" d="${dd}"/>` : ''; }).join('');
+            return { proj, base };
+        }
+        // 지도 위 두 점을 잇는 휜 화살표 길
+        function mmArc(a, b, bend, trim = 0) {
+            const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1];
+            const cx = mx - dy * bend, cy = my + dx * bend;
+            // 양 끝을 trim 만큼 줄여 화살촉이 점에 가려지지 않게
+            const cut = (p, d) => { const vx = cx - p[0], vy = cy - p[1], l = Math.hypot(vx, vy) || 1; return [p[0] + vx / l * d, p[1] + vy / l * d]; };
+            const s = cut(a, trim), e = cut(b, trim);
+            return `M${s[0].toFixed(1)},${s[1].toFixed(1)} Q${cx.toFixed(1)},${cy.toFixed(1)} ${e[0].toFixed(1)},${e[1].toFixed(1)}`;
+        }
+        const mmNarrow = () => window.innerWidth < 640;   // 휴대폰에서는 좁은 지도로 그려 글씨가 작아지지 않게
+
+        // 4장: 아프리카의 왕국들 (점은 중심지·수도, dx·dy 는 이름표 위치)
+        const KINGDOMS = [
+            { n: '아산테 왕국', sub: '쿠마시', at: [-1.62, 6.69], dx: -12, dy: 2, anchor: 'end' },
+            { n: '다호메이 왕국', sub: '아보메', at: [1.99, 7.18], dx: -6, dy: -34, anchor: 'middle' },
+            { n: '위다 항구', sub: '노예선이 드나든 항구', at: [2.09, 6.36], dx: -4, dy: 24, anchor: 'middle', port: true },
+            { n: '오요 제국', sub: '옛 오요', at: [4.2, 8.95], dx: 12, dy: -6, anchor: 'start' },
+            { n: '베냉 왕국', sub: '베냉시티', at: [5.62, 6.34], dx: 14, dy: 6, anchor: 'start' },
+            { n: '콩고 왕국', sub: '음반자콩고', at: [14.24, -6.27], dx: 14, dy: 4, anchor: 'start' }
+        ];
+        function renderKingdomMap() {
+            const svg = document.getElementById('kingdom-map');
+            if (!svg) return;
+            const W = mmNarrow() ? 420 : 760, H = mmNarrow() ? 380 : 460, { proj, base } = miniMapBase(W, H, [[-13, -10], [20, 13]]);
+            if (!proj) return;
+            svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+            const marks = KINGDOMS.map(k => {
+                const [x, y] = proj(k.at);
+                return `<g class="mm-pin${k.port ? ' port' : ''}"><circle cx="${x}" cy="${y}" r="${k.port ? 5 : 7}"/>
+                    <text class="mm-name" x="${x + k.dx}" y="${y + k.dy}" text-anchor="${k.anchor}">${k.n}</text>
+                    <text class="mm-sub" x="${x + k.dx}" y="${y + k.dy + 15}" text-anchor="${k.anchor}">${k.sub}</text></g>`;
+            }).join('');
+            const [ox, oy] = proj([-7, 0]);
+            svg.innerHTML = base + `<text class="mm-ocean" x="${ox}" y="${oy}">대서양</text>` + marks;
+        }
+
+        // 체험 2: 설탕 한 숟가락이 온 길 (거꾸로 따라가기)
+        const CHAIN_PLACES = { london: [-0.12, 51.5], jamaica: [-76.8, 18.0], bonny: [7.17, 4.43], liverpool: [-2.99, 53.41] };
+        const CHAIN_LEGS = [   // 실제로 물건과 사람이 움직인 방향
+            { from: 'liverpool', to: 'bonny', label: '① 옷감·총·술', color: '#60a5fa', bend: .28 },
+            { from: 'bonny', to: 'jamaica', label: '② 끌려간 사람들', color: '#E0566A', bend: -.18 },
+            { from: 'jamaica', to: 'london', label: '③ 설탕', color: '#E3C46A', bend: -.22 }
+        ];
+        function chainMapSVG() {
+            const W = mmNarrow() ? 440 : 760, H = mmNarrow() ? 360 : 460, { proj, base } = miniMapBase(W, H, [[-88, -2], [24, 58]]);
+            if (!proj) return '';
+            const P = k => proj(CHAIN_PLACES[k]);
+            const defs = '<defs>' + CHAIN_LEGS.map((l, i) => `<marker id="cm-${i}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${l.color}"/></marker>`).join('') + '</defs>';
+            const legs = CHAIN_LEGS.map((l, i) => {
+                const a = P(l.from), b = P(l.to), d = mmArc(a, b, l.bend, 12);
+                const mx = (a[0] + b[0]) / 2 - (b[1] - a[1]) * l.bend * .5, my = (a[1] + b[1]) / 2 + (b[0] - a[0]) * l.bend * .5;
+                return `<path class="cm-leg" style="--d:${(2 - i) * .9}s" d="${d}" stroke="${l.color}" marker-end="url(#cm-${i})"/>
+                    <text class="cm-leg-label" x="${mx}" y="${my}" fill="${l.color}">${l.label}</text>`;
+            }).join('');
+            const names = { london: ['1', '런던', 'start', 14, 18], jamaica: ['2', '자메이카', 'middle', 0, 28], bonny: ['3', '보니 (서아프리카)', 'end', -14, 26], liverpool: ['4', '리버풀', 'end', -14, -8] };
+            const pins = Object.keys(names).map(k => {
+                const [x, y] = P(k), [num, n, anchor, dx, dy] = names[k];
+                return `<g class="cm-pin" data-k="${k}"><circle cx="${x}" cy="${y}" r="9.5"/><text class="cm-num" x="${x}" y="${y + 4}">${num}</text>
+                    <text class="mm-name" x="${x + dx}" y="${y + dy}" text-anchor="${anchor}">${n}</text></g>`;
+            }).join('');
+            const [ox, oy] = proj([-42, 28]);
+            return `<svg class="mini-map chain-map" viewBox="0 0 ${W} ${H}" role="img" aria-label="설탕 한 숟가락이 온 길: 리버풀에서 보니로 옷감과 총, 보니에서 자메이카로 끌려간 사람들, 자메이카에서 런던으로 설탕">${defs}${base}<text class="mm-ocean" x="${ox}" y="${oy}">대서양</text>${legs}${pins}</svg>`;
         }
 
         /* ================= 나라별 항구 지도 (아래에서 위로) ================= */
@@ -2862,10 +2957,10 @@
 
         // 체험 2: 설탕 한 숟가락의 여행
         const XP_CHAIN = [
-            { color: '#c084fc', title: '런던, 엘리자의 홍차', text: '엘리자가 아침마다 넣은 설탕 두 숟가락. 그 설탕은 아버지 가게에 들어온 자메이카산 설탕이었어요.' },
-            { color: '#34d399', title: '자메이카, 코피의 손', text: '그 설탕은 코피가 베고, 짜고, 밤새 끓인 사탕수수에서 나왔어요. 코피는 그 대가로 아무것도 받지 못했어요.' },
-            { color: '#f59e0b', title: '보니에서 자메이카로, 아다', text: '농장 주인은 일손을 늘리려고 노예선에서 사람을 샀어요. 그중 한 명이 이름을 빼앗긴 열두 살 아다였어요.' },
-            { color: '#60a5fa', title: '리버풀, 토머스의 배', text: '아다를 실어 온 배는 리버풀에서 옷감과 총을 싣고 떠난 배였어요. 그 배는 돌아올 때 설탕을 싣고 와 다시 엘리자의 가게로 보냈어요.' }
+            { color: '#c084fc', title: '1. 런던의 찻잔', text: '1791년 런던. 가게에서 산 설탕 한 숟가락이 홍차에 들어가요. 이 설탕은 어디서 왔을까요?' },
+            { color: '#E3C46A', title: '2. 자메이카의 사탕수수 농장', text: '그 설탕은 카리브해 자메이카의 농장에서 왔어요. 노예가 된 사람들이 사탕수수를 베고, 짜고, 밤새 끓여 설탕을 만들었어요. 그 대가로 아무것도 받지 못했어요.' },
+            { color: '#E0566A', title: '3. 서아프리카 보니 항구', text: '농장 주인들은 일손을 늘리려고 노예선에서 사람을 샀어요. 그 사람들은 서아프리카 보니 항구 같은 곳에서 배에 실려 대서양을 건너왔어요.' },
+            { color: '#60a5fa', title: '4. 리버풀의 배', text: '그 노예선은 리버풀에서 옷감과 총을 싣고 떠난 배였어요. 토머스가 탄 "희망호"처럼요. 배는 돌아올 때 설탕을 싣고 와 런던의 가게로 보냈어요.' }
         ];
 
         /* ===== 반 친구들과 생각 나누기 (멘티미터) =====
@@ -3414,9 +3509,10 @@
                 <div class="xp-top"><button class="ex-btn" data-act="hub">${XP_BACK} 체험실</button></div>
                 <h1 class="xp-h1">설탕 한 숟가락의 여행</h1>
 
-                <p class="xp-lead">1791년 런던, 엘리자의 홍차 속 설탕 한 숟가락을 거꾸로 따라가 볼까요?</p>
+                <p class="xp-lead">1791년 런던의 홍차 속 설탕 한 숟가락을 거꾸로 따라가 볼까요? 지도의 번호 순서(1 → 4)로 거슬러 올라가면, 화살표(① → ③)가 실제로 물건과 사람이 움직인 길이에요.</p>
+                <figure class="mini-figure">${chainMapSVG()}</figure>
                 <ol class="xp-chain">${items}</ol>
-                <p class="xp-lead" style="margin-top:1.5rem">런던의 소녀, 자메이카 농장의 소년, 끌려간 소녀, 리버풀의 선원. 이 네 사람은 한 번도 한자리에 모인 적이 없어요. 하지만 <b>대서양을 오간 배 한 척</b>으로 모두 이어져 있었어요. 교류는 세계를 하나로 이었지만, 그 연결은 평등하지 않았어요.</p>
+                <p class="xp-lead" style="margin-top:1.5rem">런던의 찻잔, 자메이카의 농장, 서아프리카의 항구, 리버풀의 배. 서로 멀리 떨어진 곳들이 <b>대서양을 오간 배 한 척</b>으로 이어져 있었어요. 교류는 세계를 하나로 이었지만, 그 연결은 평등하지 않았어요.</p>
 
                 <div class="xp-think"><b>마지막 질문</b><br>여러분이 생각하는 "공정한 교류"는 무엇인가요? 노예무역과 무엇이 달라야 할까요? 오늘날 우리가 할 수 있는 일도 함께 적어 보세요.
                     <textarea class="xp-textarea" data-note="chain" placeholder="내 생각을 적어 보세요.">${exEsc(xpStore.notes.chain || '')}</textarea>
@@ -4104,6 +4200,8 @@
         initExperience();
         initFmv();
         initPortSheet();
+        renderKingdomMap();
+        worldReady.then(() => { renderKingdomMap(); if (currentScreen === 'experience-screen' && xp.view === 'chain') xpRender(); });
         initIntro();
         if (location.hash) route();
     </script>
