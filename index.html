@@ -386,6 +386,29 @@
         .reading article { max-width: 46rem; margin: 0 auto; padding: 6rem 1.25rem 4rem; }
         .reading h2 { font-size: 1.6rem; font-weight: 900; margin: 3.5rem 0 1rem; color: #fff; }
         .reading p { line-height: 1.95; color: #CDD3E2; margin-bottom: 1rem; }
+        /* 4장: 노예제를 떠받친 세 가지 힘 */
+        .forces { margin: 1.4rem 0 2rem; }
+        .forces-diagram { position: relative; width: min(100%, 420px); aspect-ratio: 400 / 340; margin: 0 auto; }
+        .forces-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .forces-lines polygon { fill: rgba(227,196,106,.05); stroke: rgba(227,196,106,.35); stroke-width: 1.5; stroke-dasharray: 5 6; }
+        .forces-lines line { stroke: rgba(224, 86, 106, .45); stroke-width: 1.5; }
+        .force-btn, .force-core { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; align-content: center; border-radius: 50%; text-align: center; }
+        .force-btn { width: 27%; aspect-ratio: 1; padding: .3rem; border: 2px solid rgba(227,196,106,.7); background: radial-gradient(circle at 35% 30%, #2C3D7E, #16224A);
+                     color: #FBF3E4; box-shadow: 0 10px 26px rgba(0,0,0,.45); transition: transform .25s, box-shadow .25s, border-color .25s; }
+        .force-btn b { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.15rem, 4.2vw, 1.6rem); line-height: 1.1; }
+        .force-btn small { font-size: clamp(.6rem, 2vw, .72rem); color: #C3CADB; line-height: 1.3; margin-top: .15rem; }
+        .force-btn:hover, .force-btn:focus-visible { transform: translate(-50%, -50%) scale(1.06); border-color: #F3D77A; box-shadow: 0 0 26px rgba(243,215,122,.35); outline: none; }
+        .force-btn.on { border-color: #F3D77A; background: radial-gradient(circle at 35% 30%, #F3D77A, #C8A24A); color: #1B2246; }
+        .force-btn.on small { color: #3A3220; }
+        .f-idea { left: 50%; top: 14.7%; }
+        .f-econ { left: 15.5%; top: 84.1%; }
+        .f-rel { left: 84.5%; top: 84.1%; }
+        .force-core { left: 50%; top: 55.9%; width: 24%; aspect-ratio: 1; border: 2px solid rgba(224, 86, 106, .8); background: radial-gradient(circle at 35% 30%, #6B1E2C, #2A0D16);
+                      box-shadow: 0 0 0 8px rgba(224,86,106,.08), 0 0 40px rgba(224,86,106,.35); pointer-events: none; }
+        .force-core b { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.2rem, 4.4vw, 1.7rem); color: #FFD9DE; }
+        .forces-hint { text-align: center; font-size: .88rem; color: #8C97BB; margin-top: .6rem; }
+        .force-panel { margin-top: 1.4rem; padding: 1.3rem 1.4rem; border-radius: 14px; border: 1px solid rgba(227,196,106,.35); background: rgba(255,255,255,.03); animation: fadeUp .5s ease both; }
+        .force-panel h3 { margin: 0 0 .8rem; font-family: var(--font-display); font-weight: 400; font-size: 1.4rem; color: #F3D77A; }
         .kingdoms { list-style: none; padding: 0; margin: 1.2rem 0; display: grid; gap: .8rem; }
         .kingdoms li { padding: .9rem 1.1rem; border-left: 3px solid #C8A24A; background: rgba(255,255,255,.04); border-radius: 0 8px 8px 0; line-height: 1.85; color: #CDD3E2; }
         .kingdoms b, .debate b, .callout > b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.15rem; color: #F3D77A; margin-bottom: .25rem; }
@@ -1260,61 +1283,55 @@
             <p>일부 지배자와 상인은 노예무역으로 이익을 얻었고, 어떤 왕은 이를 막으려 했습니다. 하지만 어느 경우든 붙잡혀 팔린 사람들에게는 선택권이 없었습니다. 또 수요를 만들고 값을 치른 것은 대서양 건너의 농장과 상인이었습니다. 아프리카 사람들이 노예무역에 참여했다는 사실이 유럽의 책임을 덜어 주지는 않습니다.</p>
             <div class="src-slot" data-slot="kingdoms"></div>
 
-            <h2>아프리카에도 노예가 있지 않았나요?</h2>
-            <p>맞습니다. 노예제는 아프리카, 유럽, 중동, 아시아 등 세계 여러 사회에 오래전부터 있었고, 아프리카 왕국들도 전쟁 포로를 노예로 삼거나 팔았습니다. 그곳의 노예들 역시 자유를 빼앗긴 사람들이었고 가혹한 대우를 받는 일도 많았습니다. 그런데 대서양 노예제는 몇 가지 점에서 크게 달랐습니다.</p>
-            <ul class="kingdoms">
-                <li><b>규모</b>360여 년 동안 약 1,250만 명이 바다 건너로 실려 갔습니다. 한 대륙의 사람들이 다른 대륙의 농장을 위해 이만큼 옮겨진 일은 그 전에 없었습니다.</li>
-                <li><b>재산</b>노예는 법으로 주인의 "재산"이 되어 가축이나 물건처럼 사고팔리고, 빚의 담보가 되고, 유산으로 물려졌습니다.</li>
-                <li><b>대물림과 피부색</b>노예의 신분이 자식에게 그대로 이어졌고, 피부색과 묶였습니다. 여러 아프리카 사회에서는 (모든 경우는 아니지만) 노예나 그 자녀가 세대가 지나며 가족이나 공동체의 일원이 될 길이 있었는데, 대서양의 농장에서는 그 길이 거의 막혀 있었습니다.</li>
-                <li><b>목적</b>노예는 수출할 설탕과 담배를 대량으로 만드는 농장의 노동력이었습니다. 사람의 목숨보다 수확량과 이윤이 앞섰습니다.</li>
-            </ul>
-            <p>그래서 역사학자들은 대서양 노예제를 <b>"재산 노예제"</b>(chattel slavery)라고 부르며 그 전의 예속 형태와 구분합니다. "다른 곳에도 노예가 있었다"는 사실이 대서양 노예제의 책임을 가볍게 만들지는 않습니다.</p>
-
-            <h2>자유를 외친 시대에, 왜 노예제가 계속되었을까</h2>
-            <p>노예무역이 가장 활발했던 18세기는 유럽에서 <b>계몽주의</b>가 꽃핀 시대였습니다. 사상가들은 "모든 사람은 태어날 때부터 자유롭고 평등하다"고 외쳤고, 미국 독립 선언(1776)과 프랑스 인권 선언(1789)이 이 생각을 글로 남겼습니다. 그런데 바로 그 시대에 수백만 명이 재산으로 사고팔렸습니다.</p>
-            <p>이 모순을 덮은 것이 <b>인종주의</b>였습니다. 앞에서 보았듯 대서양 노예제는 노예의 신분을 <b>피부색</b>과 묶어 대물림했습니다. 1662년 버지니아는 "어머니가 노예이면 자식도 노예"라는 법을 만들었고, 1685년 프랑스의 흑인법은 노예를 법적으로 "재산"이라 적었습니다. 18세기의 일부 학자들은 사람을 피부색으로 나누고 등급을 매기는 글을 썼고, 철학자 데이비드 흄은 아프리카인이 본래 뒤떨어진다고 주장하기도 했습니다. "그들은 우리와 같은 사람이 아니다"라는 생각이 있어야 "모든 사람은 평등하다"와 노예제가 함께 설 수 있었던 것입니다.</p>
-            <p>1662년 법은 특히 <b>여성</b>의 삶을 바꾸었습니다. 노예 여성이 낳은 아이는 아버지가 누구든 태어나는 순간 주인의 재산이 되었습니다. 여성의 출산이 곧 주인의 재산이 늘어나는 일이 된 것입니다. 1808년 미국이 노예 수입을 금지한 뒤에도 노예 인구가 약 400만 명까지 늘어난 데에는 이 논리가 있었습니다. 노예 여성들은 들판의 노동에 더해, 주인의 폭력과 아이가 따로 팔려 가는 아픔을 견뎌야 했습니다.</p>
-            <div class="callout"><b>모순의 얼굴들</b>
-                <span>"모든 사람은 평등하게 창조되었다"고 독립 선언서에 쓴 토머스 제퍼슨은 평생 600명이 넘는 사람을 노예로 소유했습니다.</span>
-                <span>인권 선언을 발표한 프랑스는 아이티 혁명에 떠밀려 1794년 노예제를 폐지했지만, 1802년 나폴레옹이 이를 되살리려 했습니다(생도맹그에서는 실패했습니다). 완전한 폐지는 1848년이었습니다.</span>
-                <span>반대로 노예였던 사람들은 바로 그 "자유와 평등"의 말을 붙잡고 싸웠습니다. 아이티 혁명은 인권 선언을 문자 그대로, 모든 사람에게 적용하라는 요구였습니다.</span>
-            </div>
-            <p>그래서 노예무역은 "돈 욕심" 하나로만 설명되지 않습니다. 돈을 벌려는 욕심이 사람을 등급으로 나누는 생각을 키웠고, 그 생각은 노예제가 끝난 뒤에도 차별의 모습으로 오래 남았습니다.</p>
-            <div class="src-slot" data-slot="race"></div>
-
-            <h2>십자가의 두 얼굴: 종교는 무엇을 했나</h2>
-            <p>노예무역은 종교의 이름으로 정당화되기도 했고, 종교의 이름으로 비판받기도 했습니다.</p>
-            <div class="debate debate-2">
-                <div><b>정당화한 쪽</b><span>1452년과 1455년 교황 니콜라오 5세의 칙서는 포르투갈 왕에게 "이교도"를 정복하고 영원히 노예로 삼을 권리를 주었습니다. 노예로 데려가는 것이 기독교로 이끄는 일이라는 "개종"의 명분도 쓰였고, 성경 속 "함의 저주" 이야기를 아프리카인에게 덧씌워 노예제를 하느님의 뜻처럼 설명하는 주장도 퍼졌습니다. 영국 성공회의 선교 단체는 바베이도스에서 노예 농장을 직접 운영하기도 했습니다.</span></div>
-                <div><b>맞선 쪽</b><span>폐지 운동을 앞장서 조직한 것도 신앙인들이었습니다. 퀘이커교도는 1688년부터 노예제에 반대하는 청원을 냈고, 1787년 영국 폐지 위원회를 만든 12명 가운데 9명이 퀘이커교도였습니다. 복음주의 기독교인 윌버포스는 의회에서 20년 가까이 폐지 법안을 밀어붙였습니다. 아메리카의 노예들도 기독교를 받아들여, 이집트를 탈출한 이스라엘 백성의 이야기를 자기 자유의 희망으로 노래했습니다(흑인 영가).</span></div>
-            </div>
-            <p>같은 성경이 한쪽에서는 쇠사슬을, 다른 쪽에서는 해방을 말하는 데 쓰였습니다. 무엇을 위해 읽고 해석하느냐의 문제였던 것입니다.</p>
-            <div class="src-slot" data-slot="religion"></div>
-
-            <h2>왜 폐지되었을까: 역사학자들의 세 가지 설명</h2>
-            <p>노예무역과 노예제가 왜 끝났는지에 대해 역사학자들의 생각은 지금도 갈립니다. 어느 하나만 정답이라기보다, 세 힘이 함께 작용했다고 보는 연구가 많습니다.</p>
-            <div class="debate">
-                <div><b>양심과 여론</b><span>클라크슨, 윌버포스, 에퀴아노 같은 운동가와 설탕 불매에 나선 수십만 명의 시민이 여론을 바꾸고 의회를 움직였다는 설명입니다.</span></div>
-                <div><b>경제의 변화</b><span>에릭 윌리엄스(1944)는 카리브해 설탕 농장의 수익이 줄고 자유무역이 떠오르자 영국이 노예제를 버렸다고 주장했습니다. 반대로 노예무역은 폐지 직전까지도 돈벌이가 되었다는 반론도 큽니다.</span></div>
-                <div><b>노예들의 저항</b><span>아이티 혁명(1791~1804)과 1831년 자메이카의 대규모 봉기는 노예제를 유지하는 비용과 위험을 크게 높였습니다. 자유는 주어진 것이 아니라 싸워서 얻어 낸 것이기도 했습니다.</span></div>
-            </div>
-
-            <h2>배상금은 누구에게 갔을까</h2>
-            <p>노예제가 끝났을 때, 돈을 받은 쪽은 노예였던 사람들이 아니었습니다.</p>
-            <div class="stat-row">
-                <div><strong>2,000만 파운드</strong><span>1833년 영국 정부가 노예 <b>주인</b>에게 준 배상금</span></div>
-                <div><strong>약 40%</strong><span>당시 영국 정부 1년 지출에서 차지한 비율</span></div>
-                <div class="loss"><strong>0파운드</strong><span>노예였던 사람들이 받은 배상금</span></div>
-            </div>
-            <p>영국은 노예를 "재산"으로 보고, 그 재산을 잃은 주인에게 보상했습니다. 이 돈을 마련하려고 빌린 나랏빚은 뒤에 다른 나랏빚과 합쳐졌고, 2015년에야 최종 청산되었습니다. 노예였던 사람들은 오히려 몇 년 동안 "견습생"으로 무급 노동을 더 해야 했습니다.</p>
-            <p><b>아이티</b>는 더 가혹했습니다. 1825년 프랑스는 군함을 앞세워, 아이티의 독립을 인정하는 대가로 1억 5천만 프랑(뒤에 9천만 프랑으로 줄임)을 요구했습니다. 스스로 자유를 얻은 사람들이 옛 주인에게 "자기 몸값"을 물어 준 셈입니다. 아이티는 이 돈과 그 이자를 갚느라 20세기 중반까지 프랑스 은행에 돈을 보냈고, 많은 역사학자들은 이것이 아이티가 오랫동안 가난에서 벗어나지 못한 원인 가운데 하나라고 봅니다.</p>
-            <div class="src-slot" data-slot="compensation"></div>
-
-            <div class="callout callout-sum"><b>노예무역을 움직이고, 멈추게 한 힘</b>
-                <span><b class="inline">경제</b> 설탕과 이윤을 향한 욕망이 사람을 상품으로 만들었습니다.</span>
-                <span><b class="inline">사상</b> 인종주의가 "모든 사람은 평등하다"는 생각과 노예제 사이의 모순을 덮었습니다.</span>
-                <span><b class="inline">종교</b> 신앙은 노예제를 정당화하는 데도, 폐지를 외치는 데도 쓰였습니다.</span>
-                <span><b class="inline">저항</b> 그리고 끌려간 사람들 스스로가 끝까지 싸웠습니다.</span>
+            <h2>노예제를 떠받친 세 가지 힘</h2>
+            <p>노예제는 돈 욕심 하나로만 유지되지 않았습니다. 가운데의 노예제를 둘러싼 사상, 경제, 종교 가운데 하나를 눌러 살펴보세요.</p>
+            <div class="forces">
+                <div class="forces-diagram">
+                    <svg class="forces-lines" viewBox="0 0 400 340" aria-hidden="true">
+                        <polygon points="200,50 62,286 338,286" />
+                        <line x1="200" y1="190" x2="200" y2="50"/><line x1="200" y1="190" x2="62" y2="286"/><line x1="200" y1="190" x2="338" y2="286"/>
+                    </svg>
+                    <button type="button" class="force-btn f-idea" data-force="idea" aria-controls="force-idea" aria-expanded="false"><b>사상</b><small>계몽주의와 인종주의</small></button>
+                    <button type="button" class="force-btn f-econ" data-force="econ" aria-controls="force-econ" aria-expanded="false"><b>경제</b><small>배상금은 누구에게</small></button>
+                    <button type="button" class="force-btn f-rel" data-force="rel" aria-controls="force-rel" aria-expanded="false"><b>종교</b><small>십자가의 두 얼굴</small></button>
+                    <div class="force-core" aria-hidden="true"><b>노예</b></div>
+                </div>
+                <p class="forces-hint" id="forces-hint">사상, 경제, 종교 버튼을 눌러 보세요.</p>
+                <div class="force-panel" id="force-idea" role="region" aria-label="사상: 자유를 외친 시대에, 왜 노예제가 계속되었을까" hidden>
+                    <h3>사상: 자유를 외친 시대에, 왜 노예제가 계속되었을까</h3>
+                <p>노예무역이 가장 활발했던 18세기는 유럽에서 <b>계몽주의</b>가 꽃핀 시대였습니다. 사상가들은 "모든 사람은 태어날 때부터 자유롭고 평등하다"고 외쳤고, 미국 독립 선언(1776)과 프랑스 인권 선언(1789)이 이 생각을 글로 남겼습니다. 그런데 바로 그 시대에 수백만 명이 재산으로 사고팔렸습니다.</p>
+                <p>이 모순을 덮은 것이 <b>인종주의</b>였습니다. 노예제는 오래전부터 여러 사회에 있었지만, 대서양 노예제는 노예의 신분을 <b>피부색</b>과 묶어 자식에게 대물림했습니다. 1662년 버지니아는 "어머니가 노예이면 자식도 노예"라는 법을 만들었고, 1685년 프랑스의 흑인법은 노예를 법적으로 "재산"이라 적었습니다. 18세기의 일부 학자들은 사람을 피부색으로 나누고 등급을 매기는 글을 썼고, 철학자 데이비드 흄은 아프리카인이 본래 뒤떨어진다고 주장하기도 했습니다. "그들은 우리와 같은 사람이 아니다"라는 생각이 있어야 "모든 사람은 평등하다"와 노예제가 함께 설 수 있었던 것입니다.</p>
+                <p>1662년 법은 특히 <b>여성</b>의 삶을 바꾸었습니다. 노예 여성이 낳은 아이는 아버지가 누구든 태어나는 순간 주인의 재산이 되었습니다. 여성의 출산이 곧 주인의 재산이 늘어나는 일이 된 것입니다. 1808년 미국이 노예 수입을 금지한 뒤에도 노예 인구가 약 400만 명까지 늘어난 데에는 이 논리가 있었습니다. 노예 여성들은 들판의 노동에 더해, 주인의 폭력과 아이가 따로 팔려 가는 아픔을 견뎌야 했습니다.</p>
+                <div class="callout"><b>모순의 얼굴들</b>
+                    <span>"모든 사람은 평등하게 창조되었다"고 독립 선언서에 쓴 토머스 제퍼슨은 평생 600명이 넘는 사람을 노예로 소유했습니다.</span>
+                    <span>인권 선언을 발표한 프랑스는 아이티 혁명에 떠밀려 1794년 노예제를 폐지했지만, 1802년 나폴레옹이 이를 되살리려 했습니다(생도맹그에서는 실패했습니다). 완전한 폐지는 1848년이었습니다.</span>
+                    <span>반대로 노예였던 사람들은 바로 그 "자유와 평등"의 말을 붙잡고 싸웠습니다. 아이티 혁명은 인권 선언을 문자 그대로, 모든 사람에게 적용하라는 요구였습니다.</span>
+                </div>
+                <p>그래서 노예무역은 "돈 욕심" 하나로만 설명되지 않습니다. 돈을 벌려는 욕심이 사람을 등급으로 나누는 생각을 키웠고, 그 생각은 노예제가 끝난 뒤에도 차별의 모습으로 오래 남았습니다.</p>
+                <div class="src-slot" data-slot="race"></div>
+                </div>
+                <div class="force-panel" id="force-econ" role="region" aria-label="경제: 배상금은 누구에게 갔을까" hidden>
+                    <h3>경제: 배상금은 누구에게 갔을까</h3>
+                <p>노예제가 끝났을 때, 돈을 받은 쪽은 노예였던 사람들이 아니었습니다.</p>
+                <div class="stat-row">
+                    <div><strong>2,000만 파운드</strong><span>1833년 영국 정부가 노예 <b>주인</b>에게 준 배상금</span></div>
+                    <div><strong>약 40%</strong><span>당시 영국 정부 1년 지출에서 차지한 비율</span></div>
+                    <div class="loss"><strong>0파운드</strong><span>노예였던 사람들이 받은 배상금</span></div>
+                </div>
+                <p>영국은 노예를 "재산"으로 보고, 그 재산을 잃은 주인에게 보상했습니다. 이 돈을 마련하려고 빌린 나랏빚은 뒤에 다른 나랏빚과 합쳐졌고, 2015년에야 최종 청산되었습니다. 노예였던 사람들은 오히려 몇 년 동안 "견습생"으로 무급 노동을 더 해야 했습니다.</p>
+                <p><b>아이티</b>는 더 가혹했습니다. 1825년 프랑스는 군함을 앞세워, 아이티의 독립을 인정하는 대가로 1억 5천만 프랑(뒤에 9천만 프랑으로 줄임)을 요구했습니다. 스스로 자유를 얻은 사람들이 옛 주인에게 "자기 몸값"을 물어 준 셈입니다. 아이티는 이 돈과 그 이자를 갚느라 20세기 중반까지 프랑스 은행에 돈을 보냈고, 많은 역사학자들은 이것이 아이티가 오랫동안 가난에서 벗어나지 못한 원인 가운데 하나라고 봅니다.</p>
+                <div class="src-slot" data-slot="compensation"></div>
+                </div>
+                <div class="force-panel" id="force-rel" role="region" aria-label="종교: 십자가의 두 얼굴" hidden>
+                    <h3>종교: 십자가의 두 얼굴</h3>
+                <p>노예무역은 종교의 이름으로 정당화되기도 했고, 종교의 이름으로 비판받기도 했습니다.</p>
+                <div class="debate debate-2">
+                    <div><b>정당화한 쪽</b><span>1452년과 1455년 교황 니콜라오 5세의 칙서는 포르투갈 왕에게 "이교도"를 정복하고 영원히 노예로 삼을 권리를 주었습니다. 노예로 데려가는 것이 기독교로 이끄는 일이라는 "개종"의 명분도 쓰였고, 성경 속 "함의 저주" 이야기를 아프리카인에게 덧씌워 노예제를 하느님의 뜻처럼 설명하는 주장도 퍼졌습니다. 영국 성공회의 선교 단체는 바베이도스에서 노예 농장을 직접 운영하기도 했습니다.</span></div>
+                    <div><b>맞선 쪽</b><span>폐지 운동을 앞장서 조직한 것도 신앙인들이었습니다. 퀘이커교도는 1688년부터 노예제에 반대하는 청원을 냈고, 1787년 영국 폐지 위원회를 만든 12명 가운데 9명이 퀘이커교도였습니다. 복음주의 기독교인 윌버포스는 의회에서 20년 가까이 폐지 법안을 밀어붙였습니다. 아메리카의 노예들도 기독교를 받아들여, 이집트를 탈출한 이스라엘 백성의 이야기를 자기 자유의 희망으로 노래했습니다(흑인 영가).</span></div>
+                </div>
+                <p>같은 성경이 한쪽에서는 쇠사슬을, 다른 쪽에서는 해방을 말하는 데 쓰였습니다. 무엇을 위해 읽고 해석하느냐의 문제였던 것입니다.</p>
+                <div class="src-slot" data-slot="religion"></div>
+                </div>
             </div>
 
             <p class="text-xs text-slate-500 mt-12">참고: SlaveVoyages(slavevoyages.org) 대서양 노예무역 데이터베이스 추정치. 수치는 반올림했으며 연구에 따라 다를 수 있습니다.
@@ -1700,6 +1717,17 @@
             sliderWrapper.focus({ preventScroll: true });
         }
 
+
+        /* 4장: 세 가지 힘 버튼 (사상·경제·종교) */
+        function initForces() {
+            document.querySelectorAll('.force-btn').forEach(b => b.addEventListener('click', () => {
+                const key = b.dataset.force, open = !b.classList.contains('on');
+                document.querySelectorAll('.force-btn').forEach(x => { x.classList.toggle('on', open && x === b); x.setAttribute('aria-expanded', open && x === b); });
+                document.querySelectorAll('.force-panel').forEach(pn => { pn.hidden = !(open && pn.id === 'force-' + key); });
+                document.getElementById('forces-hint').hidden = open;
+                if (open) document.getElementById('force-' + key).scrollIntoView({ behavior: motionOff() ? 'auto' : 'smooth', block: 'start' });
+            }));
+        }
         /* ================= 작은 지도 (아프리카 왕국들, 설탕의 경로) ================= */
         // extent: [[서쪽 경도, 남쪽 위도], [동쪽 경도, 북쪽 위도]]
         function miniMapBase(W, H, extent) {
@@ -4201,6 +4229,7 @@
         initFmv();
         initPortSheet();
         renderKingdomMap();
+        initForces();
         worldReady.then(() => { renderKingdomMap(); if (currentScreen === 'experience-screen' && xp.view === 'chain') xpRender(); });
         initIntro();
         if (location.hash) route();
