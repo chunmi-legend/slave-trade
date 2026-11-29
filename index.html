@@ -660,6 +660,13 @@
         .fmv-choice:hover:not(:disabled), .fmv-choice:focus-visible { border-color: #E3C46A; background: rgba(227,196,106,.14); transform: translateX(4px); outline: none; }
         .fmv-choice:disabled { opacity: .55; cursor: not-allowed; }
         .fmv-choice small { display: block; margin-left: auto; font-size: .78rem; color: #E6A3AA; }
+        .fmv-bad { max-width: 44rem; margin: 0 auto; text-align: center; }
+        .fmv-bad-tag { margin: 0; font-size: .85rem; letter-spacing: .3em; color: #FF6B80; font-weight: 700; }
+        .fmv-bad h2 { margin: .3rem 0 .6rem; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.6rem, 4vw, 2.6rem); color: #fff; }
+        .fmv-bad p { line-height: 1.9; }
+        .fmv-bad-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+        .xp-bad { border-color: #B23A48 !important; }
+        .xp-bad b { display: block; font-size: 1.3rem; margin: .2rem 0 .4rem; }
         .fmv-more { margin-top: .9rem; text-align: center; font-size: .88rem; color: #C3CADB; }
         .fmv-more summary { cursor: pointer; }
         .fmv-more p { margin: .5rem auto 0; max-width: 46rem; line-height: 1.8; text-align: left; }
@@ -2611,32 +2618,36 @@
                       text: '토머스는 가난한 밧줄 장인의 둘째 아들이에요. 항구 벽에 <b>"아프리카행 배, 견습 선원 구함. 돌아오면 두둑한 임금!"</b>이라는 광고가 붙었어요. 리버풀은 당시 영국에서 노예선이 가장 많이 떠나는 항구였어요.',
                       q: '토머스는 어떻게 할까요?',
                       choices: [
-                          { label: '배에 타겠다고 한다', result: '어머니는 걱정했지만 집에는 돈이 필요했어요. 토머스는 처음으로 먼 바다로 떠나는 배에 이름을 올렸어요.' },
-                          { label: '항구에서 다른 일을 찾아본다', result: '밧줄 작업장, 배 만드는 곳, 총포 가게, 설탕 정제소… 어디를 가도 노예무역과 이어진 일뿐이었어요. <b>도시 전체가 이 무역으로 먹고살았던 거예요.</b> 결국 토머스는 배에 올랐어요.' }
+                          { label: '"네, 할 수 있어요" 하고 배에 오른다', result: '어머니는 걱정했지만 집에는 돈이 필요했어요. 토머스는 처음으로 먼 바다로 떠나는 배에 이름을 올렸어요.' },
+                          { label: '대답을 미루고 항구에서 다른 일을 찾아본다', result: '밧줄 작업장, 배 만드는 곳, 총포 가게, 설탕 정제소… 어디를 가도 노예무역과 이어진 일뿐이었어요. <b>도시 전체가 이 무역으로 먹고살았던 거예요.</b> 결국 토머스는 배에 올랐어요.' }
                       ], note: '1700년대 후반, 영국 노예선의 절반 이상이 리버풀에서 출발했어요.' },
                     { place: '노예선 "희망호"의 화물칸', title: '배에 짐을 싣다',
                       video: './images/story/thomas-2.mp4', subs: [{ from: 2.0, to: 4.8, text: '여기선 머리 조심해라, 꼬마.' }, { from: 5.5, to: 9.2, text: '목수들이 돌아가는 뱃길에 쓸 선반을 짜고 있다.' }],
                       text: '화물칸에 인도에서 들여온 면직물, 버밍엄의 총, 놋쇠 고리, 브랜디 통이 가득 실렸어요. 그런데 목수들이 화물칸 아래에 앉기도 힘들 만큼 낮은 선반을 여러 층으로 짜고 있었어요.',
                       q: '토머스는 무엇을 할까요?',
                       choices: [
-                          { label: '선원에게 선반이 뭐냐고 묻는다', result: '늙은 선원이 웃으며 말했어요. "돌아갈 땐 여기가 꽉 찰 거다." 토머스는 그 말의 뜻을 몇 달 뒤에야 알게 되었어요.' },
-                          { label: '선장실의 장부를 몰래 들여다본다', result: '장부에는 "옷감 ○○필, 총 ○○자루" 아래에 <b>"노예 350명 예정"</b>이라고 적혀 있었어요. 사람의 수가 물건과 똑같은 줄에 적혀 있었어요.' }
+                          { label: '"돌아가는 뱃길에 쓸 선반"이 무슨 뜻이냐고 묻는다', result: '늙은 선원이 웃으며 말했어요. "돌아갈 땐 여기가 꽉 찰 거다." 토머스는 그 말의 뜻을 몇 달 뒤에야 알게 되었어요.' },
+                          { label: '선장실 장부를 몰래 들여다본다', result: '장부에는 "옷감 ○○필, 총 ○○자루" 아래에 <b>"노예 350명 예정"</b>이라고 적혀 있었어요. 사람의 수가 물건과 똑같은 줄에 적혀 있었어요.' }
                       ] },
                     { place: '서아프리카 보니 항구 (지금의 나이지리아), 1788년 여름', title: '해안에서 보낸 몇 달',
                       video: './images/story/thomas-3.mp4', subs: [{ from: 1.8, to: 4.0, text: '멍하니 서 있지 마라!' }, { from: 4.5, to: 7.4, text: '물통 가져오고 일이나 해.' }],
                       text: '배는 몇 달 동안 해안에 머물며 싣고 온 물건과 사람을 바꿨어요. 매일 작은 배로 사람들이 끌려왔어요. 쇠사슬에 묶인 열두 살쯤 된 여자아이가 토머스를 똑바로 쳐다봤어요.',
                       q: '토머스는 어떻게 할까요?',
                       choices: [
-                          { label: '몰래 물 한 바가지를 더 건넨다', result: '들키면 매를 맞을 일이었어요. 아이는 물을 받고 고개를 숙였어요. 작은 친절이었지만, 아이를 배에서 내려 줄 수는 없었어요.' },
-                          { label: '못 본 척 고개를 돌린다', result: '대부분의 선원이 그렇게 했어요. 하지만 그 눈빛은 토머스의 기억에서 오래도록 지워지지 않았어요.' }
+                          { label: '물통을 들고 가 끌려온 사람들에게 물을 더 나눠 준다', result: '들키면 매를 맞을 일이었어요. 물을 받은 사람은 말없이 토머스의 눈을 바라봤어요. 작은 친절이었지만, 누구도 배에서 내려 줄 수는 없었어요.',
+                            video: './images/story/thomas-3-water.mp4', subs: [{ from: 4.6, to: 7.8, text: '그만해! 일이나 하라고!' }] },
+                          { label: '시킨 일만 하고 고개를 돌린다', result: '대부분의 선원이 그렇게 했어요. 하지만 그 눈빛은 토머스의 기억에서 오래도록 지워지지 않았어요.',
+                            bad: { title: '고개를 돌린 사람들',
+                                   video: './images/story/thomas-bad-3.mp4', subs: [{ from: 2.0, to: 7.5, text: '잘했다. 시키는 대로만 하면 이 배에서 잘 지낼 거다.' }],
+                                   text: '토머스는 시킨 일만 했어요. 대부분의 선원도 그랬어요. 아무도 멈추지 않은 배는 사람들로 가득 찬 채 대서양으로 떠났어요. 노예무역은 이렇게 "시키는 대로 한" 수많은 사람의 손으로 굴러갔어요.' } }
                       ], link: '이 아이의 이야기는 "아다"에서 이어져요.' },
                     { place: '대서양 한가운데, 중간 항로', title: '모두가 병든 배',
                       video: './images/story/thomas-4.mp4', subs: [{ from: 2.6, to: 4.6, text: '아래에 가둬 두라고 했다.' }, { from: 5.1, to: 7.8, text: '하루 늦을 때마다 돈이 날아간다.' }],
                       text: '두 달 가까운 항해 동안 화물칸 아래에서는 매일 신음 소리가 들렸어요. 열병이 돌아 갇힌 사람들이 숨졌고, 선원들도 쓰러졌어요.',
                       q: '토머스는 무엇을 할까요?',
                       choices: [
-                          { label: '보고 들은 것을 일기에 적는다', result: '장부에는 "화물 손실"이라고만 적혔지만, 토머스의 일기에는 <b>"오늘 또 아이가 죽었다"</b>고 적혔어요.' },
-                          { label: '선장에게 사람들을 갑판에 더 오래 있게 해 달라고 한다', result: '선장은 "건방지다"며 토머스에게 채찍질을 했어요. 노예선에서는 선원도 거친 벌을 받는 일이 흔했어요.' }
+                          { label: '명령에 따르고, 본 것을 몰래 일기에 적는다', result: '장부에는 "화물 손실"이라고만 적혔지만, 토머스의 일기에는 <b>"오늘 또 아이가 죽었다"</b>고 적혔어요.' },
+                          { label: '사람들을 갑판에 더 오래 있게 해 달라고 선장에게 맞선다', result: '선장은 "건방지다"며 토머스에게 채찍질을 했어요. 노예선에서는 선원도 거친 벌을 받는 일이 흔했어요.' }
                       ], note: '노예선 선원은 다른 배의 선원보다 훨씬 많이 목숨을 잃었어요. 노예무역은 선원에게도 위험한 일이었어요.' },
                     { place: '다시 리버풀, 1789년', title: '돌아온 항구',
                       video: './images/story/thomas-5.mp4', subs: [{ from: 1.0, to: 2.8, text: '제 이름은 토머스 클라크슨입니다.' }, { from: 3.0, to: 6.0, text: '희망호를 타셨다고 들었어요. 보신 것을 말씀해 주시겠어요?' }],
@@ -2644,7 +2655,10 @@
                       q: '토머스는 어떻게 할까요?',
                       choices: [
                           { label: '클라크슨에게 본 것을 증언한다', result: '클라크슨은 수많은 선원의 증언을 모아 노예무역을 없애자는 운동의 증거로 썼어요. 토머스의 이야기도 그 증거 가운데 하나가 되었어요.' },
-                          { label: '일자리를 잃을까 봐 입을 다문다', result: '배 주인에게 밉보이면 다시는 배를 탈 수 없었어요. 많은 선원이 입을 다물었어요. 그래도 클라크슨은 끈질기게 증언을 모았어요.' }
+                          { label: '일자리를 잃을까 봐 입을 다문다', result: '배 주인에게 밉보이면 다시는 배를 탈 수 없었어요. 많은 선원이 입을 다물었어요. 그래도 클라크슨은 끈질기게 증언을 모았어요.',
+                            bad: { title: '침묵',
+                                   video: './images/story/thomas-bad-5.mp4', subs: [{ from: 1.5, to: 5.5, text: '그럼 말해 줄 다른 사람을 찾아보겠습니다.' }],
+                                   text: '토머스는 입을 다물었어요. 그사이에도 리버풀에서는 노예선이 계속 떠났어요. 클라크슨은 수많은 선원을 찾아다니며 증언을 모았고, 그 증언들이 1807년 영국의 노예무역 금지를 이끌었어요. 침묵은 노예무역을 멈추지 못해요.' } }
                       ] }
                 ],
                 ending: { text: '일자리이자 돈벌이였지만, 평생 지울 수 없는 기억이기도 했어요.',
@@ -2884,7 +2898,7 @@
            장면에 video: '파일 경로', subs: [{ from, to, text }] 를 넣으면 이 장면은 전체 화면 영상으로 나와요.
            영상이 끝나면 영상 위에 선택지가 뜨고, 고르면 결과와 '다음 장면' 버튼이 같은 화면에 나와요.
            파일이 없거나 열리지 않으면 예전처럼 글로만 보여요. */
-        const fmv = { open: false, broken: {} };
+        const fmv = { open: false, broken: {}, mode: 'scene', subs: [] };
         const fmvScene = () => XP_PEOPLE[xp.person].scenes[xp.scene];
         const fmvHasVideo = sc => !!(sc && sc.video && !fmv.broken[sc.video]);
         const fmvEl = id => document.getElementById(id);
@@ -2914,11 +2928,17 @@
             fmvEl('fmv-title').textContent = sc.title;
             fmvEl('fmv-count').textContent = `${xp.scene + 1} / ${p.scenes.length}`;
             fmvPanel('');
-            const sub = fmvEl('fmv-sub'); sub.classList.remove('on'); sub.dataset.t = '';
-            v.src = sc.video; v.muted = false;
-            const pr = v.play();
-            if (pr && pr.catch) pr.catch(() => { v.muted = true; v.play().catch(() => {}); });
+            fmvPlay(sc.video, sc.subs, 'scene');
             fmvSoundLabel();
+        }
+        // mode: 'scene' 장면 영상(끝나면 선택지) / 'branch' 선택 뒤 갈래 영상(끝나면 다음 장면) / 'bad' 배드 엔딩 영상(끝나면 배드 엔딩 화면)
+        function fmvPlay(src, subs, mode) {
+            const v = fmvEl('fmv-video');
+            fmv.mode = mode; fmv.subs = subs || [];
+            const sub = fmvEl('fmv-sub'); sub.classList.remove('on'); sub.dataset.t = '';
+            v.src = src; v.muted = fmv.userMuted || false;
+            const pr = v.play();
+            if (pr && pr.catch) pr.catch(() => { v.muted = true; v.play().catch(() => {}); fmvSoundLabel(); });
         }
         function fmvPanel(html) {
             const panel = fmvEl('fmv-panel');
@@ -2940,8 +2960,23 @@
         function fmvChoose(i) {
             const sc = fmvScene();
             if (xp.pick != null || !sc.choices[i] || sc.choices[i].locked) return;
+            const c = sc.choices[i];
             xp.pick = i; xp.path[xp.scene] = i;
-            fmvNext();
+            fmvPanel('');
+            if (c.bad) { if (c.bad.video && !fmv.broken[c.bad.video]) fmvPlay(c.bad.video, c.bad.subs, 'bad'); else fmvShowBad(); }
+            else if (c.video && !fmv.broken[c.video]) fmvPlay(c.video, c.subs, 'branch');
+            else fmvNext();
+        }
+        function fmvShowBad() {
+            const c = fmvScene().choices[xp.pick];
+            fmvEl('fmv-video').pause();
+            fmvPanel(`<div class="fmv-bad"><p class="fmv-bad-tag">BAD ENDING</p><h2>${c.bad.title}</h2><p>${c.bad.text}</p>
+                <div class="fmv-bad-btns"><button class="fmv-choice" data-fmv="restart">처음부터 다시</button><button class="fmv-choice" data-fmv="exit">나가기</button></div></div>`);
+        }
+        function fmvRestart() {
+            xp.scene = 0; xp.pick = null; xp.path = [];
+            xpRender(true);
+            if (fmvHasVideo(fmvScene())) fmvLoad(); else fmvClose();
         }
         function fmvNext() {
             const last = xp.scene === XP_PEOPLE[xp.person].scenes.length - 1;
@@ -2953,29 +2988,39 @@
             const v = fmvEl('fmv-video'), sub = fmvEl('fmv-sub');
             v.addEventListener('timeupdate', () => {
                 if (!fmv.open || fmvEl('fmv-panel').classList.contains('on')) return;
-                const c = (fmvScene().subs || []).find(c => v.currentTime >= c.from && v.currentTime < c.to);
+                const c = fmv.subs.find(c => v.currentTime >= c.from && v.currentTime < c.to);
                 const t = c ? c.text : '';
                 if (sub.dataset.t !== t) { sub.dataset.t = t; sub.innerHTML = t; sub.classList.toggle('on', !!t); }
             });
-            v.addEventListener('ended', () => { sub.classList.remove('on'); if (xp.pick == null) fmvShowChoices(); });
+            v.addEventListener('ended', () => {
+                sub.classList.remove('on');
+                if (fmv.mode === 'scene') { if (xp.pick == null) fmvShowChoices(); }
+                else if (fmv.mode === 'branch') fmvNext();
+                else if (fmv.mode === 'bad') fmvShowBad();
+            });
             v.addEventListener('error', () => {
-                if (!fmv.open || !v.getAttribute('src')) return;
-                fmv.broken[fmvScene().video] = true;
-                fmvClose(); xpRender(true);
+                const src = v.getAttribute('src');
+                if (!fmv.open || !src) return;
+                fmv.broken[src] = true;
+                // 갈래 영상이나 배드 엔딩 영상이 아직 없으면 건너뛰고 이어 감
+                if (fmv.mode === 'branch') fmvNext();
+                else if (fmv.mode === 'bad') fmvShowBad();
+                else { fmvClose(); xpRender(true); }
             });
             fmvEl('fmv').addEventListener('click', e => {
                 const b = e.target.closest('button');
                 if (!b) return;
                 const a = b.dataset.fmv;
                 if (a === 'choose') fmvChoose(+b.dataset.i);
-                else if (a === 'skip') { if (xp.pick == null) fmvShowChoices(); }
+                else if (a === 'restart') fmvRestart();
+                else if (a === 'skip') { if (fmv.mode === 'branch') fmvNext(); else if (fmv.mode === 'bad') fmvShowBad(); else if (xp.pick == null) fmvShowChoices(); }
                 else if (a === 'replay') {
                     const panel = fmvEl('fmv-panel');
                     if (xp.pick == null) fmvPanel('');
                     else { panel.classList.remove('on'); v.addEventListener('ended', () => panel.classList.add('on'), { once: true }); }
                     v.currentTime = 0; v.play().catch(() => {});
                 }
-                else if (a === 'sound') { v.muted = !v.muted; fmvSoundLabel(); if (!v.muted && v.paused && xp.pick == null && !fmvEl('fmv-panel').classList.contains('on')) v.play().catch(() => {}); }
+                else if (a === 'sound') { v.muted = !v.muted; fmv.userMuted = v.muted; fmvSoundLabel(); if (!v.muted && v.paused && xp.pick == null && !fmvEl('fmv-panel').classList.contains('on')) v.play().catch(() => {}); }
                 else if (a === 'exit') { fmvClose(); xp.fmvOff = true; xpRender(true); }
             });
             document.addEventListener('keydown', e => {
@@ -3199,7 +3244,11 @@
                 return `<button class="${cls}" data-act="choose" data-i="${i}" ${picked ? 'disabled' : ''}>${c.label}</button>`;
             }).join('');
             const last = xp.scene === p.scenes.length - 1;
-            const result = picked ? `<div class="xp-result" id="xp-result" tabindex="-1">
+            const badC = picked && sc.choices[xp.pick].bad;
+            const result = badC ? `<div class="xp-result xp-bad" id="xp-result" tabindex="-1">
+                    <p class="fmv-bad-tag">BAD ENDING</p><b>${badC.title}</b><p>${badC.text}</p>
+                </div>
+                <div class="flex gap-2 mt-5"><button class="ex-btn primary" data-act="person" data-k="${xp.person}">처음부터 다시</button></div>` : picked ? `<div class="xp-result" id="xp-result" tabindex="-1">
                     ${sc.choices[xp.pick].result}
                     ${sc.after ? `<p class="xp-after">${sc.after}</p>` : ''}
                     ${sc.note ? `<p class="xp-note xp-memo">${sc.note}</p>` : ''}
