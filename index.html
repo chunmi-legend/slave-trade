@@ -2758,7 +2758,7 @@
            참여 코드(숫자 8자리)를 MENTI_CODE 에 넣으면 '마지막 질문' 아래에 보내기 버튼이 나타나요.
            수업마다 새 발표를 만들었다면 이 두 줄만 바꾸면 돼요. 둘 다 비워 두면 아무것도 나타나지 않아요. */
         const MENTI_URL = '';
-        const MENTI_CODE = '';
+        const MENTI_CODE = '83295080';
 
         function xpMentiHTML() {
             const url = /^https:\/\/(www\.)?menti\.com\//.test(MENTI_URL) ? MENTI_URL : (MENTI_CODE ? 'https://www.menti.com/' : '');
@@ -2782,7 +2782,12 @@
             // 새 창은 클릭 직후에 열어야 막히지 않음
             const w = window.open(url, '_blank');
             if (w) w.opener = null;
-            const ok = () => { msg.textContent = w ? '복사했어요. 멘티미터 칸에 붙여 넣고 제출하세요.' : '복사했어요. 팝업이 막혔다면 menti.com에 들어가 코드를 입력하세요.'; };
+            const codeTxt = MENTI_CODE.replace(/\D/g, '').replace(/(\d{4})(?=\d)/g, '$1 ');
+            const direct = /^https:\/\/(www\.)?menti\.com\//.test(MENTI_URL);
+            const ok = () => {
+                if (!w) msg.textContent = `복사했어요. 새 창이 막혔다면 menti.com에 들어가 코드(${codeTxt})를 입력하세요.`;
+                else msg.textContent = direct ? '복사했어요. 멘티미터 칸에 붙여 넣고 제출하세요.' : `복사했어요. 열린 창에 코드(${codeTxt})를 입력한 뒤, 붙여 넣고 제출하세요.`;
+            };
             const fallback = () => {
                 const t = document.createElement('textarea');
                 t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
