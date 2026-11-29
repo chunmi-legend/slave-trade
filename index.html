@@ -1198,42 +1198,90 @@
         const SOURCES = [
             { slot: 'triangle',        // 역사 읽기 › 삼각무역 (slot 이름은 바꾸지 마세요)
               hint: '노예선의 화물 목록이나 항해 지시서, 리버풀·낭트 상인의 장부나 편지',
-              title: '',               // 사료 이름. 예) 리버풀 노예선 ○○호의 화물 목록
-              kind: '글',              // '글' 또는 '그림'
-              author: '',              // 쓴 사람·만든 사람
-              year: '',                // 만든 해. 예) 1789
-              from: '',                // 원제·책 이름·소장처
-              text: '',                // 학생이 읽을 번역문 (줄바꿈은 \n)
-              original: '',            // 원문 (선택)
-              translator: '',          // 번역한 사람·참고한 번역본 (선택)
-              image: '',               // 그림 경로 (선택). 예) ./images/sources/brookes.jpg
-              imageAlt: '',            // 그림이 무엇을 보여 주는지 한 줄 설명
-              credit: '',              // 그림 출처 (그림을 넣었다면 꼭)
-              explain: '',             // 짧은 해설 (선택)
-              questions: []            // 탐구 질문. 예) ['이 목록에서 사람은 어떻게 적혀 있나요?']
-            },
+              title: '전직 노예선 선장 존 뉴턴의 증언: "배를 가득 채우는 것이 목적"',
+              kind: '글',
+              author: '존 뉴턴 (John Newton)',
+              year: '1788년',
+              from: '『아프리카 노예무역에 대한 생각』(Thoughts upon the African Slave Trade), 런던',
+              text: '우리 배들의 가장 큰 목적은 가득 채우는 것입니다. 배가 해안에 닿으면 가능한 한 많은 사람을 싣는 것이 바람직하다고 여깁니다. 100톤 남짓한 배 한 척에 실린 교역 물품은 220명에서 250명의 노예를 사들일 수 있도록 계산되어 있습니다.',
+              original: "With our ships, the great object is, to be full. When the ship is there, it is thought desirable, she should take as many as possible. The cargo of a vessel of a hundred tons, or little more, is calculated to purchase from two hundred and twenty to two hundred and fifty slaves.",
+              translator: '영어 원문(1788년)을 교육용으로 옮김',
+              image: '', imageAlt: '', credit: '',
+              explain: '존 뉴턴은 1750~1754년 영국 노예선의 선장으로 일하다가 뒤에 성직자가 되어 노예무역 폐지 운동에 참여했습니다. 찬송가 「어메이징 그레이스」의 작사가이기도 합니다. 이 글은 유럽에서 싣고 간 물건의 양을 처음부터 "몇 명의 사람을 살 수 있는가"로 계산했던 삼각무역의 구조를 보여 줍니다.',
+              questions: [
+                  '이 기록에서 노예선의 "가장 큰 목적"은 무엇인가요? 사람의 수는 무엇과 맞물려 계산되고 있나요?',
+                  '노예선 선장이었던 뉴턴이 30여 년 뒤에 이런 증언을 공개했을 때, 당시 영국 사람들에게 어떤 영향을 주었을까요?'
+              ] },
             { slot: 'middle-passage',  // 역사 읽기 › 중간 항로
               hint: '올라우다 에퀴아노 자서전(1789) 2장의 노예선 장면 / 브룩스호 도면(1788년 플리머스판, 1789년 런던판) / 노예선 선의(船醫) 알렉산더 팔콘브리지의 증언(1788)',
-              title: '', kind: '글', author: '', year: '', from: '', text: '', original: '', translator: '',
-              image: '', imageAlt: '', credit: '', explain: '', questions: [] },
+              title: '노예선 선의 팔콘브리지의 증언: 선창 안의 과밀과 절망',
+              kind: '글',
+              author: '알렉산더 팔콘브리지 (Alexander Falconbridge)',
+              year: '1788년',
+              from: '『아프리카 해안의 노예무역 보고』(An Account of the Slave Trade on the Coast of Africa), 런던',
+              text: '너무 많은 사람을 사들였기 때문에, 노예들은 서로의 몸 위에 겹쳐 누워야 할 만큼 빽빽하게 갇혔습니다. (…) 한 여성은 배에 오른 순간부터 깊은 절망에 빠져 음식도 약도 모두 거부했습니다. 통역이 무엇을 원하느냐고 묻자 그녀는 "죽는 것밖에 없다"고 답했고, 끝내 숨을 거두었습니다.',
+              original: "By purchasing so great a number, the slaves were so crowded, that they were even obliged to lie one upon another. ... A woman was dejected from the moment she came on board, and refused both food and medicine; being asked by the interpreter what she wanted, she replied, 'nothing but to die', and she did die.",
+              translator: '영어 원문(1788년)을 교육용으로 옮김. 책 속 서로 다른 두 대목을 (…)로 이어 실음',
+              image: '', imageAlt: '', credit: '',
+              explain: '팔콘브리지는 영국 노예선에서 네 차례 선의(배의 의사)로 일한 뒤, 자신이 목격한 참상을 책으로 펴내 의회 조사와 폐지 운동에 중요한 증거를 제공했습니다. 같은 시기에 나온 브룩스호 도면과 함께 읽으면, "항해 중 약 180만 명 사망"이라는 숫자가 어떤 현실을 뜻하는지 알 수 있습니다.',
+              questions: [
+                  '선장들이 공간을 넘겨서까지 사람을 빽빽하게 실은 까닭은 무엇일까요? 앞의 뉴턴 증언과 연결해 보세요.',
+                  '음식과 약을 거부한 이 여성의 행동은 체념으로 볼 수도 있고, 저항으로 볼 수도 있습니다. 여러분은 어떻게 생각하나요?'
+              ] },
             { slot: 'voice',           // 역사 읽기 › 끌려간 사람의 목소리
               hint: '에퀴아노 자서전에서 고향 마을과 납치되는 장면 (출생지 논쟁도 함께 소개하면 좋아요)',
-              title: '', kind: '글', author: '', year: '', from: '', text: '', original: '', translator: '',
-              image: '', imageAlt: '', credit: '', explain: '', questions: [] },
+              title: '올라우다 에퀴아노의 자서전: 남매가 납치되던 날',
+              kind: '글',
+              author: '올라우다 에퀴아노 (Olaudah Equiano)',
+              year: '1789년',
+              from: '『올라우다 에퀴아노의 흥미로운 이야기』(The Interesting Narrative of the Life of Olaudah Equiano), 제2장',
+              text: '어느 날 마을 어른들이 여느 때처럼 모두 일하러 나가고 나와 사랑하는 누이만 집을 지키고 있을 때, 남자 둘과 여자 하나가 담을 넘어와 순식간에 우리 둘을 붙잡았습니다. 소리치거나 저항할 틈도 주지 않고 우리 입을 막은 채 가장 가까운 숲으로 끌고 갔습니다. 그곳에서 그들은 우리 손을 묶고 밤이 될 때까지 할 수 있는 한 멀리 끌고 갔습니다.',
+              original: "One day, when all our people were gone out to their works as usual, and only I and my dear sister were left to mind the house, two men and a woman got over our walls, and in a moment seized us both, and, without giving us time to cry out, or make resistance, they stopped our mouths, and ran off with us into the nearest wood. Here they tied our hands, and continued to carry us as far as they could, till night came on...",
+              translator: '영어 원문(1789년)을 교육용으로 옮김',
+              image: '', imageAlt: '', credit: '',
+              explain: '에퀴아노는 어린 시절 겪은 납치와 누이와의 생이별, 중간 항로의 공포를 직접 글로 남겨 영국 독자들의 마음을 움직였습니다. 오늘날 역사학계에서는 세례 기록과 해군 명부를 근거로 그가 미국 사우스캐롤라이나에서 태어났을 가능성을 제기한 연구(빈센트 카레타)와, 자서전의 서아프리카 묘사가 실제 기억을 바탕으로 했다는 반론(폴 러브조이 등)이 맞서고 있습니다. 역사학자는 유명한 사료라도 다른 기록과 견주어 가며 읽습니다.',
+              questions: [
+                  '이 장면에서 남매를 납치한 사람들은 누구였을까요? 노예무역이 아프리카 안쪽 깊숙이까지 어떻게 이어져 있었는지 생각해 보세요.',
+                  '만약 에퀴아노의 어린 시절 기억 가운데 일부가 다른 사람들에게 들은 이야기라면, 이 자서전의 역사적 가치는 어떻게 달라질까요?'
+              ] },
             { slot: 'resistance',      // 역사 읽기 › 멈추지 않은 저항
               hint: '아이티 독립 선언문(1804) / 투생 루베르튀르의 포고문 / 노예선 반란 기록',
-              title: '', kind: '글', author: '', year: '', from: '', text: '', original: '', translator: '',
-              image: '', imageAlt: '', credit: '', explain: '', questions: [] },
+              title: '아이티 독립 선언문: "우리 스스로 자유로워지자"',
+              kind: '글',
+              author: '장자크 데살린 (Jean-Jacques Dessalines), 초안 부아롱토네르',
+              year: '1804년 1월 1일',
+              from: '『아이티 독립 선언문』(Acte de l\'Indépendance), 고나이브',
+              text: '우리는 감히 자유로워졌습니다. 이제 우리 스스로의 힘으로, 우리 자신을 위해 자유롭게 삽시다. (…) 어느 민족이 우리를 위해 싸워 주었습니까? 어느 민족이 우리 노동의 열매를 거두려 합니까? 승리하고도 다시 노예가 된다면 얼마나 부끄럽고 어이없는 일입니까.',
+              original: "Nous avons osé être libres, osons l'être par nous-mêmes et pour nous-mêmes. ... Quel peuple a combattu pour nous ? Quel peuple voudrait recueillir les fruits de nos travaux ? Et quelle déshonorante absurdité que de vaincre pour être esclaves.",
+              translator: '프랑스어 원문을 교육용으로 옮김',
+              image: '', imageAlt: '', credit: '',
+              explain: '1791년 프랑스 식민지 생도맹그에서 시작된 봉기는 1802년 나폴레옹이 노예제를 되살리려고 보낸 군대까지 물리치고, 1804년 1월 1일 노예였던 사람들이 세운 첫 독립국 아이티의 탄생으로 이어졌습니다. 식민지 이름 "생도맹그"를 버리고 원주민 타이노족이 부르던 이름 "아이티"를 되살린 것도 식민 지배와의 단절을 뜻했습니다.',
+              questions: [
+                  '선언문이 "승리하고도 다시 노예가 된다면 어이없는 일"이라고 강조한 배경에는 1802년 프랑스의 어떤 움직임이 있었나요?',
+                  '미국 독립 선언(1776)이나 프랑스 인권 선언(1789)과 비교할 때, 아이티 독립 선언은 "자유"를 누구의 권리로 말하고 있나요?'
+              ] },
             { slot: 'abolition',       // 역사 읽기 › 폐지까지의 긴 길
               hint: '웨지우드 메달 "나는 사람이 아닌가요, 형제가 아닌가요?"(1787) / 윌리엄 폭스의 설탕 불매 소책자(1791) / 의회 청원서',
-              title: '', kind: '그림', author: '', year: '', from: '', text: '', original: '', translator: '',
-              image: '', imageAlt: '', credit: '', explain: '', questions: [] },
+              title: '윌리엄 폭스의 설탕 불매 소책자: 소비자의 책임을 묻다',
+              kind: '글',
+              author: '윌리엄 폭스 (William Fox)',
+              year: '1791년',
+              from: '『영국 국민에게 고함』(An Address to the People of Great Britain), 서인도제도 설탕과 럼주를 삼가자는 소책자',
+              text: '우리가 그 상품을 산다면, 우리는 그 범죄에 가담하는 것입니다. 노예 상인도, 노예 주인도, 노예 감독관도 사실상 소비자의 대리인이며, 소비자가 그 상품을 얻으려고 고용한 사람으로 볼 수 있습니다. (…) 아프리카에서 끌려온 노예가 만든 설탕을 1파운드 먹을 때마다, 우리는 사람의 살 2온스를 먹는 셈이라 할 수 있습니다.',
+              original: "If we purchase the commodity, we participate in the crime. The slave dealer, the slave holder, and the slave driver are virtually the agents of the consumer, and may be considered as employed and hired by him, to procure the commodity. ... in every pound of sugar used, the produce of slaves imported from Africa, we may be considered as consuming two ounces of human flesh.",
+              translator: '영어 원문(1791년)을 교육용으로 옮김',
+              image: '', imageAlt: '', credit: '',
+              explain: '1791년 4월 영국 의회가 노예무역 폐지 법안을 부결시키자, 런던의 서적상 윌리엄 폭스는 의회 대신 시민에게 직접 호소하는 이 소책자를 펴냈습니다. 값이 아주 싸서 여러 도시에서 거듭 찍히며 널리 퍼졌고, 서인도제도 설탕 불매 운동에 불을 붙였습니다. 투표권이 없던 여성들이 특히 앞장섰습니다.',
+              questions: [
+                  '폭스는 노예무역의 책임을 노예 상인과 농장 주인뿐 아니라 누구에게까지 묻고 있나요?',
+                  '투표권이 없던 사람들이 "설탕을 사지 않는 행동"으로 목소리를 낸 것처럼, 오늘날에도 소비 선택이 사회를 바꿀 수 있을까요?'
+              ] },
             { slot: 'south-atlantic',  // 역사 읽기 › 세모만은 아니었다
               hint: '바이아 상인의 편지나 앙골라 루안다 항구 기록 / 브라질 1831년·1850년 노예무역 금지법 / 로드아일랜드 노예선 항해 기록',
               title: '', kind: '글', author: '', year: '', from: '', text: '', original: '', translator: '',
               image: '', imageAlt: '', credit: '', explain: '', questions: [] },
             { slot: 'kingdoms',        // 역사 읽기 › 아프리카의 왕국들
-              hint: '콩고 왕 아폰수 1세가 포르투갈 왕 주앙 3세에게 보낸 편지(1526) / 아산테 왕 오세이 본수와 영국 사절 듀피스의 대화(1820)',
+              hint: '아산테 왕 오세이 본수와 영국 사절 듀피스의 대화(1820) / 베냉 왕국의 남자 포로 수출 금지 기록 (아폰수 1세의 편지는 3장 아프리카 칸에 있어요)',
               title: '', kind: '글', author: '', year: '', from: '', text: '', original: '', translator: '',
               image: '', imageAlt: '', credit: '', explain: '', questions: [] },
             { slot: 'race',            // 역사 읽기 › 자유를 외친 시대
@@ -1249,9 +1297,21 @@
               title: '', kind: '글', author: '', year: '', from: '', text: '', original: '', translator: '',
               image: '', imageAlt: '', credit: '', explain: '', questions: [] },
             { slot: 'africa',          // 역사 읽기 › 아프리카에 남은 상처
-              hint: '노예무역 시기 서아프리카·중앙아프리카 인구 변화 추정 그래프 / 지금의 가나 케이프코스트성·엘미나성 사진',
-              title: '', kind: '글', author: '', year: '', from: '', text: '', original: '', translator: '',
-              image: '', imageAlt: '', credit: '', explain: '', questions: [] }
+              hint: '콩고 왕 아폰수 1세가 포르투갈 왕 주앙 3세에게 보낸 편지(1526)',
+              title: '콩고 왕 아폰수 1세가 포르투갈 왕 주앙 3세에게 보낸 편지',
+              kind: '글',
+              author: '콩고 왕 아폰수 1세 (음벰바 아 은징가)',
+              year: '1526년 7월 6일',
+              from: '포르투갈어 원문, 안토니우 브라지우 편 『아프리카 선교 사료집』(Monumenta Missionaria Africana) 제1권',
+              text: '폐하, 우리 왕국이 수많은 방식으로 무너지고 있음을 아셔야 합니다. (…) 상인들이 날마다 이 땅의 백성과 귀족·신하의 자식들, 심지어 우리의 친척까지 붙잡아 가고 있어 그 피해가 얼마나 큰지 헤아릴 수조차 없습니다. 탐나는 물건을 얻으려는 도둑과 양심 없는 자들이 이들을 붙잡기 때문입니다. (…) 폐하의 대리인들에게 이곳으로 상인도 물건도 보내지 말라고 명해 주시기를 간청합니다. 이 왕국 안에서는 노예 거래도, 노예를 내보내는 통로도 없기를 바라는 것이 우리의 뜻입니다.',
+              original: "Sir, Your Highness should know how our Kingdom is being lost in so many ways... And we cannot reckon how great the damage is, since the mentioned merchants are taking every day our natives, sons of the land and the sons of our noblemen and vassals and our relatives, because the thieves and men of bad conscience grab them wishing to have the things and wares of this Kingdom which they are ambitious of... we beg of Your Highness to help... commanding your factors that they should not send here either merchants or wares, because it is our will that in these Kingdoms there should not be any trade of slaves nor outlet for them.",
+              translator: '원본은 포르투갈어. 바질 데이비드슨의 영어 번역본(The African Past, 1964)을 교육용으로 다시 옮김',
+              image: '', imageAlt: '', credit: '',
+              explain: '아폰수 1세는 가톨릭을 받아들이고 포르투갈과 대등한 외교 관계를 맺으려 했던 콩고의 왕이었습니다. 이 편지는 노예무역이 시작된 지 얼마 되지 않아 이미 아프리카 내부의 질서와 신뢰가 무너지고 있었음을 보여 줍니다. 다만 같은 해 10월 편지에서는 불법으로 붙잡힌 자기 백성을 가려낼 심사 기구를 두겠다고 했습니다. 오늘날의 노예제 폐지론이라기보다, 왕국의 주권과 백성을 지키려는 외교적 대응이었던 것입니다. 포르투갈은 그의 요구를 받아들이지 않았습니다.',
+              questions: [
+                  '아폰수 1세가 꼽은 "백성이 붙잡혀 가는 이유"는 무엇인가요? 유럽 물건이 들어오면서 콩고 사회는 어떻게 바뀌었나요?',
+                  '이 편지를 근거로 "아프리카는 노예무역에 당하기만 했다"거나 "아프리카 왕들은 모두 노예무역을 반겼다"는 생각에 어떻게 반박할 수 있을까요?'
+              ] }
         ];
 
         // 참고문헌: text 에 한 줄로 적어요. note 는 이 자료를 어디에 썼는지 (선택)
@@ -1261,13 +1321,23 @@
         //  웹 예)       운영 기관, "페이지 제목", 주소 (확인한 날짜).
         const REFERENCES = {
             primary: [   // 1차 사료 (그 시대 사람이 남긴 기록)
-                // { text: '', note: '' },
+                { text: 'Afonso I (Mvemba a Nzinga), Letter to King João III of Portugal, 6 July 1526. In António Brásio (ed.), Monumenta Missionaria Africana, Vol. 1 (Lisbon, 1952). English trans. in Basil Davidson, The African Past (Boston: Little, Brown, 1964).', note: '역사 읽기 › 아프리카에 남은 상처 사료' },
+                { text: 'John Newton, Thoughts upon the African Slave Trade (London, 1788).', note: '역사 읽기 › 삼각무역 사료' },
+                { text: 'Alexander Falconbridge, An Account of the Slave Trade on the Coast of Africa (London, 1788).', note: '역사 읽기 › 중간 항로 사료' },
+                { text: 'Olaudah Equiano, The Interesting Narrative of the Life of Olaudah Equiano, or Gustavus Vassa, the African (London, 1789).', note: '역사 읽기 › 끌려간 사람의 목소리 사료, 체험 1' },
+                { text: 'William Fox, An Address to the People of Great Britain, on the Propriety of Abstaining from West India Sugar and Rum (London, 1791). 판마다 부제가 조금씩 다름.', note: '역사 읽기 › 폐지까지의 긴 길 사료, 체험 1(엘리자의 이야기)' },
+                { text: 'Acte de l\'Indépendance d\'Haïti (Gonaïves, 1 January 1804). English trans. in Laurent Dubois and John D. Garrigus (eds.), Slave Revolution in the Caribbean, 1789–1804: A Brief History with Documents (Boston: Bedford/St. Martin\'s, 2006).', note: '역사 읽기 › 멈추지 않은 저항 사료' },
             ],
             studies: [   // 연구서·논문 (역사학자의 책과 글)
-                // { text: '', note: '' },
+                { text: 'Eric Williams, Capitalism and Slavery (Chapel Hill: University of North Carolina Press, 1944).', note: '노예무역 자본과 산업혁명, 폐지 원인 논쟁 (나라별 명과 암, 더 넓게 보기)' },
+                { text: 'Sidney W. Mintz, Sweetness and Power: The Place of Sugar in Modern History (New York: Viking, 1985).', note: '설탕 소비의 대중화와 카리브해 농장 (체험 1·2)' },
+                { text: 'Vincent Carretta, Equiano, the African: Biography of a Self-Made Man (Athens: University of Georgia Press, 2005).', note: '에퀴아노 출생지 논쟁 (끌려간 사람의 목소리 해설)' },
+                { text: 'Marcus Rediker, The Slave Ship: A Human History (New York: Viking, 2007).', note: '노예선의 구조, 선원과 끌려간 사람들의 경험 (역사 읽기, 체험 1)' },
+                { text: 'David Eltis and David Richardson, Atlas of the Transatlantic Slave Trade (New Haven: Yale University Press, 2010).', note: '남대서양 직항로와 항해 통계 (더 넓게 보기, 교류 지도)' },
             ],
             web: [       // 데이터베이스·웹사이트
-                { text: 'SlaveVoyages, "Trans-Atlantic Slave Trade Database", https://www.slavevoyages.org', note: '국가별 운송 인원, 배에 실린·도착한·숨진 사람 수 추정치 (홈 화면, 역사 읽기, 퀴즈)' }
+                { text: 'SlaveVoyages, "Trans-Atlantic Slave Trade Database", https://www.slavevoyages.org', note: '국가별 운송 인원, 배에 실린·도착한·숨진 사람 수 추정치 (홈 화면, 역사 읽기, 퀴즈)' },
+                { text: 'UCL Department of History, "Legacies of British Slavery", https://www.ucl.ac.uk/lbs/', note: '1833년 영국 노예제 폐지법과 노예 주인 배상금 기록 (더 넓게 보기)' },
             ],
             images: [    // 그림·사진·영상 출처 (credit 을 채우면 학생 화면에 보여요)
                 { file: 'images/exchange/africa.jpg', where: '교류 지도(아프리카), 엘리자의 이야기, "노예선 브룩스호에 사람을 빽빽하게 실은 모습을 그린 도면 (1789년 런던판)"', credit: '' },
