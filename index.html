@@ -731,7 +731,7 @@
 
     <!-- 첫 방문 인트로 영상: images/intro/intro.mp4 가 있을 때만 나타나요 (만드는 법은 images/intro/README.md) -->
     <div id="intro" class="intro" hidden role="dialog" aria-label="인트로 영상">
-        <video id="intro-video" muted playsinline preload="auto"></video>
+        <video id="intro-video" playsinline preload="auto"></video>
         <p id="intro-cap" class="intro-cap" aria-live="polite"></p>
         <p class="intro-ai">AI로 생성한 영상입니다.</p>
         <div id="intro-end" class="intro-end">
@@ -3595,7 +3595,6 @@
             ],
             end: { text: '1789년 영국에서 인쇄된 노예선 브룩스호 도면. 이 배 한 척에 454명이 눕혀졌습니다.<br>이런 항해가 360여 년 동안 3만 6천 번 넘게 이어졌습니다.<small>그림: Description of a Slave Ship (London, 1789)</small>', hold: 6500 }
         };
-        const INTRO_SEEN_KEY = 'slave-trade-intro-seen';
         let introTimer = null;
 
         function playIntro() {
@@ -3607,17 +3606,39 @@
             document.getElementById('intro-sound').textContent = v.muted ? '소리 켜기' : '소리 끄기';
             box.hidden = false;
             v.currentTime = 0;
+            // 소리를 켠 채 재생을 시도하고, 브라우저가 막으면 소리 없이 재생한 뒤 첫 클릭·키 입력에 소리를 켬
+            v.muted = false;
+            const btn = document.getElementById('intro-sound');
             const pr = v.play();
-            if (pr && pr.catch) pr.catch(() => {});
+            if (pr && pr.then) pr.then(() => { btn.textContent = '소리 끄기'; }).catch(() => {
+                v.muted = true; btn.textContent = '소리 켜기';
+                v.play().catch(() => {});
+                introWaitForGesture();
+            });
+            else btn.textContent = '소리 끄기';
             document.getElementById('intro-skip').focus({ preventScroll: true });
             if (globe.ready) globe.stop();
+        }
+
+        // 브라우저가 소리 있는 자동 재생을 막았을 때: 화면을 처음 누르거나 키를 누르면 소리를 켬
+        function introWaitForGesture() {
+            const on = e => {
+                document.removeEventListener('pointerdown', on, true);
+                document.removeEventListener('keydown', on, true);
+                const v = document.getElementById('intro-video');
+                if (document.getElementById('intro').hidden || !v.muted) return;
+                if (e.target && e.target.closest && e.target.closest('#intro-skip, #intro-sound')) return;
+                v.muted = false;
+                document.getElementById('intro-sound').textContent = '소리 끄기';
+            };
+            document.addEventListener('pointerdown', on, true);
+            document.addEventListener('keydown', on, true);
         }
 
         function closeIntro() {
             const box = document.getElementById('intro'), v = document.getElementById('intro-video');
             if (box.hidden) return;
             clearTimeout(introTimer);
-            try { sessionStorage.setItem(INTRO_SEEN_KEY, '1'); } catch (e) {}
             v.pause();
             box.classList.add('out');
             setTimeout(() => { box.hidden = true; box.classList.remove('out'); }, 900);
@@ -3653,10 +3674,9 @@
                 if (!r.ok) return;
                 v.src = INTRO.src;
                 document.getElementById('intro-again').hidden = false;
-                let seen = false;
-                try { seen = sessionStorage.getItem(INTRO_SEEN_KEY) === '1'; } catch (e) {}
-                // 처음 들어왔을 때만, 홈 화면으로 들어왔을 때만, 움직임 효과를 끈 기기가 아닐 때만 자동 재생
-                if (!seen && !location.hash && !motionOff()) playIntro();
+                // 홈 화면으로 들어오거나 새로고침할 때마다 자동 재생
+                // (홈 아래 '움직임 효과 끄기'를 직접 누른 경우에만 자동 재생하지 않음)
+                if (!location.hash && motionChoice() !== 'off') playIntro();
             }).catch(() => {});
         }
 
