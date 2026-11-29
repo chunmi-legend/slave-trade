@@ -655,10 +655,9 @@
                      text-shadow: 0 1px 8px rgba(0,0,0,.9); opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .45s ease, transform .45s ease; }
         .fmv-panel.on { opacity: 1; transform: none; pointer-events: auto; }
         .fmv-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
-        .fmv-choice { display: flex; align-items: center; gap: 1rem; width: 100%; min-height: 5.2rem; padding: 1.2rem 1.4rem; text-align: left; border-radius: 16px;
+        .fmv-choice { display: flex; align-items: center; justify-content: center; gap: 1rem; width: 100%; min-height: 5.2rem; padding: 1.2rem 1.4rem; text-align: center; border-radius: 16px;
                       border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08); backdrop-filter: blur(3px); color: #fff; font: inherit; font-size: clamp(1.1rem, 2.2vw, 1.45rem); font-weight: 700; transition: border-color .2s, background .2s, transform .2s; }
         .fmv-choice:hover:not(:disabled), .fmv-choice:focus-visible { border-color: #E3C46A; background: rgba(227,196,106,.14); transform: translateX(4px); outline: none; }
-        .fmv-choice .k { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: #E3C46A; color: #0D1735; font-weight: 900; font-size: 1.15rem; }
         .fmv-choice:disabled { opacity: .55; cursor: not-allowed; }
         .fmv-choice small { display: block; margin-left: auto; font-size: .78rem; color: #E6A3AA; }
         .fmv-more { margin-top: .9rem; text-align: center; font-size: .88rem; color: #C3CADB; }
@@ -670,8 +669,7 @@
             .fmv-ctrl button { padding: .3rem .65rem; font-size: .78rem; }
             .fmv-sub { bottom: 22%; }
             .fmv-panel { padding: 3rem .8rem 1.4rem; }
-            .fmv-choice { flex-direction: column; align-items: flex-start; gap: .5rem; min-height: 0; padding: .9rem .85rem; font-size: 1.02rem; }
-            .fmv-choice .k { width: 2rem; height: 2rem; font-size: 1rem; }
+            .fmv-choice { flex-direction: column; align-items: center; gap: .5rem; min-height: 0; padding: .9rem .85rem; font-size: 1.02rem; }
         }
         .xp-menti-code { font-size: 1.15rem; letter-spacing: .06em; color: #F3D77A; }
         .xp-choices { display: flex; flex-direction: column; gap: .6rem; margin-top: .7rem; }
@@ -2934,8 +2932,8 @@
             const sc = fmvScene();
             fmvEl('fmv-video').pause();
             const btns = sc.choices.map((c, i) => c.locked
-                ? `<button class="fmv-choice" disabled><span class="k">${i + 1}</span>${c.label}<small>${c.locked}</small></button>`
-                : `<button class="fmv-choice" data-fmv="choose" data-i="${i}"><span class="k">${i + 1}</span>${c.label}</button>`).join('');
+                ? `<button class="fmv-choice" disabled>${c.label}<small>${c.locked}</small></button>`
+                : `<button class="fmv-choice" data-fmv="choose" data-i="${i}">${c.label}</button>`).join('');
             fmvPanel(`<div class="fmv-choices">${btns}</div>
                 <details class="fmv-more"><summary>장면 설명 읽기</summary><p>${sc.text}</p></details>`);
         }
