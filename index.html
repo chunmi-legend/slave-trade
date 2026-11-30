@@ -890,6 +890,40 @@
         html.motion-off .rv { opacity: 1; transform: none; transition: none; }
 
         /* ---------- 첫 방문 인트로 영상 ---------- */
+        /* 표지 */
+        .title-screen { position: fixed; inset: 0; z-index: 101; display: grid; place-items: center; overflow: hidden; color: var(--sugar);
+                        background: radial-gradient(ellipse 70% 60% at 75% 20%, rgba(200, 162, 74, .28), transparent 60%),
+                                    radial-gradient(ellipse 60% 60% at 10% 90%, rgba(178, 58, 72, .35), transparent 65%), #0A1230;
+                        transition: opacity .9s ease, visibility 0s .9s; }
+        .title-screen.out { opacity: 0; visibility: hidden; pointer-events: none; }
+        .ts-stars { position: absolute; inset: 0; opacity: .6;
+                    background-image: radial-gradient(1px 1px at 12% 22%, #fff, transparent), radial-gradient(1px 1px at 34% 78%, #fff, transparent), radial-gradient(1.5px 1.5px at 58% 14%, #F3D77A, transparent),
+                                      radial-gradient(1px 1px at 72% 62%, #fff, transparent), radial-gradient(1px 1px at 88% 34%, #fff, transparent), radial-gradient(1.5px 1.5px at 22% 52%, #FFB3BE, transparent),
+                                      radial-gradient(1px 1px at 46% 40%, #fff, transparent), radial-gradient(1px 1px at 92% 86%, #fff, transparent); }
+        .ts-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(1rem, 4vw, 4rem);
+                    width: min(92vw, 68rem); }
+        .ts-char { width: 100%; max-height: 72vh; object-fit: contain; filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)); animation: tsFloat 5s ease-in-out infinite; }
+        @keyframes tsFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+        .ts-kicker { margin: 0 0 .6rem; font-size: clamp(.85rem, 1.6vw, 1.05rem); letter-spacing: .25em; color: #E3C46A; }
+        .ts-title { margin: 0; font-family: var(--font-display); font-weight: 400 !important; font-size: clamp(3.2rem, 9vw, 7rem); line-height: 1.05; color: #FBF3E4;
+                    text-shadow: 0 0 30px rgba(243, 215, 122, .35); }
+        .ts-sub { margin: .8rem 0 0; font-family: var(--font-display); font-size: clamp(1.3rem, 3vw, 2.1rem); color: #FF8A9A; text-shadow: 0 0 22px rgba(224, 86, 106, .5); }
+        .ts-start { margin-top: 2.2rem; display: inline-flex; align-items: center; gap: .6rem; padding: .95rem 2.2rem; border-radius: 999px; border: 0; cursor: pointer;
+                    background: linear-gradient(135deg, #F3D77A, #C8A24A); color: #1B2246; font: inherit; font-weight: 700; font-size: 1.2rem;
+                    box-shadow: 0 0 0 6px rgba(227,196,106,.15), 0 14px 34px rgba(0,0,0,.45); transition: transform .2s, box-shadow .2s; }
+        .ts-start:hover, .ts-start:focus-visible { transform: translateY(-2px) scale(1.03); box-shadow: 0 0 0 8px rgba(227,196,106,.22), 0 0 30px rgba(243,215,122,.45); outline: none; }
+        .ts-note { margin: .9rem 0 0; font-size: .85rem; color: #8C97BB; }
+        html.motion-off .ts-char { animation: none; }
+        @media (max-width: 720px) {
+            .ts-inner { grid-template-columns: 1fr; text-align: center; }
+            .ts-char { max-height: 34vh; margin: 0 auto; }
+        }
+        .ts-fist { position: fixed; z-index: 104; pointer-events: none; opacity: 0; transform-origin: center; filter: drop-shadow(0 20px 30px rgba(0,0,0,.5)); }
+        .ts-flash { position: fixed; inset: 0; z-index: 105; pointer-events: none; background: radial-gradient(circle at 55% 48%, #fff, rgba(255,255,255,.75) 40%, rgba(255,240,210,.4)); }
+        .ts-cracks { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 103; pointer-events: none; }
+        .ts-cracks polyline { fill: none; stroke: rgba(255,255,255,.92); stroke-width: 1.6; stroke-linejoin: bevel; filter: drop-shadow(0 0 2px rgba(180,220,255,.8)); }
+        .ts-shards { position: fixed; inset: 0; z-index: 102; pointer-events: none; perspective: 1200px; overflow: hidden; }
+        .ts-shards .shard { position: absolute; inset: 0; transition: none; will-change: transform; backface-visibility: visible; }
         .intro { position: fixed; inset: 0; z-index: 100; background: #000; display: flex; align-items: center; justify-content: center; opacity: 1; transition: opacity .9s ease; }
         .intro[hidden] { display: none; }
         .intro.out { opacity: 0; pointer-events: none; }
@@ -920,6 +954,21 @@
     </style>
 </head>
 <body>
+
+    <!-- 첫 화면(표지): '시작하기'를 누르면 인트로 영상이 소리와 함께 재생돼요 -->
+    <div id="title-screen" class="title-screen" role="dialog" aria-label="표지">
+        <div class="ts-stars" aria-hidden="true"></div>
+        <div class="ts-inner">
+            <img class="ts-char" src="./images/title-character.png" alt="주먹을 불끈 쥔 캐릭터" onerror="this.remove()">
+            <div class="ts-text">
+                <p class="ts-kicker">대서양 노예무역의 명과 암</p>
+                <h1 class="ts-title">서양근대사</h1>
+                <p class="ts-sub">- 노예무역 과제 -</p>
+                <button type="button" class="ts-start" id="ts-start"><span aria-hidden="true">▶</span> 시작하기</button>
+                <p class="ts-note">소리를 켜고 시작하면 인트로 영상이 재생돼요.</p>
+            </div>
+        </div>
+    </div>
 
     <!-- 첫 방문 인트로 영상: images/intro/intro.mp4 가 있을 때만 나타나요 (만드는 법은 images/intro/README.md) -->
     <div id="intro" class="intro" hidden role="dialog" aria-label="인트로 영상">
@@ -4117,6 +4166,147 @@
         };
         let introTimer = null;
 
+        /* ================= 표지: 랄프의 주먹으로 화면이 깨지는 연출 =================
+           1) 랄프가 힘을 모으고  2) 주먹이 화면 쪽으로 날아와  3) 쾅! 번쩍이며 흔들리고 금이 퍼진 뒤
+           4) 표지가 유리 조각처럼 깨져 떨어지며 뒤에서 인트로 영상이 나타남 */
+        function punchSound(ctx) {
+            if (!ctx) return;
+            const t = ctx.currentTime, out = ctx.createGain();
+            out.gain.value = .9; out.connect(ctx.destination);
+            // 둔탁한 충격음
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'sine'; o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(38, t + .28);
+            g.gain.setValueAtTime(1, t); g.gain.exponentialRampToValueAtTime(.001, t + .35);
+            o.connect(g); g.connect(out); o.start(t); o.stop(t + .4);
+            // 유리가 깨지는 소리 (높은 소리만 남긴 잡음)
+            const len = ctx.sampleRate * 1.2, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+            const n = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), ng = ctx.createGain();
+            n.buffer = buf; hp.type = 'highpass'; hp.frequency.value = 2600; ng.gain.value = .55;
+            n.connect(hp); hp.connect(ng); ng.connect(out); n.start(t + .02);
+            // 유리 조각이 쨍그랑 울리는 소리
+            for (let k = 0; k < 9; k++) {
+                const s = t + .05 + Math.random() * .7, p = ctx.createOscillator(), pg = ctx.createGain();
+                p.type = 'triangle'; p.frequency.value = 2400 + Math.random() * 4200;
+                pg.gain.setValueAtTime(.0001, s); pg.gain.exponentialRampToValueAtTime(.12, s + .005); pg.gain.exponentialRampToValueAtTime(.0001, s + .18 + Math.random() * .2);
+                p.connect(pg); pg.connect(out); p.start(s); p.stop(s + .45);
+            }
+        }
+
+        // 맞은 자리를 중심으로 바퀴살과 고리로 나눈 유리 조각들
+        function shardGeometry(cx, cy, W, H) {
+            const n = 13, angles = [];
+            for (let i = 0; i < n; i++) angles.push((i + .25 + Math.random() * .5) / n * Math.PI * 2);
+            const far = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) * 1.4;
+            const radii = [0, 55, 140, 270, 460, far];
+            const P = (i, j) => {
+                if (j === 0) return [cx, cy];
+                const a = angles[(i + n) % n] + (j < radii.length - 1 ? (Math.random() - .5) * .12 : 0);
+                const r = radii[j] * (j < radii.length - 1 ? .85 + Math.random() * .3 : 1);
+                return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+            };
+            const pts = [];
+            for (let j = 0; j < radii.length; j++) { pts[j] = []; for (let i = 0; i < n; i++) pts[j][i] = P(i, j); }
+            const shards = [], cracks = [];
+            for (let j = 0; j < radii.length - 1; j++) for (let i = 0; i < n; i++) {
+                const a = pts[j][i], b = pts[j][(i + 1) % n], c = pts[j + 1][(i + 1) % n], e = pts[j + 1][i];
+                shards.push({ poly: j === 0 ? [a, c, e] : [a, b, c, e], ring: j, mid: [(a[0] + b[0] + c[0] + e[0]) / 4, (a[1] + b[1] + c[1] + e[1]) / 4] });
+            }
+            for (let i = 0; i < n; i++) cracks.push(pts.map(row => row[i]));                       // 바퀴살 금
+            for (let j = 1; j <= 3; j++) for (let i = 0; i < n; i++) if (Math.random() < .8) cracks.push([pts[j][i], pts[j][(i + 1) % n]]); // 고리 금
+            return { shards, cracks };
+        }
+
+        function runTitlePunch(onReveal, onDone) {
+            const ts = document.getElementById('title-screen'), ralph = ts.querySelector('.ts-char');
+            const W = window.innerWidth, H = window.innerHeight;
+            let audio = null;
+            try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+
+            // 주먹이 출발하는 곳: 그림 속 오른쪽 주먹 (그림 기준 가로 80%, 세로 58%)
+            const rr = ralph ? ralph.getBoundingClientRect() : { left: W * .3, top: H * .4, width: 200, height: 125 };
+            const iw = ralph && ralph.naturalWidth ? ralph.naturalWidth : 632, ih = ralph && ralph.naturalHeight ? ralph.naturalHeight : 395;
+            const sc = Math.min(rr.width / iw, rr.height / ih), dw = iw * sc, dh = ih * sc;
+            const ox = rr.left + (rr.width - dw) / 2, oy = rr.top + (rr.height - dh) / 2;
+            const fx = ox + dw * .8, fy = oy + dh * .58, fw = dw * .2;
+            const cx = W * (W < 720 ? .5 : .55), cy = H * .48;    // 주먹이 화면을 치는 곳
+
+            const fist = document.createElement('img');
+            fist.src = './images/title-fist.png'; fist.alt = ''; fist.className = 'ts-fist';
+            fist.style.width = fw + 'px'; fist.style.left = (fx - fw / 2) + 'px'; fist.style.top = (fy - fw / 2) + 'px';
+            document.body.appendChild(fist);
+
+            // 1) 힘 모으기
+            if (ralph) ralph.animate([{ transform: 'none' }, { transform: 'translateX(-14px) scale(.94) rotate(-4deg)' }], { duration: 420, easing: 'ease-out', fill: 'forwards' });
+            ts.querySelector('.ts-text').animate([{ opacity: 1 }, { opacity: .55 }], { duration: 420, fill: 'forwards' });
+            fist.animate([{ opacity: 0 }, { opacity: 0, offset: .99 }, { opacity: 1 }], { duration: 420, fill: 'forwards' });
+
+            // 2) 주먹 날리기
+            const big = Math.min(W, H) * .55 / fw;
+            setTimeout(() => {
+                if (ralph) ralph.animate([{ transform: 'translateX(-14px) scale(.94) rotate(-4deg)' }, { transform: 'translateX(30px) scale(1.12) rotate(3deg)' }], { duration: 220, easing: 'cubic-bezier(.5,0,.9,.4)', fill: 'forwards' });
+                fist.animate([
+                    { transform: 'translate(0,0) scale(1)', filter: 'blur(0)' },
+                    { transform: `translate(${cx - fx}px, ${cy - fy}px) scale(${big}) rotate(-8deg)`, filter: 'blur(2px)', offset: .85 },
+                    { transform: `translate(${cx - fx}px, ${cy - fy}px) scale(${big * .94}) rotate(-6deg)`, filter: 'blur(0)' }
+                ], { duration: 240, easing: 'cubic-bezier(.6,0,.95,.5)', fill: 'forwards' });
+            }, 420);
+
+            // 3) 쾅!
+            setTimeout(() => {
+                punchSound(audio);
+                const flash = document.createElement('div'); flash.className = 'ts-flash'; document.body.appendChild(flash);
+                flash.animate([{ opacity: .95 }, { opacity: 0 }], { duration: 380, easing: 'ease-out', fill: 'forwards' }).onfinish = () => flash.remove();
+                const geo = shardGeometry(cx, cy, W, H);
+                // 금이 퍼지는 선
+                const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                svg.setAttribute('class', 'ts-cracks'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+                svg.innerHTML = geo.cracks.map(line => `<polyline points="${line.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}"/>`).join('');
+                document.body.appendChild(svg);
+                svg.querySelectorAll('polyline').forEach(pl => {
+                    const L = pl.getTotalLength ? pl.getTotalLength() : 2000;
+                    pl.style.strokeDasharray = L; pl.style.strokeDashoffset = L;
+                    pl.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 260, easing: 'ease-out', fill: 'forwards' });
+                });
+                document.documentElement.animate([
+                    { transform: 'translate(0,0)' }, { transform: 'translate(-12px, 8px)' }, { transform: 'translate(10px, -9px)' },
+                    { transform: 'translate(-7px, -5px)' }, { transform: 'translate(5px, 6px)' }, { transform: 'translate(0,0)' }
+                ], { duration: 360, easing: 'linear' });
+
+                // 4) 깨져 떨어지기: 표지를 조각마다 복사해 잘라 냄
+                setTimeout(() => {
+                    const layer = document.createElement('div'); layer.className = 'ts-shards';
+                    const tpl = ts.cloneNode(true);
+                    tpl.removeAttribute('id'); tpl.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+                    tpl.classList.add('shard'); tpl.querySelectorAll('*').forEach(el => { el.style.animation = 'none'; });
+                    const tr = ralph ? getComputedStyle(ralph).transform : 'none';
+                    const tText = getComputedStyle(ts.querySelector('.ts-text')).opacity;
+                    geo.shards.forEach((sh, k) => {
+                        const piece = tpl.cloneNode(true);
+                        const pc = piece.querySelector('.ts-char'); if (pc) pc.style.transform = tr;
+                        const pt = piece.querySelector('.ts-text'); if (pt) pt.style.opacity = tText;
+                        piece.style.clipPath = `polygon(${sh.poly.map(p => `${p[0].toFixed(1)}px ${p[1].toFixed(1)}px`).join(',')})`;
+                        layer.appendChild(piece);
+                        const dx = sh.mid[0] - cx, dy = sh.mid[1] - cy, dl = Math.hypot(dx, dy) || 1;
+                        const push = 10 + Math.random() * 16, fall = H * (1.05 + Math.random() * .5);
+                        const delay = sh.ring * 55 + Math.random() * 90;
+                        const rz = (Math.random() - .5) * 120, rx = (Math.random() - .5) * 140, ry = (Math.random() - .5) * 140;
+                        piece.animate([
+                            { transform: 'translate(0,0)', opacity: 1 },
+                            { transform: `translate(${dx / dl * push}px, ${dy / dl * push}px)`, opacity: 1, offset: .12 },
+                            { transform: `translate(${dx / dl * push * 6 + (Math.random() - .5) * 120}px, ${fall}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)`, opacity: .2 }
+                        ], { duration: 1100 + Math.random() * 500, delay, easing: 'cubic-bezier(.45,0,.85,.55)', fill: 'forwards' });
+                    });
+                    document.body.appendChild(layer);
+                    ts.hidden = true;                              // 진짜 표지는 숨기고, 조각만 남김
+                    svg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }).onfinish = () => svg.remove();
+                    fist.animate([{ opacity: 1, transform: getComputedStyle(fist).transform }, { opacity: 0, transform: getComputedStyle(fist).transform + ' scale(1.08)' }], { duration: 200, fill: 'forwards' }).onfinish = () => fist.remove();
+                    onReveal();
+                    setTimeout(() => { layer.remove(); if (onDone) onDone(); }, 2000);
+                }, 300);
+            }, 660);
+        }
+
         function playIntro() {
             const box = document.getElementById('intro'), v = document.getElementById('intro-video');
             const cap = document.getElementById('intro-cap'), end = document.getElementById('intro-end');
@@ -4192,9 +4382,19 @@
             // 영상 파일을 바로 불러옴 (USB에서 파일을 직접 열어도 동작). 파일이 없으면 error 로 인트로가 닫힘
             v.addEventListener('loadedmetadata', () => { document.getElementById('intro-again').hidden = false; }, { once: true });
             v.src = INTRO.src;
-            // 홈 화면으로 들어오거나 새로고침할 때마다 자동 재생
-            // (홈 아래 '움직임 효과 끄기'를 직접 누른 경우에만 자동 재생하지 않음)
-            if (!location.hash && motionChoice() !== 'off') playIntro();
+            // 표지: 홈으로 들어오거나 새로고침할 때마다 보여 주고, '시작하기'를 누르면 인트로 영상을 소리와 함께 재생
+            const ts = document.getElementById('title-screen');
+            const hideTitle = () => { ts.classList.add('out'); setTimeout(() => { ts.hidden = true; }, 900); };
+            if (location.hash) { ts.hidden = true; }
+            else document.getElementById('ts-start').focus({ preventScroll: true });
+            document.getElementById('ts-start').addEventListener('click', e => {
+                e.currentTarget.disabled = true;
+                const reveal = () => { if (fmvHasIntro()) playIntro(); };
+                // 움직임 효과를 끈 경우에는 깨지는 연출 없이 바로 시작
+                if (motionOff()) { reveal(); setTimeout(hideTitle, 50); return; }
+                runTitlePunch(reveal);
+            });
+            function fmvHasIntro() { return v.getAttribute('src') && v.error == null; }
         }
 
         initApp();
