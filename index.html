@@ -918,6 +918,9 @@
             .ts-inner { grid-template-columns: 1fr; text-align: center; }
             .ts-char { max-height: 34vh; margin: 0 auto; }
         }
+        .ts-speed { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; pointer-events: none; }
+        .title-screen .ts-inner { z-index: 2; }
+        .ts-speed path { fill: rgba(255, 255, 255, .85); }
         .ts-flash { position: fixed; inset: 0; z-index: 105; pointer-events: none; background: radial-gradient(circle at 55% 48%, #fff, rgba(255,255,255,.75) 40%, rgba(255,240,210,.4)); }
         .ts-cracks { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 103; pointer-events: none; }
         .ts-cracks polyline { fill: none; stroke: rgba(255,255,255,.92); stroke-width: 1.6; stroke-linejoin: bevel; filter: drop-shadow(0 0 2px rgba(180,220,255,.8)); }
@@ -4216,6 +4219,31 @@
             return { shards, cracks };
         }
 
+        // 집중선: 화면 가장자리에서 주먹 쪽으로 모이는 가늘고 긴 쐐기들 (가운데는 비워 둠)
+        function speedLines(cx, cy, W, H) {
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('class', 'ts-speed'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+            const far = Math.hypot(W, H), inner = Math.min(W, H) * .2;
+            let d = '';
+            for (let k = 0; k < 72; k++) {
+                const a = (k + Math.random() * .8) / 72 * Math.PI * 2, w = .004 + Math.random() * .012;
+                const r1 = inner + Math.random() * Math.min(W, H) * .22;          // 선이 시작되는 곳(안쪽 끝)은 제각각
+                const p = (ang, r) => `${(cx + Math.cos(ang) * r).toFixed(1)},${(cy + Math.sin(ang) * r).toFixed(1)}`;
+                d += `M${p(a, r1)} L${p(a - w, far)} L${p(a + w, far)} Z `;
+            }
+            svg.innerHTML = `<path d="${d}"/>`;
+            const ts = document.getElementById('title-screen');
+            ts.insertBefore(svg, ts.querySelector('.ts-inner'));   // 랄프와 글씨 뒤, 배경 앞
+            // 바깥에서 안쪽으로 빨려 들어오듯 나타나고, 살짝 깜빡임
+            svg.animate([
+                { opacity: 0, transform: 'scale(1.35)' },
+                { opacity: 1, transform: 'scale(1.05)', offset: .5 },
+                { opacity: .85, transform: 'scale(1)' }
+            ], { duration: 240, easing: 'ease-out', fill: 'forwards' });
+            svg.style.transformOrigin = `${cx}px ${cy}px`;
+            return svg;
+        }
+
         function runTitlePunch(onReveal, onDone) {
             const ts = document.getElementById('title-screen'), ralph = ts.querySelector('.ts-char');
             const W = window.innerWidth, H = window.innerHeight;
@@ -4250,7 +4278,9 @@
                     { transform: `${T0} translate(${cx - fx}px, ${cy - fy}px) scale(${big * .55}) rotate(4deg)`, filter: 'blur(1.5px)', offset: .6 },
                     { transform: `${T0} translate(${cx - fx}px, ${cy - fy}px) scale(${big}) rotate(2deg)`, filter: 'blur(0)' }
                 ], { duration: 240, easing: 'cubic-bezier(.55,0,.95,.45)', fill: 'forwards' });
+                speed = speedLines(cx, cy, W, H);   // 만화처럼 주먹 둘레에서 터져 나오는 집중선
             }, 420);
+            let speed = null;
 
             // 3) 쾅!
             setTimeout(() => {
@@ -4278,6 +4308,7 @@
                     const layer = document.createElement('div'); layer.className = 'ts-shards';
                     const tpl = ts.cloneNode(true);
                     tpl.removeAttribute('id'); tpl.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+                    tpl.querySelectorAll('.ts-speed').forEach(el => el.remove());
                     tpl.classList.add('shard'); tpl.querySelectorAll('*').forEach(el => { el.style.animation = 'none'; });
                     const tr = ralph ? getComputedStyle(ralph).transform : 'none';
                     const tText = getComputedStyle(ts.querySelector('.ts-text')).opacity;
@@ -4299,6 +4330,7 @@
                     });
                     document.body.appendChild(layer);
                     ts.hidden = true;                              // 진짜 표지는 숨기고, 조각만 남김
+                    if (speed) speed.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: 'forwards' }).onfinish = () => speed.remove();
                     svg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }).onfinish = () => svg.remove();
                     onReveal();
                     setTimeout(() => { layer.remove(); if (onDone) onDone(); }, 2000);
