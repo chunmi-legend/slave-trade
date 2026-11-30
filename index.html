@@ -918,7 +918,7 @@
             .ts-inner { grid-template-columns: 1fr; text-align: center; }
             .ts-char { max-height: 34vh; margin: 0 auto; }
         }
-        .ts-fist { position: fixed; z-index: 104; pointer-events: none; opacity: 0; transform-origin: center; filter: drop-shadow(0 20px 30px rgba(0,0,0,.5)); }
+        .ts-fist { position: fixed; z-index: 104; pointer-events: none; transform-origin: center; filter: drop-shadow(0 20px 30px rgba(0,0,0,.5)); }
         .ts-flash { position: fixed; inset: 0; z-index: 105; pointer-events: none; background: radial-gradient(circle at 55% 48%, #fff, rgba(255,255,255,.75) 40%, rgba(255,240,210,.4)); }
         .ts-cracks { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 103; pointer-events: none; }
         .ts-cracks polyline { fill: none; stroke: rgba(255,255,255,.92); stroke-width: 1.6; stroke-linejoin: bevel; filter: drop-shadow(0 0 2px rgba(180,220,255,.8)); }
@@ -4223,32 +4223,44 @@
             let audio = null;
             try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
 
-            // 주먹이 출발하는 곳: 그림 속 오른쪽 주먹 (그림 기준 가로 80%, 세로 58%)
+            // 둥둥 떠 있던 움직임을 지금 자리에서 멈춤
+            let ty = 0;
+            if (ralph) { const m = new DOMMatrix(getComputedStyle(ralph).transform); ty = m.m42 || 0; ralph.style.animation = 'none'; ralph.style.transform = `translateY(${ty}px)`; }
+            const T0 = `translateY(${ty}px)`;
+            // 주먹이 출발하는 곳: 그림 속 오른쪽 주먹 자리 (주먹 그림은 원본 632×395 그림의 (430, 174)에서 오려 낸 134×142 조각)
             const rr = ralph ? ralph.getBoundingClientRect() : { left: W * .3, top: H * .4, width: 200, height: 125 };
             const iw = ralph && ralph.naturalWidth ? ralph.naturalWidth : 632, ih = ralph && ralph.naturalHeight ? ralph.naturalHeight : 395;
             const sc = Math.min(rr.width / iw, rr.height / ih), dw = iw * sc, dh = ih * sc;
             const ox = rr.left + (rr.width - dw) / 2, oy = rr.top + (rr.height - dh) / 2;
-            const fx = ox + dw * .8, fy = oy + dh * .58, fw = dw * .2;
+            const fl = ox + 430 * sc, ft = oy + 174 * sc, fw = 134 * sc;
             const cx = W * (W < 720 ? .5 : .55), cy = H * .48;    // 주먹이 화면을 치는 곳
 
+            // 본체 그림을 '주먹 없는 그림'으로 바꾸고, 같은 자리에 따로 움직이는 주먹을 겹쳐 둠 (겉보기는 그대로)
             const fist = document.createElement('img');
             fist.src = './images/title-fist.png'; fist.alt = ''; fist.className = 'ts-fist';
-            fist.style.width = fw + 'px'; fist.style.left = (fx - fw / 2) + 'px'; fist.style.top = (fy - fw / 2) + 'px';
+            Object.assign(fist.style, { width: fw + 'px', left: fl + 'px', top: ft + 'px', opacity: 1,
+                transformOrigin: `${rr.left + rr.width / 2 - fl}px ${rr.top + rr.height / 2 - ft}px` });   // 본체와 같은 중심으로 함께 움직이게
             document.body.appendChild(fist);
+            if (ralph) ralph.src = './images/title-character-nofist.png';
 
-            // 1) 힘 모으기
-            if (ralph) ralph.animate([{ transform: 'none' }, { transform: 'translateX(-14px) scale(.94) rotate(-4deg)' }], { duration: 420, easing: 'ease-out', fill: 'forwards' });
+            // 1) 힘 모으기: 본체와 주먹이 함께 뒤로
+            const WIND = 'translateX(-14px) scale(.94) rotate(-4deg)';
+            if (ralph) ralph.animate([{ transform: T0 }, { transform: `${T0} ${WIND}` }], { duration: 420, easing: 'ease-out', fill: 'forwards' });
+            fist.animate([{ transform: 'none' }, { transform: WIND }], { duration: 420, easing: 'ease-out', fill: 'forwards' });
             ts.querySelector('.ts-text').animate([{ opacity: 1 }, { opacity: .55 }], { duration: 420, fill: 'forwards' });
-            fist.animate([{ opacity: 0 }, { opacity: 0, offset: .99 }, { opacity: 1 }], { duration: 420, fill: 'forwards' });
 
-            // 2) 주먹 날리기
-            const big = Math.min(W, H) * .55 / fw;
+            // 2) 주먹 날리기: 지금 자리에서 떨어져 나와 화면 쪽으로
             setTimeout(() => {
-                if (ralph) ralph.animate([{ transform: 'translateX(-14px) scale(.94) rotate(-4deg)' }, { transform: 'translateX(30px) scale(1.12) rotate(3deg)' }], { duration: 220, easing: 'cubic-bezier(.5,0,.9,.4)', fill: 'forwards' });
+                if (ralph) ralph.animate([{ transform: `${T0} ${WIND}` }, { transform: `${T0} translateX(30px) scale(1.12) rotate(3deg)` }], { duration: 220, easing: 'cubic-bezier(.5,0,.9,.4)', fill: 'forwards' });
+                const r = fist.getBoundingClientRect();
+                fist.getAnimations().forEach(a => a.cancel());
+                Object.assign(fist.style, { left: (r.left + r.width / 2 - fw / 2) + 'px', top: (r.top + r.height / 2 - fw * 142 / 134 / 2) + 'px', transformOrigin: 'center' });
+                const mx = r.left + r.width / 2, my = r.top + r.height / 2;
+                const big = Math.min(W, H) * .55 / fw;
                 fist.animate([
-                    { transform: 'translate(0,0) scale(1)', filter: 'blur(0)' },
-                    { transform: `translate(${cx - fx}px, ${cy - fy}px) scale(${big}) rotate(-8deg)`, filter: 'blur(2px)', offset: .85 },
-                    { transform: `translate(${cx - fx}px, ${cy - fy}px) scale(${big * .94}) rotate(-6deg)`, filter: 'blur(0)' }
+                    { transform: 'translate(0,0) scale(.94) rotate(-4deg)', filter: 'blur(0)' },
+                    { transform: `translate(${cx - mx}px, ${cy - my}px) scale(${big}) rotate(-8deg)`, filter: 'blur(2px)', offset: .85 },
+                    { transform: `translate(${cx - mx}px, ${cy - my}px) scale(${big * .94}) rotate(-6deg)`, filter: 'blur(0)' }
                 ], { duration: 240, easing: 'cubic-bezier(.6,0,.95,.5)', fill: 'forwards' });
             }, 420);
 
@@ -4382,6 +4394,7 @@
             // 영상 파일을 바로 불러옴 (USB에서 파일을 직접 열어도 동작). 파일이 없으면 error 로 인트로가 닫힘
             v.addEventListener('loadedmetadata', () => { document.getElementById('intro-again').hidden = false; }, { once: true });
             v.src = INTRO.src;
+            ['./images/title-character-nofist.png', './images/title-fist.png'].forEach(src => { const im = new Image(); im.src = src; });
             // 표지: 홈으로 들어오거나 새로고침할 때마다 보여 주고, '시작하기'를 누르면 인트로 영상을 소리와 함께 재생
             const ts = document.getElementById('title-screen');
             const hideTitle = () => { ts.classList.add('out'); setTimeout(() => { ts.hidden = true; }, 900); };
