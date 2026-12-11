@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>교사용 안내 · 집에서 먼저 보는 노예 무역</title>
+    <meta name="robots" content="noindex">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        :root {
+            --bg: #0B1233; --panel: #131D45; --panel-2: #18245A; --rule: #2E3D72;
+            --text: #EEF0F4; --soft: #CDD3E2; --muted: #A7B0C8;
+            --brass: #E3C46A; --brass-2: #C8A24A; --madder: #E0566A; --teal: #5FD3C0; --blue: #7FA8FF;
+            --font-body: 'Gowun Batang', 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', serif;
+            --font-display: 'Song Myung', 'Gowun Batang', 'Batang', serif;
+        }
+        html { -webkit-text-size-adjust: 100%; }
+        body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.8; word-break: keep-all; overflow-wrap: break-word; }
+        a { color: var(--brass); }
+        .wrap { max-width: 60rem; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
+
+        .bar { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: space-between; align-items: center; margin-bottom: 2.2rem; }
+        .bar a, .bar button { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem 1rem; border-radius: 999px; border: 1px solid var(--rule);
+                              background: var(--panel); color: var(--text); font: inherit; font-size: .9rem; text-decoration: none; cursor: pointer; }
+        .bar a:hover, .bar button:hover { border-color: var(--brass); }
+
+        header .tag { display: inline-block; padding: .2rem .75rem; border-radius: 999px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; color: #1B2246;
+                      background: linear-gradient(135deg, #F3D77A, var(--brass-2)); }
+        header h1 { margin: .8rem 0 .4rem; font-family: var(--font-display); font-weight: 400; font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.2; }
+        header h1 small { display: block; font-size: .5em; color: var(--brass); }
+        header p { margin: 0; color: var(--soft); max-width: 44rem; }
+        .meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; margin-top: 1.6rem; }
+        .meta div { padding: .8rem 1rem; border-radius: 12px; background: var(--panel); border: 1px solid var(--rule); }
+        .meta dt { font-size: .78rem; color: var(--muted); }
+        .meta dd { margin: .1rem 0 0; font-weight: 700; }
+
+        section { margin-top: 3.2rem; }
+        h2 { display: flex; align-items: baseline; gap: .7rem; margin: 0 0 1rem; font-family: var(--font-display); font-weight: 400; font-size: 1.75rem; line-height: 1.3; }
+        h2 .n { font-size: 1rem; color: var(--brass); font-family: var(--font-body); font-weight: 700; }
+        h3 { margin: 1.6rem 0 .5rem; font-size: 1.08rem; color: var(--brass); }
+        p { margin: 0 0 .9rem; color: var(--soft); }
+        ul, ol { margin: 0 0 1rem; padding-left: 1.3rem; color: var(--soft); }
+        li + li { margin-top: .3rem; }
+        b, strong { color: var(--text); }
+
+        /* 흐름도 */
+        .flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; gap: .6rem; margin: 1.2rem 0 1.4rem; }
+        .step { padding: 1rem 1.1rem; border-radius: 14px; background: var(--panel); border: 1px solid var(--rule); border-top: 3px solid var(--c); }
+        .step small { display: block; font-size: .78rem; color: var(--c); font-weight: 700; letter-spacing: .06em; }
+        .step b { display: block; margin: .15rem 0 .35rem; font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; }
+        .step span { display: block; font-size: .9rem; line-height: 1.65; color: var(--soft); }
+        .arrow { align-self: center; color: var(--muted); font-size: 1.4rem; }
+        .split { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+        .split > div { padding: 1rem 1.1rem; border-radius: 14px; background: var(--panel); border: 1px solid var(--rule); }
+        .split h3 { margin-top: 0; }
+        .split ul { margin: 0; }
+
+        .goals { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+        .goals li { counter-increment: g; position: relative; padding: .8rem 1rem .8rem 3.2rem; border-radius: 12px; background: var(--panel); border: 1px solid var(--rule); color: var(--text); }
+        .goals li + li { margin-top: .5rem; }
+        .goals li::before { content: counter(g); position: absolute; left: 1rem; top: .85rem; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%;
+                            border: 1px solid var(--brass); color: var(--brass); font-family: var(--font-display); }
+
+        /* 표 */
+        .table { width: 100%; overflow-x: auto; border-radius: 14px; border: 1px solid var(--rule); }
+        table { width: 100%; border-collapse: collapse; font-size: .92rem; min-width: 40rem; }
+        th, td { padding: .75rem .85rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+        th { background: var(--panel-2); color: var(--brass); font-weight: 700; white-space: nowrap; }
+        td { background: var(--panel); color: var(--soft); line-height: 1.65; }
+        tr:last-child td { border-bottom: 0; }
+        td.ch { white-space: nowrap; color: var(--text); font-weight: 700; }
+        td.ch i { font-style: normal; display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; margin-right: .4rem; border-radius: 50%;
+                  font-family: var(--font-display); font-weight: 400; color: var(--c); border: 1px solid var(--c); }
+        td.t { white-space: nowrap; }
+        .pill { display: inline-block; padding: .05rem .5rem; margin: .1rem .15rem .1rem 0; border-radius: 999px; font-size: .78rem; color: var(--brass); border: 1px solid rgba(227,196,106,.5); white-space: nowrap; }
+        .total { margin-top: .6rem; font-size: .88rem; color: var(--muted); }
+
+        /* 예습 완료 화면 설명 */
+        .done-map { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6rem; margin: 1rem 0 1.2rem; }
+        .done-map div { padding: .8rem .85rem; border-radius: 12px; background: var(--panel); border: 1px solid var(--rule); font-size: .88rem; line-height: 1.6; color: var(--soft); }
+        .done-map b { display: block; margin-bottom: .2rem; color: var(--brass); }
+
+        /* 수업 흐름 */
+        .lesson { position: relative; margin: 1rem 0 0; padding: 0; list-style: none; }
+        .lesson > li { position: relative; display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: 1.1rem 1.2rem; border-radius: 14px; background: var(--panel); border: 1px solid var(--rule); border-left: 4px solid var(--c); }
+        .lesson > li + li { margin-top: .7rem; }
+        .lesson .when b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; color: var(--c); }
+        .lesson .when span { font-size: .85rem; color: var(--muted); }
+        .lesson h3 { margin: 0 0 .35rem; color: var(--text); font-size: 1.05rem; }
+        .lesson p, .lesson ul { margin: 0 0 .4rem; font-size: .93rem; }
+        .lesson .use { font-size: .85rem; color: var(--muted); }
+
+        .checks { margin: 0; padding: 0; list-style: none; }
+        .checks li { position: relative; padding-left: 1.8rem; }
+        .checks li::before { content: ''; position: absolute; left: 0; top: .35rem; width: 1.05rem; height: 1.05rem; border-radius: 4px; border: 1.5px solid var(--brass); }
+        .note { padding: 1rem 1.2rem; border-radius: 14px; background: rgba(224, 86, 106, .08); border: 1px solid rgba(224, 86, 106, .4); }
+        .note p:last-child, .note ul:last-child { margin-bottom: 0; }
+        .menti { font-family: var(--font-display); font-size: 1.15em; color: var(--brass); letter-spacing: .05em; }
+        footer { margin-top: 3.5rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); font-size: .85rem; color: var(--muted); }
+
+        @media screen and (max-width: 760px) {
+            .meta { grid-template-columns: 1fr 1fr; }
+            .flow { grid-template-columns: 1fr; }
+            .arrow { justify-self: center; transform: rotate(90deg); }
+            .split { grid-template-columns: 1fr; }
+            .done-map { grid-template-columns: 1fr 1fr; }
+            .lesson > li { grid-template-columns: 1fr; gap: .3rem; }
+        }
+
+        /* 인쇄: 흰 종이에 검은 글씨 */
+        @media print {
+            :root { --bg: #fff; --panel: #fff; --panel-2: #F3EFE3; --rule: #C9CDD8; --text: #111; --soft: #222; --muted: #555; --brass: #8A6A12; }
+            body { font-size: 10.5pt; }
+            .bar { display: none; }
+            .wrap { padding: 0; max-width: none; }
+            section { margin-top: 1.6rem; break-inside: auto; }
+            .step, .lesson > li, .goals li, .done-map div, .meta div, tr { break-inside: avoid; }
+            .table { overflow: visible; }
+            table { min-width: 0; }
+            header .tag { color: #111; background: #F3D77A; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .note { background: #fff; }
+            a { color: #111; text-decoration: none; }
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <nav class="bar" aria-label="페이지 도구">
+        <a href="./index.html">← 학생 화면 열기</a>
+        <button type="button" onclick="window.print()">🖨 인쇄하기 / PDF로 저장</button>
+    </nav>
+
+    <header>
+        <span class="tag">교사용 안내</span>
+        <h1><small>플립러닝 예습 사이트</small>집에서 먼저 보는 노예 무역</h1>
+        <p>이 사이트는 <b>대면 수업 전에 학생이 집에서 혼자 학습하는 예습 자료</b>입니다. 학생은 사이트에서 사실과 구조를 먼저 익히고, 교실에서는 그 이해를 바탕으로 판단하고 토론합니다. 이 페이지는 사이트의 구성과 예습 확인 방법, 이어지는 대면 수업의 흐름을 정리한 것입니다.</p>
+        <dl class="meta">
+            <div><dt>대상</dt><dd>중학교 2학년 역사</dd></div>
+            <div><dt>주제</dt><dd>대서양 노예무역의 명과 암</dd></div>
+            <div><dt>예습</dt><dd>가정에서 약 45분</dd></div>
+            <div><dt>대면 수업</dt><dd>1차시 (45분)</dd></div>
+        </dl>
+    </header>
+
+    <section aria-labelledby="s1">
+        <h2 id="s1"><span class="n">01</span>이 사이트의 역할</h2>
+        <div class="flow">
+            <div class="step" style="--c: var(--blue)">
+                <small>수업 전 · 집</small>
+                <b>사이트로 예습</b>
+                <span>1장부터 6장까지 차례로 보고, 퀴즈를 풀어 예습 완료 화면을 엽니다.</span>
+            </div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="step" style="--c: var(--brass)">
+                <small>수업 전날까지 · LMS</small>
+                <b>예습 완료 제출</b>
+                <span>이름·점수·체크리스트·질문이 담긴 완료 화면을 스크린샷으로 올립니다. 멘티미터에도 생각을 보냅니다.</span>
+            </div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="step" style="--c: var(--madder)">
+                <small>수업 시간 · 교실</small>
+                <b>대면 수업</b>
+                <span>제출된 질문과 응답으로 시작해, 모둠 토론으로 판단과 성찰을 이어 갑니다.</span>
+            </div>
+        </div>
+        <div class="split">
+            <div>
+                <h3>집에서 (사이트)</h3>
+                <ul>
+                    <li>삼각무역의 구조와 규모를 <b>이해</b>한다.</li>
+                    <li>나라별 번영과 그 뒤의 고통을 <b>사실로 확인</b>한다.</li>
+                    <li>끌려간 사람이 남긴 기록을 <b>읽는다</b>.</li>
+                </ul>
+            </div>
+            <div>
+                <h3>교실에서 (대면 수업)</h3>
+                <ul>
+                    <li>노예무역의 책임이 누구에게 있는지 <b>판단</b>한다.</li>
+                    <li>개인의 선택과 사회 구조의 관계를 <b>토론</b>한다.</li>
+                    <li>오늘날 우리 삶과의 연결을 <b>성찰</b>한다.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section aria-labelledby="s2">
+        <h2 id="s2"><span class="n">02</span>예습 학습 목표</h2>
+        <p>사이트 홈 화면에도 같은 목표가 제시되어 있습니다.</p>
+        <ol class="goals">
+            <li>삼각무역의 뱃길을 따라가며 노예무역이 어떤 구조로 이익을 남겼는지 설명할 수 있다.</li>
+            <li>노예무역이 유럽 나라들에 가져온 번영(명)과 끌려간 사람들의 고통(암)을 연결해 말할 수 있다.</li>
+            <li>에퀴아노의 기록을 읽고 끌려간 사람의 시선에서 노예무역을 바라볼 수 있다.</li>
+        </ol>
+    </section>
+
+    <section aria-labelledby="s3">
+        <h2 id="s3"><span class="n">03</span>장별 구성</h2>
+        <div class="table">
+            <table>
+                <thead><tr><th>장</th><th>학생이 하는 것</th><th>목표</th><th>예상 시간</th><th>수업에서 이어지는 곳</th></tr></thead>
+                <tbody>
+                    <tr><td class="ch"><i style="--c:#7FA8FF">1</i>큰 그림 보기</td>
+                        <td>세 대륙 사이의 뱃길을 지도에서 따라가고, 370년 동안의 노예선 항해 3만여 번을 타임랩스로 봅니다.</td>
+                        <td><span class="pill">목표 1</span></td><td class="t">5분</td><td>도입: 퀴즈 오답 확인</td></tr>
+                    <tr><td class="ch"><i style="--c:#E3C46A">2</i>나라별 명과 암</td>
+                        <td>포르투갈·스페인·영국·프랑스·네덜란드 다섯 나라의 번영(명)과 그 뒤의 고통(암)을 사진·영상·항구 지도로 비교합니다.</td>
+                        <td><span class="pill">목표 2</span></td><td class="t">10분</td><td>전개 1: 책임 토론의 근거</td></tr>
+                    <tr><td class="ch"><i style="--c:#E0566A">3</i>끌려간 사람들의 시선</td>
+                        <td>올라우다 에퀴아노의 자서전 발췌로 삼각무역, 중간 항로, 폐지까지의 과정을 읽습니다.</td>
+                        <td><span class="pill">목표 3</span></td><td class="t">10분</td><td>전개 1: 책임 토론의 근거</td></tr>
+                    <tr><td class="ch"><i style="--c:#F08A5D">4</i>더 넓게 보기</td>
+                        <td>세모 바깥의 뱃길(브라질·미국), 아프리카 왕국들의 역할, 노예제를 떠받친 사상·경제·종교의 힘을 살펴봅니다.</td>
+                        <td><span class="pill">심화</span></td><td class="t">7분</td><td>전개 1: 책임의 범위 넓히기</td></tr>
+                    <tr><td class="ch"><i style="--c:#5FD3C0">5</i>토머스의 항해</td>
+                        <td>1788년 리버풀의 열다섯 살 견습 선원이 되어 선택을 이어 가는 실사 영상 이야기와 교류 체험실(설탕 한 숟가락의 여행)을 합니다. 마지막 질문에 대한 생각을 멘티미터로 보냅니다.</td>
+                        <td><span class="pill">목표 2</span><span class="pill">목표 3</span></td><td class="t">10분</td><td>도입: 멘티미터 응답<br>전개 2: 토머스의 선택</td></tr>
+                    <tr><td class="ch"><i style="--c:#C79BFF">6</i>정리하기</td>
+                        <td>확인 퀴즈 8문항을 풀고, 예습 완료 화면에서 체크리스트와 질문을 작성해 스크린샷으로 제출합니다.</td>
+                        <td><span class="pill">전체</span></td><td class="t">5분</td><td>도입·정리: 학생 질문</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="total">합계 약 45분. 예상 시간은 영상과 읽기 분량을 기준으로 잡은 것입니다.</p>
+    </section>
+
+    <section aria-labelledby="s4">
+        <h2 id="s4"><span class="n">04</span>예습 확인 방법</h2>
+        <p>학생이 퀴즈를 마치면 <b>예습 완료 화면</b>이 나옵니다. 학생은 이 화면을 스크린샷으로 찍어 LMS에 올립니다. 화면에는 다음이 담깁니다.</p>
+        <div class="done-map">
+            <div><b>이름</b>학생이 직접 입력합니다.</div>
+            <div><b>완료 시각</b>예습을 마친 날짜와 시각이 자동으로 찍힙니다.</div>
+            <div><b>퀴즈 점수</b>8문항 중 맞힌 수가 표시됩니다.</div>
+            <div><b>자기 점검</b>할 수 있다고 생각하는 항목 4개에 학생이 체크합니다.</div>
+            <div><b>질문</b>수업 시간에 묻고 싶은 질문을 적습니다.</div>
+        </div>
+        <h3>수업 전에 교사가 할 일</h3>
+        <ul class="checks">
+            <li>LMS 제출물을 훑어보고 <b>퀴즈 점수가 낮은 학생</b>과 <b>체크가 비어 있는 항목</b>을 파악합니다. 체크가 가장 적은 항목은 수업 도입에서 짧게 다시 짚습니다.</li>
+            <li>학생 질문을 모아 <b>비슷한 것끼리 묶고</b>, 도입에서 소개할 질문 2~3개와 정리에서 답할 질문을 고릅니다.</li>
+            <li>멘티미터(참여 코드 <span class="menti">8329 5080</span>)의 "공정한 교류" 응답을 미리 확인하고, 발표 화면을 수업에 띄울 수 있게 준비합니다.</li>
+        </ul>
+    </section>
+
+    <section aria-labelledby="s5">
+        <h2 id="s5"><span class="n">05</span>대면 수업 흐름 (45분)</h2>
+        <ol class="lesson">
+            <li style="--c: var(--blue)">
+                <div class="when"><b>도입</b><span>8분</span></div>
+                <div>
+                    <h3>우리 반은 무엇을 궁금해했나</h3>
+                    <ul>
+                        <li>멘티미터 화면으로 "공정한 교류란 무엇인가"에 대한 반 전체 응답을 함께 봅니다.</li>
+                        <li>예습 완료 화면에 적힌 학생 질문 2~3개를 소개하고, 오늘 수업이 그 질문에 어떻게 답할지 예고합니다.</li>
+                        <li>퀴즈에서 많이 틀린 문항과 체크가 적었던 항목을 짧게 확인합니다.</li>
+                    </ul>
+                    <p class="use">사이트 활용: 6장 예습 완료 화면, 5장 멘티미터</p>
+                </div>
+            </li>
+            <li style="--c: var(--brass)">
+                <div class="when"><b>전개 1</b><span>15분</span></div>
+                <div>
+                    <h3>모둠 토론: 노예무역의 책임은 누구에게 있는가</h3>
+                    <ul>
+                        <li>모둠마다 한 주체를 맡습니다: 유럽의 상인과 국가 / 아프리카의 왕국 / 설탕을 소비한 유럽 사람들 / 노예제를 정당화한 사상과 종교.</li>
+                        <li>2·3·4장에서 맡은 주체의 책임을 보여 주는 근거를 두 가지씩 찾아 발표합니다.</li>
+                        <li>"한 주체만의 책임이었나, 서로 맞물린 구조였나"로 토론을 모읍니다.</li>
+                    </ul>
+                    <p class="use">사이트 활용: 2장 나라별 명과 암, 3장 에퀴아노의 기록, 4장 아프리카 왕국·세 가지 힘</p>
+                </div>
+            </li>
+            <li style="--c: var(--teal)">
+                <div class="when"><b>전개 2</b><span>14분</span></div>
+                <div>
+                    <h3>토머스의 선택 되돌아보기</h3>
+                    <ul>
+                        <li>학생들이 이야기에서 토머스에게 어떤 길을 고르게 했는지 손을 들어 확인합니다.</li>
+                        <li>"어떤 일을 찾아도 노예무역과 이어져 있었다"는 장면을 함께 떠올리며, 개인이 구조 안에서 할 수 있었던 선택은 무엇이었는지 이야기합니다.</li>
+                        <li>실제로 노예무역에 맞섰던 사람들(폐지 운동, 아이티 혁명)과 연결합니다.</li>
+                    </ul>
+                    <p class="use">사이트 활용: 5장 토머스의 항해, 3장 폐지까지의 긴 길</p>
+                </div>
+            </li>
+            <li style="--c: var(--madder)">
+                <div class="when"><b>정리</b><span>8분</span></div>
+                <div>
+                    <h3>오늘 우리 곁의 대서양</h3>
+                    <ul>
+                        <li>도입에서 소개한 학생 질문으로 돌아가 답을 정리합니다.</li>
+                        <li>설탕·커피·음악처럼 오늘날까지 이어진 대서양 교류의 흔적을 떠올리고, "누군가의 명은 다른 누군가의 암 위에 세워졌다"는 문장에 대한 자기 생각을 한 줄로 씁니다.</li>
+                    </ul>
+                    <p class="use">사이트 활용: 홈 화면 문장, 5장 교류 체험실</p>
+                </div>
+            </li>
+        </ol>
+    </section>
+
+    <section aria-labelledby="s6">
+        <h2 id="s6"><span class="n">06</span>운영할 때 알아 둘 점</h2>
+        <div class="note">
+            <ul>
+                <li><b>예습 안내:</b> LMS 과제에 사이트 주소와 제출 마감(수업 전날)을 함께 올립니다. 처음 화면에서 <b>소리를 켜고</b> 시작하면 인트로 영상이 재생된다는 점도 알려 주세요.</li>
+                <li><b>기기:</b> 컴퓨터와 휴대폰 모두에서 볼 수 있습니다. 예습 완료 화면은 한 화면에 담기도록 만들어 스크린샷 한 장으로 제출할 수 있습니다.</li>
+                <li><b>개인 정보:</b> 이름, 체크리스트, 질문은 학생 기기의 브라우저에만 남고 서버로 보내지지 않습니다. 교사는 LMS에 올라온 스크린샷으로만 확인합니다.</li>
+                <li><b>내용 수준:</b> 노예선과 농장의 참상을 다루므로, 묘사는 중학생 수준에 맞춰 기록 발췌와 통계 중심으로 구성했습니다. 수업에서도 고통을 자극적으로 다루기보다 사람의 시선과 책임에 초점을 둡니다.</li>
+                <li><b>다시 보기:</b> 학생이 퀴즈를 다시 풀면 예습 완료 화면도 새로 나옵니다. 이름과 질문은 같은 기기에서 그대로 남아 있습니다.</li>
+            </ul>
+        </div>
+    </section>
+
+    <footer>
+        학생용 사이트: <a href="./index.html">집에서 먼저 보는 노예 무역</a> · 참고문헌과 그림 출처는 학생용 사이트 홈 화면 아래 "참고문헌과 그림 출처"에 있습니다.
+    </footer>
+</div>
+</body>
+</html>
