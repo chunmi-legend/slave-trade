@@ -509,7 +509,12 @@
         .done-top { text-align: center; }
         .done-badge { display: inline-block; padding: .3rem .9rem; border-radius: 99px; font-weight: 700; font-size: .9rem; color: #1B2246; background: linear-gradient(135deg, #F3D77A, #C8A24A); }
         .done-title { margin: .7rem 0 .2rem; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.25; color: var(--sugar); }
-        .done-time { margin: 0; font-size: .85rem; color: #AEB7D2; }
+        .done-time, .reading .done-time { margin: 0; font-size: .85rem; color: #AEB7D2; }
+        .done-name { display: inline-flex; align-items: center; gap: .6rem; margin-top: .8rem; font-weight: 700; color: #E3C46A; }
+        .done-name input { width: min(14rem, 52vw); padding: .45rem .8rem; border-radius: 8px; border: 1px solid rgba(227, 196, 106, .6); background: rgba(5, 10, 31, .6);
+                           color: #FBF3E4; font: inherit; font-size: 1.05rem; font-weight: 700; text-align: center; }
+        .done-name input::placeholder { color: #6E7AA0; font-weight: 400; font-size: .92rem; }
+        .done-name input:focus { outline: none; border-color: #F3D77A; box-shadow: 0 0 0 3px rgba(243, 215, 122, .25); }
         .done-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1rem; margin-top: 1.2rem; }
         .done-box { padding: 1rem 1.1rem; border-radius: 12px; background: rgba(5, 10, 31, .45); border: 1px solid rgba(255,255,255,.1); }
         .done-box h2 { margin: 0 0 .5rem; font-size: 1rem; font-weight: 700; color: #E3C46A; }
@@ -528,7 +533,8 @@
         @media (max-width: 640px) {
             #quiz-body:has(.done) { padding-top: 4.6rem; }
             .done { padding: .9rem; } .done-grid { grid-template-columns: 1fr; gap: .6rem; margin-top: .8rem; }
-            .done-title { margin-top: .45rem; font-size: 1.45rem; } .done-box { padding: .75rem .85rem; }
+            .done-badge { padding: .2rem .75rem; font-size: .82rem; } .done-title { margin: .35rem 0 .1rem; font-size: 1.35rem; } .reading .done-time { font-size: .78rem; } .done-name { margin-top: .4rem; }
+            .reading .done-hint { display: none; } .done-box h2 { margin-bottom: .35rem; } .done-name input { padding: .35rem .7rem; font-size: 1rem; } .done-box { padding: .75rem .85rem; }
             .done-score b { font-size: 2.2rem; } .reading .done-msg { font-size: .84rem; margin: 0; } .done-bar { margin: .45rem 0; }
             .done-checks label { font-size: .86rem; line-height: 1.5; } .done-checks li + li { margin-top: .3rem; }
             .reading .done-proof { margin-top: .8rem; padding: .65rem .8rem; font-size: .92rem; }
@@ -949,10 +955,10 @@
                     width: min(92vw, 68rem); }
         .ts-char { width: 100%; max-height: 72vh; object-fit: contain; filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)); animation: tsFloat 5s ease-in-out infinite; }
         @keyframes tsFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-        .ts-kicker { margin: 0 0 .6rem; font-size: clamp(.85rem, 1.6vw, 1.05rem); letter-spacing: .25em; color: #E3C46A; }
         .ts-title { margin: 0; font-family: var(--font-display); font-weight: 400 !important; font-size: clamp(3.2rem, 9vw, 7rem); line-height: 1.05; color: #FBF3E4;
                     text-shadow: 0 0 30px rgba(243, 215, 122, .35); }
-        .ts-sub { margin: .8rem 0 0; font-family: var(--font-display); font-size: clamp(1.3rem, 3vw, 2.1rem); color: #FF8A9A; text-shadow: 0 0 22px rgba(224, 86, 106, .5); }
+        .ts-t1 { display: block; margin-bottom: .35rem; font-size: clamp(1.7rem, 4.2vw, 3.2rem); line-height: 1.2; color: #F3D77A; text-shadow: 0 0 24px rgba(243, 215, 122, .4); }
+        .ts-t2 { display: block; }
         .ts-start { margin-top: 2.2rem; display: inline-flex; align-items: center; gap: .6rem; padding: .95rem 2.2rem; border-radius: 999px; border: 0; cursor: pointer;
                     background: linear-gradient(135deg, #F3D77A, #C8A24A); color: #1B2246; font: inherit; font-weight: 700; font-size: 1.2rem;
                     box-shadow: 0 0 0 6px rgba(227,196,106,.15), 0 14px 34px rgba(0,0,0,.45); transition: transform .2s, box-shadow .2s; }
@@ -1008,9 +1014,7 @@
         <div class="ts-inner">
             <img class="ts-char" src="./images/title-character.png" alt="주먹을 불끈 쥔 캐릭터" onerror="this.remove()">
             <div class="ts-text">
-                <p class="ts-kicker">집에서 먼저 보는 노예 무역</p>
-                <h1 class="ts-title">서양근대사</h1>
-                <p class="ts-sub">- 노예무역 과제 -</p>
+                <h1 class="ts-title"><span class="ts-t1">집에서 먼저 보는</span><span class="ts-t2">노예 무역</span></h1>
                 <button type="button" class="ts-start" id="ts-start"><span aria-hidden="true">▶</span> 시작하기</button>
                 <p class="ts-note">소리를 켜고 시작하면 인트로 영상이 재생돼요.</p>
             </div>
@@ -2497,6 +2501,7 @@
                             <span class="done-badge">✔ 예습 완료</span>
                             <h1 class="done-title">집에서 먼저 보는 노예 무역</h1>
                             <p class="done-time">완료한 시각 ${stamp}</p>
+                            <label class="done-name">이름 <input id="done-name" type="text" maxlength="20" autocomplete="name" placeholder="이름을 적어 주세요"></label>
                         </div>
                         <div class="done-grid">
                             <section class="done-box">
@@ -2517,6 +2522,10 @@
                         <button class="home-btn primary" onclick="openQuiz()">다시 풀기</button>
                         <button class="home-btn" onclick="showScreen('home-screen')">홈으로</button>
                     </div>`;
+                // 이름은 이 브라우저에 기억해 두었다가 다시 풀 때 채워 줌
+                const nameEl = document.getElementById('done-name');
+                try { nameEl.value = localStorage.getItem('prestudy-name') || ''; } catch (e) {}
+                nameEl.addEventListener('input', () => { try { localStorage.setItem('prestudy-name', nameEl.value.trim()); } catch (e) {} });
                 return;
             }
             const item = quizData[quizIdx];
