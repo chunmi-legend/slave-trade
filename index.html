@@ -109,6 +109,18 @@
         .landing-legend i { display: inline-block; width: 1.6rem; height: 3px; border-radius: 3px; margin-right: .5rem; vertical-align: middle; box-shadow: 0 0 10px currentColor; }
         @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
+        .goals { padding: 1.1rem 1.3rem 1.2rem; border-radius: 18px; border: 1px solid rgba(227, 196, 106, .35);
+                 background: linear-gradient(135deg, rgba(31, 45, 100, .62), rgba(12, 20, 52, .7)); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+                 box-shadow: 0 16px 40px rgba(0,0,0,.3); animation: fadeUp 1s ease 1.5s both; }
+        html.motion-off .goals { animation: none; }
+        .goals-h { display: flex; align-items: center; gap: .6rem; margin: 0 0 .8rem; font-family: var(--font-display); font-weight: 400; font-size: 1.2rem; color: var(--sugar); }
+        .goals-h span { padding: .15rem .55rem; border-radius: 99px; font-family: var(--font-body); font-size: .72rem; letter-spacing: .1em; color: #1B2246; background: linear-gradient(135deg, #F3D77A, #C8A24A); }
+        .goals-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem 1.4rem; margin: 0; padding: 0; list-style: none; counter-reset: g; }
+        .goals-list li { counter-increment: g; position: relative; padding-left: 2.1rem; font-size: .95rem; line-height: 1.65; color: #D5DBEC; }
+        .goals-list li::before { content: counter(g); position: absolute; left: 0; top: .05rem; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%;
+                                 font-family: var(--font-display); font-size: .9rem; color: #E3C46A; border: 1px solid rgba(227, 196, 106, .6); }
+        @media (max-width: 900px) { .goals-list { grid-template-columns: 1fr; } }
+
         .chapters { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .9rem; }
         .chapter { --mx: 50%; --my: 50%; position: relative; display: flex; flex-direction: column; gap: .4rem; min-height: 9.5rem; padding: 1.1rem 1.1rem 1.2rem; border-radius: 18px;
                    text-align: left; color: var(--sugar); cursor: pointer; overflow: hidden;
@@ -493,6 +505,39 @@
         .refs-list li.warn small { color: #D9B65A; }
         .refs-draft { margin: .6rem 0 0; padding: .8rem 1rem; border-radius: 5px; border: 1px dashed #8C6E22; background: rgba(161, 98, 7, .12); font-size: .88rem; line-height: 1.8; color: #E8D49A; }
 
+        .done { padding: 1.4rem; border-radius: 18px; border: 1px solid rgba(227, 196, 106, .45); background: linear-gradient(160deg, rgba(31, 45, 100, .7), rgba(12, 20, 52, .85)); box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+        .done-top { text-align: center; }
+        .done-badge { display: inline-block; padding: .3rem .9rem; border-radius: 99px; font-weight: 700; font-size: .9rem; color: #1B2246; background: linear-gradient(135deg, #F3D77A, #C8A24A); }
+        .done-title { margin: .7rem 0 .2rem; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.25; color: var(--sugar); }
+        .done-time { margin: 0; font-size: .85rem; color: #AEB7D2; }
+        .done-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1rem; margin-top: 1.2rem; }
+        .done-box { padding: 1rem 1.1rem; border-radius: 12px; background: rgba(5, 10, 31, .45); border: 1px solid rgba(255,255,255,.1); }
+        .done-box h2 { margin: 0 0 .5rem; font-size: 1rem; font-weight: 700; color: #E3C46A; }
+        .done-score { margin: 0; font-size: 1rem; color: #D5DBEC; }
+        .done-score b { font-family: var(--font-display); font-weight: 400; font-size: 3rem; line-height: 1; color: var(--sugar); }
+        .done-bar { height: 6px; margin: .7rem 0; border-radius: 6px; background: rgba(255,255,255,.12); overflow: hidden; }
+        .done-bar span { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #E0566A, #F3D77A); }
+        .done-msg { margin: 0; font-size: .9rem; line-height: 1.6; color: #C9D0E3; }
+        .done-hint { margin: -.2rem 0 .5rem; font-size: .8rem; color: #8C97BB; }
+        .done-checks { margin: 0; padding: 0; list-style: none; }
+        .done-checks li + li { margin-top: .45rem; }
+        .done-checks label { display: flex; gap: .6rem; align-items: flex-start; cursor: pointer; font-size: .92rem; line-height: 1.55; color: #EEF0F4; }
+        .done-checks input { flex: none; width: 1.15rem; height: 1.15rem; margin-top: .2rem; accent-color: #C8A24A; cursor: pointer; }
+        .done-checks input:checked + span { color: #F3D77A; }
+        .reading .done-proof, .done-proof { margin: 1.1rem 0 0; padding: .8rem 1rem; border-radius: 10px; text-align: center; font-weight: 700; color: #1B2246; background: #F3D77A; }
+        @media (max-width: 640px) {
+            #quiz-body:has(.done) { padding-top: 4.6rem; }
+            .done { padding: .9rem; } .done-grid { grid-template-columns: 1fr; gap: .6rem; margin-top: .8rem; }
+            .done-title { margin-top: .45rem; font-size: 1.45rem; } .done-box { padding: .75rem .85rem; }
+            .done-score b { font-size: 2.2rem; } .reading .done-msg { font-size: .84rem; margin: 0; } .done-bar { margin: .45rem 0; }
+            .done-checks label { font-size: .86rem; line-height: 1.5; } .done-checks li + li { margin-top: .3rem; }
+            .reading .done-proof { margin-top: .8rem; padding: .65rem .8rem; font-size: .92rem; }
+            .reading .done-time { margin: 0; } .reading .done-hint { margin: -.3rem 0 .35rem; }
+            .done-box:first-child { display: grid; grid-template-columns: auto 1fr; column-gap: .9rem; align-items: center; }
+            .done-box:first-child h2 { grid-column: 1 / -1; margin-bottom: .2rem; }
+            .reading .done-score { margin: 0; } .done-box:first-child .done-bar { margin: 0; }
+            .done-box:first-child .done-msg { grid-column: 1 / -1; margin-top: .4rem; line-height: 1.5; }
+        }
         .quiz-opt { display: block; width: 100%; text-align: left; padding: .9rem 1.1rem; margin-bottom: .6rem; border-radius: 5px; border: 1px solid #4A5A8F; background: rgba(22, 34, 74,.8); color: #EEF0F4; font: inherit; transition: background .2s, border-color .2s; }
         .quiz-opt:hover:not(:disabled) { background: #24325F; border-color: #A7B0C8; }
         .quiz-opt.correct { border-color: #22c55e; background: rgba(20,83,45,.6); }
@@ -963,7 +1008,7 @@
         <div class="ts-inner">
             <img class="ts-char" src="./images/title-character.png" alt="주먹을 불끈 쥔 캐릭터" onerror="this.remove()">
             <div class="ts-text">
-                <p class="ts-kicker">대서양 노예무역의 명과 암</p>
+                <p class="ts-kicker">집에서 먼저 보는 노예 무역</p>
                 <h1 class="ts-title">서양근대사</h1>
                 <p class="ts-sub">- 노예무역 과제 -</p>
                 <button type="button" class="ts-start" id="ts-start"><span aria-hidden="true">▶</span> 시작하기</button>
@@ -1031,6 +1076,14 @@
                     </span>
                 </button>
             </section>
+            <section class="goals" aria-labelledby="goals-h">
+                <h2 id="goals-h" class="goals-h"><span>예습</span>이번 예습의 학습 목표</h2>
+                <ol class="goals-list">
+                    <li>삼각무역의 뱃길을 따라가며 노예무역이 어떤 구조로 이익을 남겼는지 설명할 수 있다.</li>
+                    <li>노예무역이 유럽 나라들에 가져온 번영(명)과 끌려간 사람들의 고통(암)을 연결해 말할 수 있다.</li>
+                    <li>에퀴아노의 기록을 읽고 끌려간 사람의 시선에서 노예무역을 바라볼 수 있다.</li>
+                </ol>
+            </section>
             <nav class="chapters" aria-label="배움의 순서">
                 <button class="chapter" data-step="1" onclick="openExchange()" style="--i:0; --c:#7FA8FF">
                     <span class="ch-num">1</span><span class="ch-title">큰 그림 보기</span><span class="ch-desc">세 대륙 사이를 오간 배를 지도에서 따라가요</span>
@@ -1048,7 +1101,7 @@
                     <span class="ch-num">5</span><span class="ch-title">토머스의 항해</span><span class="ch-desc">견습 선원이 되어 노예선에 오르는 실사 인터랙티브 이야기</span>
                 </button>
                 <button class="chapter" data-step="6" onclick="openQuiz()" style="--i:5; --c:#C79BFF">
-                    <span class="ch-num">6</span><span class="ch-title">정리하기</span><span class="ch-desc">퀴즈로 확인하고 내 생각을 정리해요</span>
+                    <span class="ch-num">6</span><span class="ch-title">정리하기</span><span class="ch-desc">퀴즈를 풀고 예습 완료 화면을 LMS에 올려요</span>
                 </button>
             </nav>
             <p class="landing-foot">
@@ -2432,16 +2485,40 @@
             const body = document.getElementById('quiz-body');
             if (quizIdx >= quizData.length) {
                 const msg = quizScore === quizData.length ? '모두 맞혔어요. 명과 암을 제대로 살펴봤네요.'
-                    : quizScore >= Math.ceil(quizData.length * 0.6) ? '잘했어요. 틀린 문제는 국가별 화면이나 타임랩스에서 다시 확인해 보세요.'
-                    : '중간 항로와 저항의 역사 페이지를 읽고 다시 도전해 보세요.';
+                    : quizScore >= Math.ceil(quizData.length * 0.6) ? '잘했어요. 틀린 문제는 수업 전에 해당 장을 다시 확인해 보세요.'
+                    : '3장 에퀴아노의 기록과 2장 나라별 명과 암을 다시 읽고 한 번 더 풀어 보세요.';
+                const now = new Date();
+                const stamp = `${now.getFullYear()}. ${now.getMonth() + 1}. ${now.getDate()}. ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+                const checks = [
+                    '삼각무역의 세 뱃길과 각 뱃길에 실린 것을 설명할 수 있다.',
+                    '노예무역이 유럽 나라에 가져온 번영(명)과 끌려간 사람들의 고통(암)을 연결해 말할 수 있다.',
+                    '에퀴아노의 기록에서 기억에 남는 장면을 들어, 끌려간 사람의 시선으로 이야기할 수 있다.',
+                    '노예제를 떠받친 힘(사상·경제·종교) 가운데 하나를 골라 설명할 수 있다.'
+                ];
                 body.innerHTML = `
-                    <h1 class="text-3xl md:text-4xl font-black text-white">결과: ${quizData.length}문제 중 ${quizScore}문제</h1>
-                    <p class="mt-4">${msg}</p>
-                    <div class="mt-8 flex flex-wrap gap-3">
+                    <div class="done">
+                        <div class="done-top">
+                            <span class="done-badge">✔ 예습 완료</span>
+                            <h1 class="done-title">집에서 먼저 보는 노예 무역</h1>
+                            <p class="done-time">완료한 시각 ${stamp}</p>
+                        </div>
+                        <div class="done-grid">
+                            <section class="done-box">
+                                <h2>퀴즈 점수</h2>
+                                <p class="done-score"><b>${quizScore}</b> / ${quizData.length}문제</p>
+                                <div class="done-bar"><span style="width:${quizScore / quizData.length * 100}%"></span></div>
+                                <p class="done-msg">${msg}</p>
+                            </section>
+                            <section class="done-box">
+                                <h2>자기 점검 체크리스트</h2>
+                                <p class="done-hint">할 수 있는 것에 체크하세요.</p>
+                                <ul class="done-checks">${checks.map((c, k) => `<li><label><input type="checkbox" id="dc-${k}"><span>${c}</span></label></li>`).join('')}</ul>
+                            </section>
+                        </div>
+                        <p class="done-proof">📸 이 창을 스크린샷 찍어서 LMS에 올리도록 합니다.</p>
+                    </div>
+                    <div class="mt-6 flex flex-wrap gap-3">
                         <button class="home-btn primary" onclick="openQuiz()">다시 풀기</button>
-                        <button class="home-btn feature" onclick="openExperience()">교류 체험실</button>
-                        <button class="home-btn" onclick="showScreen('voices-screen')">에퀴아노의 기록 읽기</button>
-                        <button class="home-btn" onclick="showScreen('wider-screen')">더 넓게 보기</button>
                         <button class="home-btn" onclick="showScreen('home-screen')">홈으로</button>
                     </div>`;
                 return;
