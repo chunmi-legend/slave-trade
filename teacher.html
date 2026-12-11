@@ -32,7 +32,7 @@
         header h1 { margin: .8rem 0 .4rem; font-family: var(--font-display); font-weight: 400; font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.2; }
         header h1 small { display: block; font-size: .5em; color: var(--brass); }
         header p { margin: 0; color: var(--soft); max-width: 44rem; }
-        .meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; margin-top: 1.6rem; }
+        .meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; margin-top: 1.6rem; }
         .meta div { padding: .8rem 1rem; border-radius: 12px; background: var(--panel); border: 1px solid var(--rule); }
         .meta dt { font-size: .78rem; color: var(--muted); }
         .meta dd { margin: .1rem 0 0; font-weight: 700; }
@@ -96,18 +96,24 @@
         .checks { margin: 0; padding: 0; list-style: none; }
         .checks li { position: relative; padding-left: 1.8rem; }
         .checks li::before { content: ''; position: absolute; left: 0; top: .35rem; width: 1.05rem; height: 1.05rem; border-radius: 4px; border: 1.5px solid var(--brass); }
-        .note { padding: 1rem 1.2rem; border-radius: 14px; background: rgba(224, 86, 106, .08); border: 1px solid rgba(224, 86, 106, .4); }
-        .note p:last-child, .note ul:last-child { margin-bottom: 0; }
+        .inquiry { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; padding: .9rem 1.1rem; border-radius: 12px; color: var(--text); font-weight: 700;
+                   background: rgba(227, 196, 106, .08); border: 1px solid rgba(227, 196, 106, .45); }
+        .inquiry span { font-size: .78rem; letter-spacing: .08em; color: var(--brass); }
+        .src { display: grid; grid-template-columns: 5.2rem 1fr; gap: .45rem .9rem; margin: .5rem 0 0; font-size: .93rem; }
+        .src dt { padding-top: .1rem; font-size: .8rem; font-weight: 700; color: var(--c); white-space: nowrap; }
+        .src dd { margin: 0; color: var(--soft); line-height: 1.7; }
+        .src dd ul { margin: 0; padding-left: 1.1rem; }
         .menti { font-family: var(--font-display); font-size: 1.15em; color: var(--brass); letter-spacing: .05em; }
         footer { margin-top: 3.5rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); font-size: .85rem; color: var(--muted); }
 
         @media screen and (max-width: 760px) {
-            .meta { grid-template-columns: 1fr 1fr; }
+            .meta { grid-template-columns: 1fr; }
             .flow { grid-template-columns: 1fr; }
             .arrow { justify-self: center; transform: rotate(90deg); }
             .split { grid-template-columns: 1fr; }
             .done-map { grid-template-columns: 1fr 1fr; }
             .lesson > li { grid-template-columns: 1fr; gap: .3rem; }
+            .src { grid-template-columns: 1fr; gap: .1rem; } .src dd + dt { margin-top: .5rem; }
         }
 
         /* 인쇄: 흰 종이에 검은 글씨 */
@@ -121,7 +127,7 @@
             .table { overflow: visible; }
             table { min-width: 0; }
             header .tag { color: #111; background: #F3D77A; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .note { background: #fff; }
+            .inquiry { background: #fff; }
             a { color: #111; text-decoration: none; }
         }
     </style>
@@ -136,12 +142,11 @@
     <header>
         <span class="tag">교사용 안내</span>
         <h1><small>플립러닝 예습 사이트</small>집에서 먼저 보는 노예 무역</h1>
-        <p>이 사이트는 <b>대면 수업 전에 학생이 집에서 혼자 학습하는 예습 자료</b>입니다. 학생은 사이트에서 사실과 구조를 먼저 익히고, 교실에서는 그 이해를 바탕으로 판단하고 토론합니다. 이 페이지는 사이트의 구성과 예습 확인 방법, 이어지는 대면 수업의 흐름을 정리한 것입니다.</p>
+        <p>이 사이트는 <b>대면 수업 전에 학생이 집에서 혼자 학습하는 예습 자료</b>입니다. 학생은 사이트에서 사실과 구조를 먼저 익히고, 교실에서는 그 이해를 바탕으로 사료를 함께 읽으며 그 의미를 해석합니다. 이 페이지는 사이트의 구성과 예습 확인 방법, 대면 수업에서 함께 읽을 사료와 그 의미를 정리한 것입니다.</p>
         <dl class="meta">
-            <div><dt>대상</dt><dd>중학교 2학년 역사</dd></div>
+            <div><dt>대상</dt><dd>고등학교 2학년</dd></div>
             <div><dt>주제</dt><dd>대서양 노예무역의 명과 암</dd></div>
-            <div><dt>예습</dt><dd>가정에서 약 45분</dd></div>
-            <div><dt>대면 수업</dt><dd>1차시 (45분)</dd></div>
+            <div><dt>형태</dt><dd>플립러닝 예습 자료</dd></div>
         </dl>
     </header>
 
@@ -163,7 +168,7 @@
             <div class="step" style="--c: var(--madder)">
                 <small>수업 시간 · 교실</small>
                 <b>대면 수업</b>
-                <span>제출된 질문과 응답으로 시작해, 모둠 토론으로 판단과 성찰을 이어 갑니다.</span>
+                <span>제출된 질문과 응답으로 시작해, 사료를 읽고 그 의미를 수업 내용과 연결해 해석합니다.</span>
             </div>
         </div>
         <div class="split">
@@ -178,9 +183,9 @@
             <div>
                 <h3>교실에서 (대면 수업)</h3>
                 <ul>
-                    <li>노예무역의 책임이 누구에게 있는지 <b>판단</b>한다.</li>
-                    <li>개인의 선택과 사회 구조의 관계를 <b>토론</b>한다.</li>
-                    <li>오늘날 우리 삶과의 연결을 <b>성찰</b>한다.</li>
+                    <li>끌려간 사람이 남긴 사료를 시대 맥락 속에서 <b>해석</b>한다.</li>
+                    <li>누가, 언제, 누구에게, 왜 쓴 기록인지 <b>사료를 비판</b>한다.</li>
+                    <li>노예제 폐지 이후로 이어진 흐름과 오늘날의 연결을 <b>성찰</b>한다.</li>
                 </ul>
             </div>
         </div>
@@ -200,30 +205,29 @@
         <h2 id="s3"><span class="n">03</span>장별 구성</h2>
         <div class="table">
             <table>
-                <thead><tr><th>장</th><th>학생이 하는 것</th><th>목표</th><th>예상 시간</th><th>수업에서 이어지는 곳</th></tr></thead>
+                <thead><tr><th>장</th><th>학생이 하는 것</th><th>목표</th><th>대면 수업과의 연결</th></tr></thead>
                 <tbody>
                     <tr><td class="ch"><i style="--c:#7FA8FF">1</i>큰 그림 보기</td>
                         <td>세 대륙 사이의 뱃길을 지도에서 따라가고, 370년 동안의 노예선 항해 3만여 번을 타임랩스로 봅니다.</td>
-                        <td><span class="pill">목표 1</span></td><td class="t">5분</td><td>도입: 퀴즈 오답 확인</td></tr>
+                        <td><span class="pill">목표 1</span></td><td>사료 ①의 배경: 삼각무역과 중간 항로</td></tr>
                     <tr><td class="ch"><i style="--c:#E3C46A">2</i>나라별 명과 암</td>
                         <td>포르투갈·스페인·영국·프랑스·네덜란드 다섯 나라의 번영(명)과 그 뒤의 고통(암)을 사진·영상·항구 지도로 비교합니다.</td>
-                        <td><span class="pill">목표 2</span></td><td class="t">10분</td><td>전개 1: 책임 토론의 근거</td></tr>
+                        <td><span class="pill">목표 2</span></td><td>사료 ①·②의 배경: 유럽 나라들의 번영</td></tr>
                     <tr><td class="ch"><i style="--c:#E0566A">3</i>끌려간 사람들의 시선</td>
                         <td>올라우다 에퀴아노의 자서전 발췌로 삼각무역, 중간 항로, 폐지까지의 과정을 읽습니다.</td>
-                        <td><span class="pill">목표 3</span></td><td class="t">10분</td><td>전개 1: 책임 토론의 근거</td></tr>
+                        <td><span class="pill">목표 3</span></td><td>사료 ①~③의 원문</td></tr>
                     <tr><td class="ch"><i style="--c:#F08A5D">4</i>더 넓게 보기</td>
                         <td>세모 바깥의 뱃길(브라질·미국), 아프리카 왕국들의 역할, 노예제를 떠받친 사상·경제·종교의 힘을 살펴봅니다.</td>
-                        <td><span class="pill">심화</span></td><td class="t">7분</td><td>전개 1: 책임의 범위 넓히기</td></tr>
+                        <td><span class="pill">심화</span></td><td>사료 ①~③의 맥락: 아프리카 왕국, 사상·종교, 폐지 뒤의 불평등</td></tr>
                     <tr><td class="ch"><i style="--c:#5FD3C0">5</i>토머스의 항해</td>
                         <td>1788년 리버풀의 열다섯 살 견습 선원이 되어 선택을 이어 가는 실사 영상 이야기와 교류 체험실(설탕 한 숟가락의 여행)을 합니다. 마지막 질문에 대한 생각을 멘티미터로 보냅니다.</td>
-                        <td><span class="pill">목표 2</span><span class="pill">목표 3</span></td><td class="t">10분</td><td>도입: 멘티미터 응답<br>전개 2: 토머스의 선택</td></tr>
+                        <td><span class="pill">목표 2</span><span class="pill">목표 3</span></td><td>멘티미터 응답</td></tr>
                     <tr><td class="ch"><i style="--c:#C79BFF">6</i>정리하기</td>
                         <td>확인 퀴즈 8문항을 풀고, 예습 완료 화면에서 체크리스트와 질문을 작성해 스크린샷으로 제출합니다.</td>
-                        <td><span class="pill">전체</span></td><td class="t">5분</td><td>도입·정리: 학생 질문</td></tr>
+                        <td><span class="pill">전체</span></td><td>학생 질문</td></tr>
                 </tbody>
             </table>
         </div>
-        <p class="total">합계 약 45분. 예상 시간은 영상과 읽기 분량을 기준으로 잡은 것입니다.</p>
     </section>
 
     <section aria-labelledby="s4">
@@ -238,76 +242,70 @@
         </div>
         <h3>수업 전에 교사가 할 일</h3>
         <ul class="checks">
-            <li>LMS 제출물을 훑어보고 <b>퀴즈 점수가 낮은 학생</b>과 <b>체크가 비어 있는 항목</b>을 파악합니다. 체크가 가장 적은 항목은 수업 도입에서 짧게 다시 짚습니다.</li>
-            <li>학생 질문을 모아 <b>비슷한 것끼리 묶고</b>, 도입에서 소개할 질문 2~3개와 정리에서 답할 질문을 고릅니다.</li>
+            <li>LMS 제출물을 훑어보고 <b>퀴즈 점수가 낮은 학생</b>과 <b>체크가 비어 있는 항목</b>을 파악합니다. 체크가 가장 적은 항목은 수업에서 다시 짚습니다.</li>
+            <li>학생 질문을 모아 <b>비슷한 것끼리 묶어</b> 수업에서 다룰 질문을 고릅니다.</li>
             <li>멘티미터(참여 코드 <span class="menti">8329 5080</span>)의 "공정한 교류" 응답을 미리 확인하고, 발표 화면을 수업에 띄울 수 있게 준비합니다.</li>
         </ul>
     </section>
 
     <section aria-labelledby="s5">
-        <h2 id="s5"><span class="n">05</span>대면 수업 흐름 (45분)</h2>
+        <h2 id="s5"><span class="n">05</span>대면 수업에서 읽을 사료</h2>
+        <p>대면 수업은 <b>사료 읽기</b>를 중심으로 합니다. 학생들이 예습에서 한 번 읽은 에퀴아노의 기록을 교실에서 다시 꺼내어, 그 사료가 무엇을 말해 주는지 해석하고 수업 내용과 연결합니다. 모두 사이트 3장에 실린 사료입니다.</p>
+        <p class="inquiry"><span>탐구 질문</span>끌려간 사람이 직접 남긴 기록은 노예무역에 대해 무엇을 말해 주는가?</p>
         <ol class="lesson">
-            <li style="--c: var(--blue)">
-                <div class="when"><b>도입</b><span>8분</span></div>
+            <li style="--c: var(--madder)">
+                <div class="when"><b>사료 ①</b><span>잡혀가는 길</span></div>
                 <div>
-                    <h3>우리 반은 무엇을 궁금해했나</h3>
-                    <ul>
-                        <li>멘티미터 화면으로 "공정한 교류란 무엇인가"에 대한 반 전체 응답을 함께 봅니다.</li>
-                        <li>예습 완료 화면에 적힌 학생 질문 2~3개를 소개하고, 오늘 수업이 그 질문에 어떻게 답할지 예고합니다.</li>
-                        <li>퀴즈에서 많이 틀린 문항과 체크가 적었던 항목을 짧게 확인합니다.</li>
-                    </ul>
-                    <p class="use">사이트 활용: 6장 예습 완료 화면, 5장 멘티미터</p>
+                    <h3>노예무역은 어떻게 사람을 화물로 만들었나</h3>
+                    <dl class="src">
+                        <dt>사료</dt><dd>「남매가 납치되던 날」, 「노예선에서」, 「중간 항로」 (3장)</dd>
+                        <dt>질문</dt><dd>남매를 납치한 사람들은 누구였을까? 왜 선원들은 먹기를 거부하는 사람에게 억지로 먹이고, 바다에 뛰어들려는 사람을 막았을까?</dd>
+                        <dt>의미</dt><dd>
+                            <ul>
+                                <li>납치한 사람들은 유럽인이 아니라 같은 아프리카 사람이었습니다. 노예무역은 유럽의 수요와 아프리카 내부의 포획·거래망이 맞물려 돌아간 구조였습니다.</li>
+                                <li>강제로 먹이고 자살을 막은 것은 사람을 아껴서가 아니라 <b>상품의 손실</b>을 막기 위해서였습니다. 비좁은 선창에 빽빽이 실은 것도 이윤을 늘리려는 계산이었습니다.</li>
+                            </ul>
+                        </dd>
+                        <dt>수업 연결</dt><dd>삼각무역의 구조, 중간 항로의 사망자 약 180만 명(1·3장), 아프리카 왕국들의 역할(4장)</dd>
+                    </dl>
                 </div>
             </li>
             <li style="--c: var(--brass)">
-                <div class="when"><b>전개 1</b><span>15분</span></div>
+                <div class="when"><b>사료 ②</b><span>고발하는 목소리</span></div>
                 <div>
-                    <h3>모둠 토론: 노예무역의 책임은 누구에게 있는가</h3>
-                    <ul>
-                        <li>모둠마다 한 주체를 맡습니다: 유럽의 상인과 국가 / 아프리카의 왕국 / 설탕을 소비한 유럽 사람들 / 노예제를 정당화한 사상과 종교.</li>
-                        <li>2·3·4장에서 맡은 주체의 책임을 보여 주는 근거를 두 가지씩 찾아 발표합니다.</li>
-                        <li>"한 주체만의 책임이었나, 서로 맞물린 구조였나"로 토론을 모읍니다.</li>
-                    </ul>
-                    <p class="use">사이트 활용: 2장 나라별 명과 암, 3장 에퀴아노의 기록, 4장 아프리카 왕국·세 가지 힘</p>
+                    <h3>이 기록은 누구에게, 왜 쓰였나</h3>
+                    <dl class="src">
+                        <dt>사료</dt><dd>「플랜테이션 농장에서」, 「에퀴아노의 호소」 (3장)</dd>
+                        <dt>질문</dt><dd>에퀴아노 눈에 평범한 '노신사'로 보인 농장주는 왜 저런 일을 아무렇지 않게 했을까? 에퀴아노는 왜 하필 기독교의 가르침을 들어 호소했을까?</dd>
+                        <dt>의미</dt><dd>
+                            <ul>
+                                <li>평범한 사람이 일상적으로 폭력을 행사했다는 것은 폭력이 개인의 성품이 아니라 <b>플랜테이션 체제 자체</b>에 들어 있었음을 보여 줍니다.</li>
+                                <li>자서전은 1789년 런던에서 출간되어 영국 독자를 향해 쓰였습니다. 같은 기독교 윤리가 한쪽에서는 노예제를 정당화하는 데, 다른 쪽에서는 폐지를 요구하는 데 쓰였습니다.</li>
+                                <li><b>사료 비판:</b> 이 책은 폐지 운동이 한창이던 때 나온 호소문이기도 합니다. 또 세례 기록과 해군 명부에 에퀴아노의 출생지가 아메리카(사우스캐롤라이나)로 적혀 있어, 아프리카에서의 기억이 직접 겪은 것인지를 두고 연구자들 사이에 논쟁이 있습니다. 누가, 언제, 누구에게, 왜 쓴 기록인지 함께 따져 봅니다.</li>
+                            </ul>
+                        </dd>
+                        <dt>수업 연결</dt><dd>노예제를 떠받친 사상·경제·종교의 힘(4장), 영국의 폐지 운동과 1807년 노예무역 금지(3장 폐지까지의 긴 길)</dd>
+                    </dl>
                 </div>
             </li>
             <li style="--c: var(--teal)">
-                <div class="when"><b>전개 2</b><span>14분</span></div>
+                <div class="when"><b>사료 ③</b><span>폐지 그 다음</span></div>
                 <div>
-                    <h3>토머스의 선택 되돌아보기</h3>
-                    <ul>
-                        <li>학생들이 이야기에서 토머스에게 어떤 길을 고르게 했는지 손을 들어 확인합니다.</li>
-                        <li>"어떤 일을 찾아도 노예무역과 이어져 있었다"는 장면을 함께 떠올리며, 개인이 구조 안에서 할 수 있었던 선택은 무엇이었는지 이야기합니다.</li>
-                        <li>실제로 노예무역에 맞섰던 사람들(폐지 운동, 아이티 혁명)과 연결합니다.</li>
-                    </ul>
-                    <p class="use">사이트 활용: 5장 토머스의 항해, 3장 폐지까지의 긴 길</p>
-                </div>
-            </li>
-            <li style="--c: var(--madder)">
-                <div class="when"><b>정리</b><span>8분</span></div>
-                <div>
-                    <h3>오늘 우리 곁의 대서양</h3>
-                    <ul>
-                        <li>도입에서 소개한 학생 질문으로 돌아가 답을 정리합니다.</li>
-                        <li>설탕·커피·음악처럼 오늘날까지 이어진 대서양 교류의 흔적을 떠올리고, "누군가의 명은 다른 누군가의 암 위에 세워졌다"는 문장에 대한 자기 생각을 한 줄로 씁니다.</li>
-                    </ul>
-                    <p class="use">사이트 활용: 홈 화면 문장, 5장 교류 체험실</p>
+                    <h3>노예제가 폐지된 뒤 강제 노동은 끝났는가</h3>
+                    <dl class="src">
+                        <dt>사료</dt><dd>「에퀴아노의 대안」, 「애니깽: 노예무역에 시달린 조선인의 사례」 (3장)</dd>
+                        <dt>질문</dt><dd>에퀴아노는 노예무역 대신 무엇을 제안했나? 그 대안에서 아프리카는 어떤 자리에 놓여 있나? 노예제가 폐지된 뒤 멕시코로 건너간 조선인들은 왜 노예와 다름없는 처지가 되었을까?</dd>
+                        <dt>의미</dt><dd>
+                            <ul>
+                                <li>에퀴아노는 아프리카를 영국 공산품의 <b>시장</b>으로 만들자고 제안했습니다. 폐지의 논리에 경제적 이익이 함께 쓰였고, 이 시각은 19세기 유럽이 아프리카를 '문명화'한다며 식민지로 삼는 흐름과도 이어집니다.</li>
+                                <li>노예제가 폐지된 뒤에도 계약 노동 이민의 형태로 강제 노동이 이어졌고, 1905년 멕시코 에네켄 농장으로 간 조선인도 그 안에 있었습니다. 노예무역은 먼 대륙의 이야기만이 아닙니다.</li>
+                            </ul>
+                        </dd>
+                        <dt>수업 연결</dt><dd>노예무역 금지와 노예제 폐지의 차이(3장), 폐지 뒤의 불평등(4장)</dd>
+                    </dl>
                 </div>
             </li>
         </ol>
-    </section>
-
-    <section aria-labelledby="s6">
-        <h2 id="s6"><span class="n">06</span>운영할 때 알아 둘 점</h2>
-        <div class="note">
-            <ul>
-                <li><b>예습 안내:</b> LMS 과제에 사이트 주소와 제출 마감(수업 전날)을 함께 올립니다. 처음 화면에서 <b>소리를 켜고</b> 시작하면 인트로 영상이 재생된다는 점도 알려 주세요.</li>
-                <li><b>기기:</b> 컴퓨터와 휴대폰 모두에서 볼 수 있습니다. 예습 완료 화면은 한 화면에 담기도록 만들어 스크린샷 한 장으로 제출할 수 있습니다.</li>
-                <li><b>개인 정보:</b> 이름, 체크리스트, 질문은 학생 기기의 브라우저에만 남고 서버로 보내지지 않습니다. 교사는 LMS에 올라온 스크린샷으로만 확인합니다.</li>
-                <li><b>내용 수준:</b> 노예선과 농장의 참상을 다루므로, 묘사는 중학생 수준에 맞춰 기록 발췌와 통계 중심으로 구성했습니다. 수업에서도 고통을 자극적으로 다루기보다 사람의 시선과 책임에 초점을 둡니다.</li>
-                <li><b>다시 보기:</b> 학생이 퀴즈를 다시 풀면 예습 완료 화면도 새로 나옵니다. 이름과 질문은 같은 기기에서 그대로 남아 있습니다.</li>
-            </ul>
-        </div>
     </section>
 
     <footer>
