@@ -515,8 +515,15 @@
                            color: #FBF3E4; font: inherit; font-size: 1.05rem; font-weight: 700; text-align: center; }
         .done-name input::placeholder { color: #6E7AA0; font-weight: 400; font-size: .92rem; }
         .done-name input:focus { outline: none; border-color: #F3D77A; box-shadow: 0 0 0 3px rgba(243, 215, 122, .25); }
-        .done-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1rem; margin-top: 1.2rem; }
+        .done-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1rem; margin-top: 1rem; }
         .done-box { padding: 1rem 1.1rem; border-radius: 12px; background: rgba(5, 10, 31, .45); border: 1px solid rgba(255,255,255,.1); }
+        #quiz-body:has(.done) { padding-top: 4.4rem; }
+        .done-col { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+        .done-q { flex: 1; display: flex; flex-direction: column; }
+        .done-q textarea { flex: 1 0 auto; width: 100%; min-height: 4.2rem; padding: .55rem .7rem; border-radius: 8px; resize: none; overflow: hidden;
+                           border: 1px solid rgba(227, 196, 106, .45); background: rgba(5, 10, 31, .6); color: #FBF3E4; font: inherit; font-size: .92rem; line-height: 1.55; }
+        .done-q textarea::placeholder { color: #6E7AA0; }
+        .done-q textarea:focus { outline: none; border-color: #F3D77A; box-shadow: 0 0 0 3px rgba(243, 215, 122, .25); }
         .done-box h2 { margin: 0 0 .5rem; font-size: 1rem; font-weight: 700; color: #E3C46A; }
         .done-score { margin: 0; font-size: 1rem; color: #D5DBEC; }
         .done-score b { font-family: var(--font-display); font-weight: 400; font-size: 3rem; line-height: 1; color: var(--sugar); }
@@ -533,6 +540,7 @@
         @media (max-width: 640px) {
             #quiz-body:has(.done) { padding-top: 4.6rem; }
             .done { padding: .9rem; } .done-grid { grid-template-columns: 1fr; gap: .6rem; margin-top: .8rem; }
+            .done-col { display: contents; } .done-q { order: 3; } .reading .done-box .done-msg { display: none; } .done-box:first-child h2 { margin-bottom: 0; } .done-q textarea { min-height: 3.2rem; padding: .45rem .6rem; font-size: .86rem; }
             .done-badge { padding: .2rem .75rem; font-size: .82rem; } .done-title { margin: .35rem 0 .1rem; font-size: 1.35rem; } .reading .done-time { font-size: .78rem; } .done-name { margin-top: .4rem; }
             .reading .done-hint { display: none; } .done-box h2 { margin-bottom: .35rem; } .done-name input { padding: .35rem .7rem; font-size: 1rem; } .done-box { padding: .75rem .85rem; }
             .done-score b { font-size: 2.2rem; } .reading .done-msg { font-size: .84rem; margin: 0; } .done-bar { margin: .45rem 0; }
@@ -2504,12 +2512,18 @@
                             <label class="done-name">이름 <input id="done-name" type="text" maxlength="20" autocomplete="name" placeholder="이름을 적어 주세요"></label>
                         </div>
                         <div class="done-grid">
+                            <div class="done-col">
                             <section class="done-box">
                                 <h2>퀴즈 점수</h2>
                                 <p class="done-score"><b>${quizScore}</b> / ${quizData.length}문제</p>
                                 <div class="done-bar"><span style="width:${quizScore / quizData.length * 100}%"></span></div>
                                 <p class="done-msg">${msg}</p>
                             </section>
+                            <section class="done-box done-q">
+                                <h2><label for="done-question">수업 시간에 묻고 싶은 질문</label></h2>
+                                <textarea id="done-question" rows="2" maxlength="200" placeholder="예습하면서 궁금했던 점을 적어 주세요."></textarea>
+                            </section>
+                            </div>
                             <section class="done-box">
                                 <h2>자기 점검 체크리스트</h2>
                                 <p class="done-hint">할 수 있는 것에 체크하세요.</p>
@@ -2526,6 +2540,12 @@
                 const nameEl = document.getElementById('done-name');
                 try { nameEl.value = localStorage.getItem('prestudy-name') || ''; } catch (e) {}
                 nameEl.addEventListener('input', () => { try { localStorage.setItem('prestudy-name', nameEl.value.trim()); } catch (e) {} });
+                // 질문 칸: 적은 만큼 늘어나서 스크린샷에 글이 다 보이게, 이 브라우저에 임시 저장
+                const qEl = document.getElementById('done-question');
+                const fit = () => { qEl.style.height = 'auto'; qEl.style.height = qEl.scrollHeight + 2 + 'px'; };
+                try { qEl.value = localStorage.getItem('prestudy-question') || ''; } catch (e) {}
+                qEl.addEventListener('input', () => { fit(); try { localStorage.setItem('prestudy-question', qEl.value); } catch (e) {} });
+                requestAnimationFrame(fit);
                 return;
             }
             const item = quizData[quizIdx];
